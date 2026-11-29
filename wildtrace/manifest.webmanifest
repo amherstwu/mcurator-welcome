@@ -1,0 +1,26 @@
+{
+  "name": "MCurator Mobile",
+  "short_name": "MCurator",
+  "description": "Scientific asset platform for specimens, SAT passports, and field tools.",
+  "start_url": "./mobile.html#/mobile/loading",
+  "scope": "./",
+  "id": "./mobile.html",
+  "display": "standalone",
+  "orientation": "portrait",
+  "theme_color": "#f6f7fb",
+  "background_color": "#f6f7fb",
+  "icons": [
+    {
+      "src": "./favicon.svg",
+      "type": "image/svg+xml",
+      "sizes": "any",
+      "purpose": "any"
+    },
+    {
+      "src": "./favicon.svg",
+      "type": "image/svg+xml",
+      "sizes": "512x512",
+      "purpose": "maskable"
+    }
+  ]
+}
