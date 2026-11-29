@@ -1,0 +1,351 @@
+<!doctype html>
+<html lang="zh-TW" class="sat-boot-active sat-app-mobile">
+  <head>
+    <meta name="mc-wildtrace-publish" content="2026-11-29T20:48:36.990Z" />
+    <meta name="mc-mobile-publish" content="2026-11-29T20:48:36.950Z" />
+    <meta charset="UTF-8" />
+    <script>
+      (function () {
+        try {
+          var s = localStorage.getItem('MC_USER_LANG');
+          if (s === 'en') {
+            s = 'en-001';
+            try {
+              localStorage.setItem('MC_USER_LANG', 'en-001');
+            } catch (eMigr) {
+              void 0;
+            }
+          }
+          var qLang = '';
+          try {
+            qLang = new URLSearchParams(String(location.search || '')).get('lang') || '';
+          } catch (eQ) {
+            void 0;
+          }
+          if (qLang === 'en') qLang = 'en-001';
+          var pick = qLang || s || '';
+          if (pick === 'en-001' || pick === 'en-US' || pick === 'en-GB' || pick === 'en') {
+            document.documentElement.lang =
+              pick === 'en-US' ? 'en-US' : pick === 'en-GB' ? 'en-GB' : 'en';
+          } else if (pick === 'ja-JP') {
+            document.documentElement.lang = 'ja-JP';
+          } else if (pick === 'de-DE' || pick === 'de') {
+            document.documentElement.lang = 'de-DE';
+          } else if (pick === 'zh-TW') {
+            document.documentElement.lang = 'zh-TW';
+          }
+        } catch (eLang) {
+          void 0;
+        }
+      })();
+    </script>
+    <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
+    <link rel="apple-touch-icon" href="./favicon.svg" />
+    <link rel="manifest" href="./manifest.webmanifest" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover, interactive-widget=overlays-content" />
+    <meta http-equiv="X-Content-Type-Options" content="nosniff" />
+    <meta name="referrer" content="strict-origin-when-cross-origin" />
+    <meta http-equiv="Content-Security-Policy-Report-Only" content="default-src 'self'; script-src 'self' 'unsafe-inline' 'unsafe-eval' https://fonts.googleapis.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; img-src 'self' data: blob: https:; connect-src 'self' https: wss:; font-src 'self' https://fonts.gstatic.com data:; frame-ancestors 'self'; base-uri 'self'; form-action 'self'" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+    <meta name="theme-color" content="#f6f7fb" />
+    <title>MCurator Mobile</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <!-- Non-blocking font load: blocked Google Fonts must not stall mobile preview. -->
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&display=swap"
+      media="print"
+      onload="this.media='all'"
+    />
+    <noscript>
+      <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&display=swap" rel="stylesheet" />
+    </noscript>
+    <link rel="stylesheet" href="./mc-loader.css?v=premium-v1" />
+    <style>
+      html,
+      body {
+        margin: 0;
+        min-height: 100%;
+        min-height: 100dvh;
+        background: #f6f7fb;
+        color: #182033;
+        font-family: Inter, system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      }
+      html.sat-boot-active body {
+        overflow: hidden;
+      }
+      #sat-boot-splash.mc-loader {
+        position: fixed;
+        inset: 0;
+        z-index: 10000;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        background: #f6f7fb;
+      }
+    </style>
+    <script type="module" crossorigin src="./assets/mobile-C1sZfbyS.js"></script>
+    <link rel="modulepreload" crossorigin href="./assets/rolldown-runtime-aKtaBQYM.js">
+    <link rel="modulepreload" crossorigin href="./assets/react-XgMdbukY.js">
+    <link rel="modulepreload" crossorigin href="./assets/useMcLocale-C3Ho-9Cf.js">
+    <link rel="modulepreload" crossorigin href="./assets/commonCopy-ygXbzMfT.js">
+    <link rel="modulepreload" crossorigin href="./assets/preload-helper-HclGiUj8.js">
+    <link rel="modulepreload" crossorigin href="./assets/chunk-4N6VE7H7-Db4DBHu6.js">
+    <link rel="modulepreload" crossorigin href="./assets/jsx-runtime-DKdBMi_L.js">
+    <link rel="modulepreload" crossorigin href="./assets/McLocaleContext-h22jattY.js">
+    <link rel="modulepreload" crossorigin href="./assets/mcuratorProductContract-an_MfZ8U.js">
+    <link rel="modulepreload" crossorigin href="./assets/heroPassportPhotos-DyGXzXwo.js">
+    <link rel="modulepreload" crossorigin href="./assets/paleoMockAssets-BZ2891HG.js">
+    <link rel="modulepreload" crossorigin href="./assets/localeFormatters-vVJXH3V0.js">
+    <link rel="modulepreload" crossorigin href="./assets/fieldCaptureCopy-DisfGPuo.js">
+    <link rel="modulepreload" crossorigin href="./assets/originAuth-uDheh2TC.js">
+    <link rel="modulepreload" crossorigin href="./assets/useSpecimenCollaboration-BVil6SyI.js">
+    <link rel="modulepreload" crossorigin href="./assets/collaborationEngine-DWGOCVLA.js">
+    <link rel="modulepreload" crossorigin href="./assets/MarketplaceContext-DDIuYNaM.js">
+    <link rel="modulepreload" crossorigin href="./assets/legalCopy-wBkWados.js">
+    <link rel="modulepreload" crossorigin href="./assets/localizedFieldLabels-D42lFYFf.js">
+    <link rel="modulepreload" crossorigin href="./assets/appShellCopy-ZrSBjlB0.js">
+    <link rel="modulepreload" crossorigin href="./assets/LanguageSwitcher-vJvSHe3N.js">
+    <link rel="modulepreload" crossorigin href="./assets/mcuratorBrand-Bzl2cIoY.js">
+    <link rel="modulepreload" crossorigin href="./assets/product-honesty-BKH8rXH-.js">
+    <link rel="modulepreload" crossorigin href="./assets/MobileWorkspaceKit-WhdGg6B_.js">
+    <link rel="modulepreload" crossorigin href="./assets/client-BgDctLtl.js">
+    <link rel="modulepreload" crossorigin href="./assets/dist-B2FW1Wim.js">
+    <link rel="modulepreload" crossorigin href="./assets/mobileObservability-C-rTgvSB.js">
+    <link rel="modulepreload" crossorigin href="./assets/mobileUxImprovementEvents-CSGwolxW.js">
+    <link rel="modulepreload" crossorigin href="./assets/mobileFlowBackRegistry-6Q1FpDXh.js">
+    <link rel="modulepreload" crossorigin href="./assets/marketplaceBridgeStore-B7GxQoh3.js">
+    <link rel="modulepreload" crossorigin href="./assets/scientificNameDisplay-D_j8yQR6.js">
+    <link rel="modulepreload" crossorigin href="./assets/specimenPassportSchema-CIBHRDuw.js">
+    <link rel="modulepreload" crossorigin href="./assets/mobileWorkModeModel-P66UcGAe.js">
+    <link rel="modulepreload" crossorigin href="./assets/mobileEvolutionTreeCopy-DBrldUmG.js">
+    <link rel="modulepreload" crossorigin href="./assets/husbandry-export-BTeuzVqZ.js">
+    <link rel="modulepreload" crossorigin href="./assets/mobileDraftStore-CvYiy8fA.js">
+    <link rel="modulepreload" crossorigin href="./assets/MobileAccordion-BNBB-j-n.js">
+    <link rel="modulepreload" crossorigin href="./assets/originMarketingMedia-DGZJw3tm.js">
+    <link rel="modulepreload" crossorigin href="./assets/resolveSpecimenVisual-DifVRGZs.js">
+    <link rel="modulepreload" crossorigin href="./assets/originAtlasSearch-DlzO5_m8.js">
+    <link rel="modulepreload" crossorigin href="./assets/originRouting-BTsgO47L.js">
+    <link rel="modulepreload" crossorigin href="./assets/originStore-Nl17CPjv.js">
+    <link rel="modulepreload" crossorigin href="./assets/originLandingNarrative-BfjnsP0b.js">
+    <link rel="modulepreload" crossorigin href="./assets/discoverCategoryModel-BFrt3avY.js">
+    <link rel="modulepreload" crossorigin href="./assets/MobileScientificPassportPanel-Cb9Iy3-A.js">
+    <link rel="modulepreload" crossorigin href="./assets/mobilePrimitivesCopy-D85bm2hO.js">
+    <link rel="modulepreload" crossorigin href="./assets/mobileOnlineStore-4k0Z3jyH.js">
+    <link rel="modulepreload" crossorigin href="./assets/MobileAIIcon-epL0EVXG.js">
+    <link rel="modulepreload" crossorigin href="./assets/MobileButton-lZAq_npA.js">
+    <link rel="modulepreload" crossorigin href="./assets/mobileGuidanceCopy-ZgW1ncLO.js">
+    <link rel="modulepreload" crossorigin href="./assets/mobileHelpDiagnosticsModel-CJ2hw7Ze.js">
+    <link rel="modulepreload" crossorigin href="./assets/useMobileActivateAction-CZ3UsWMh.js">
+    <link rel="modulepreload" crossorigin href="./assets/mobileWorkModeStore-usJIEBDT.js">
+    <link rel="modulepreload" crossorigin href="./assets/MobileErrorState-CKMF2MEx.js">
+    <link rel="modulepreload" crossorigin href="./assets/MobileSearchBar-D4vPf9fn.js">
+    <link rel="modulepreload" crossorigin href="./assets/mobileParityOpsCopy-CiPNwK52.js">
+    <link rel="modulepreload" crossorigin href="./assets/taskMobileController-COzKb4o-.js">
+    <link rel="modulepreload" crossorigin href="./assets/settingsMobileController-CaQQ5XEL.js">
+    <link rel="modulepreload" crossorigin href="./assets/evolutionMobileController-Tyqr1GQ6.js">
+    <link rel="modulepreload" crossorigin href="./assets/mobileUiSheetController-IuvB7kY1.js">
+    <link rel="modulepreload" crossorigin href="./assets/mobileHeaderChromeStore-j1qQDG6O.js">
+    <link rel="modulepreload" crossorigin href="./assets/workspaceSearchStore-DiS0hUJm.js">
+    <link rel="modulepreload" crossorigin href="./assets/marketplaceMobileController-CWBHEn5Y.js">
+    <link rel="modulepreload" crossorigin href="./assets/mobileFeatureController-DXyGJWBZ.js">
+    <link rel="modulepreload" crossorigin href="./assets/mobileWorkModeCopy-UOX6Nt3E.js">
+    <link rel="modulepreload" crossorigin href="./assets/MobileToolBrandIcon-CoUM52rG.js">
+    <link rel="modulepreload" crossorigin href="./assets/MobilePage-BeG2_s57.js">
+    <link rel="modulepreload" crossorigin href="./assets/MobileListRow-CSlePl8f.js">
+    <link rel="modulepreload" crossorigin href="./assets/MobileUploadCard-PZ75yIz0.js">
+    <link rel="modulepreload" crossorigin href="./assets/MobileFormKit-D-DsPqoJ.js">
+    <link rel="modulepreload" crossorigin href="./assets/MobileEmptyState-DYn-DJAF.js">
+    <link rel="modulepreload" crossorigin href="./assets/MobileLoadingState-Bp9iru12.js">
+    <link rel="modulepreload" crossorigin href="./assets/MobileSkeleton-gaTVbMQz.js">
+    <link rel="modulepreload" crossorigin href="./assets/MobileOfflineBanner-6cdJIx0Y.js">
+    <link rel="modulepreload" crossorigin href="./assets/MobileSystemState-CZfwPWDz.js">
+    <link rel="modulepreload" crossorigin href="./assets/MobileCard-DdZNB2ks.js">
+    <link rel="modulepreload" crossorigin href="./assets/mobileInteractionContract-HIlDuIiT.js">
+    <link rel="modulepreload" crossorigin href="./assets/MobileWorkModeToggle-D8zNSvJ2.js">
+    <link rel="modulepreload" crossorigin href="./assets/MobileStatusChip--lb7GKQl.js">
+    <link rel="modulepreload" crossorigin href="./assets/ScientificName-C---JkGU.js">
+    <link rel="modulepreload" crossorigin href="./assets/specimen-visual-C62jKzKj.js">
+    <link rel="modulepreload" crossorigin href="./assets/useLongPress-DpfIB9BG.js">
+    <link rel="modulepreload" crossorigin href="./assets/mobileSpecimenNativeCopy-DeP9V2bp.js">
+    <link rel="modulepreload" crossorigin href="./assets/mobileToolProvenance-BTApofN-.js">
+    <link rel="modulepreload" crossorigin href="./assets/mobilePaleoReconstructionCopy-DW7SS72f.js">
+    <link rel="modulepreload" crossorigin href="./assets/mobileGuidancePrefs-o4uIo0tZ.js">
+    <link rel="modulepreload" crossorigin href="./assets/typeof-B5XbjTb1.js">
+    <link rel="modulepreload" crossorigin href="./assets/browser-BWifsHSN.js">
+    <link rel="modulepreload" crossorigin href="./assets/MobilePresetBar-D9_Trz3L.js">
+    <link rel="modulepreload" crossorigin href="./assets/mobilePathMap-BQDrmGFc.js">
+    <link rel="modulepreload" crossorigin href="./assets/namedSpecimenPhotos-BvRkVPfx.js">
+    <link rel="modulepreload" crossorigin href="./assets/flickrPicturePiz-DnzJ68y9.js">
+    <link rel="modulepreload" crossorigin href="./assets/assetDisplayImage-i9-1usQ-.js">
+    <link rel="modulepreload" crossorigin href="./assets/assetJtcTier-BL1xmb_1.js">
+    <link rel="modulepreload" crossorigin href="./assets/specimenFormFields-BrWqqskJ.js">
+    <link rel="modulepreload" crossorigin href="./assets/useMergedSpecimenCards-1_SbMuJJ.js">
+    <link rel="modulepreload" crossorigin href="./assets/fieldNativeCamera-hKwyHF7Z.js">
+    <link rel="modulepreload" crossorigin href="./assets/adhocSpecimenVisual-DE3D1q_f.js">
+    <link rel="modulepreload" crossorigin href="./assets/mobileConfirmDestructive-Btcbay6v.js">
+    <link rel="modulepreload" crossorigin href="./assets/geo-DHbcknyu.js">
+    <link rel="modulepreload" crossorigin href="./assets/useMobileToolLandingGate-BOqQhs8V.js">
+    <link rel="modulepreload" crossorigin href="./assets/personalWorkspaceStore-CCu2uWFe.js">
+    <link rel="modulepreload" crossorigin href="./assets/researchToolHubStatus-BCTGBiy5.js">
+    <link rel="modulepreload" crossorigin href="./assets/mobileHomeContinueCopy-BbpqlVvX.js">
+    <link rel="modulepreload" crossorigin href="./assets/mobileScientificMetaCopy-D82Q6mDe.js">
+    <link rel="modulepreload" crossorigin href="./assets/MobileTaxonCompareView-Ce82DgMf.js">
+    <link rel="modulepreload" crossorigin href="./assets/foundation-DELHbh1W.js">
+    <link rel="modulepreload" crossorigin href="./assets/MobileBadge-KemJGG0E.js">
+    <link rel="modulepreload" crossorigin href="./assets/originCopy-Do6Cql7e.js">
+    <link rel="modulepreload" crossorigin href="./assets/originCatalog-BFTAvJDS.js">
+    <link rel="modulepreload" crossorigin href="./assets/mobileSpecimenAlbumCopy-CKkpkZOi.js">
+    <link rel="modulepreload" crossorigin href="./assets/mapSpecimenToPassportData-DuSU0Fcn.js">
+    <link rel="modulepreload" crossorigin href="./assets/MobileWorkContextBanner-BhV0hX9Y.js">
+    <link rel="modulepreload" crossorigin href="./assets/mobileSciencePhase6Copy-CZW96Woz.js">
+    <link rel="modulepreload" crossorigin href="./assets/specimenCollaborationCopy-BjcOZGp0.js">
+    <link rel="modulepreload" crossorigin href="./assets/mobileCommunitySocialCopy-C5GQhYwf.js">
+    <link rel="modulepreload" crossorigin href="./assets/mobileContentSurfaceCopy-5kfB60DN.js">
+    <link rel="modulepreload" crossorigin href="./assets/mobileShare-BoGJTjIQ.js">
+    <link rel="modulepreload" crossorigin href="./assets/mobileDataQualityCopy-BqwLwrgN.js">
+    <link rel="modulepreload" crossorigin href="./assets/MobileListCard-1qRYc9N7.js">
+    <link rel="modulepreload" crossorigin href="./assets/paperMobileViewModels-FQWtK6xY.js">
+    <link rel="modulepreload" crossorigin href="./assets/MobileActionTile-Dczu7_Wg.js">
+    <link rel="modulepreload" crossorigin href="./assets/ContentVisibilityChip-VJoIm0gF.js">
+    <link rel="modulepreload" crossorigin href="./assets/mobileOriginCopy-DykXGpQn.js">
+    <link rel="stylesheet" crossorigin href="./assets/LanguageSwitcher-j_wsMXL1.css">
+    <link rel="stylesheet" crossorigin href="./assets/product-honesty-CvblJci1.css">
+    <link rel="stylesheet" crossorigin href="./assets/MobileWorkspaceKit-IpOKp4h9.css">
+    <link rel="stylesheet" crossorigin href="./assets/MobileAccordion-DE_mSJ5i.css">
+    <link rel="stylesheet" crossorigin href="./assets/discoverCategoryModel-CXx7zYRW.css">
+    <link rel="stylesheet" crossorigin href="./assets/MobileScientificPassportPanel-L8IgKTPH.css">
+    <link rel="stylesheet" crossorigin href="./assets/MobileWorkModeToggle-DQ-Lf7Af.css">
+    <link rel="stylesheet" crossorigin href="./assets/ScientificName-CmoIO3il.css">
+    <link rel="stylesheet" crossorigin href="./assets/MobilePresetBar-CeK8Se8P.css">
+    <link rel="stylesheet" crossorigin href="./assets/mobile-Df1Jxz1W.css">
+    <link rel="stylesheet" crossorigin href="./assets/mco-D7Lfh1Uo.css">
+    <link rel="stylesheet" crossorigin href="./assets/mobile-mco-phase8-museum-CG9hhllE.css">
+    <link rel="stylesheet" crossorigin href="./assets/mobile-mco-redesign-v2-phase9-BhRHbgnO.css">
+    <link rel="stylesheet" crossorigin href="./assets/mobile-mco-redesign-v2-phase10-Dk8Tnj33.css">
+    <link rel="stylesheet" crossorigin href="./assets/specimenCollaboration-CfvAhThb.css">
+  </head>
+  <body>
+    <div id="sat-boot-splash" class="mc-loader" role="status" aria-live="polite" aria-busy="true" data-i18n="boot.root">
+      <div class="mc-loader__bg" aria-hidden="true">
+        <div class="mc-loader__glow mc-loader__glow--a"></div>
+        <div class="mc-loader__glow mc-loader__glow--b"></div>
+        <div class="mc-loader__grid"></div>
+        <div class="mc-loader__vignette"></div>
+      </div>
+      <div class="mc-loader__shell">
+        <div class="mc-loader__panel">
+          <div class="mc-loader__panel-top">
+            <div class="mc-loader__logo-wrap">
+              <div class="mc-loader__orbit" aria-hidden="true"></div>
+              <div class="mc-loader__logo" aria-hidden="true">M</div>
+            </div>
+            <div class="mc-loader__brand">
+              <p class="mc-loader__label" data-i18n="boot.label">標本護照系統</p>
+              <h1 class="mc-loader__title">MCurator</h1>
+              <p class="mc-loader__subtitle" data-i18n="boot.subtitle">科學資產平台</p>
+            </div>
+          </div>
+          <div class="mc-loader__progress-block">
+            <div class="mc-loader__progress">
+              <div class="mc-loader__progress-track">
+                <div class="mc-loader__progress-fill" style="width:18%"><span class="mc-loader__progress-shimmer"></span></div>
+              </div>
+            </div>
+            <div class="mc-loader__status-wrap">
+              <p class="mc-loader__status" data-i18n="boot.status">正在建立標本護照環境...</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div id="root"></div>
+    <script>
+      (function () {
+        var bootCopy = {
+          'zh-TW': {
+            aria: '載入中',
+            label: '標本護照系統',
+            subtitle: '科學資產平台',
+            status: '正在建立標本護照環境...',
+          },
+          en: {
+            aria: 'Loading',
+            label: 'Specimen passport system',
+            subtitle: 'Scientific asset platform',
+            status: 'Preparing the specimen passport…',
+          },
+          'ja-JP': {
+            aria: '読み込み中',
+            label: '標本パスポート',
+            subtitle: '科学アセット基盤',
+            status: '標本パスポートの環境を準備しています…',
+          },
+          'de-DE': {
+            aria: 'Wird geladen',
+            label: 'Präparatepass-System',
+            subtitle: 'Plattform für wissenschaftliche Assets',
+            status: 'Präparatepass-Umgebung wird vorbereitet…',
+          },
+        };
+        var lang = document.documentElement.lang || 'zh-TW';
+        var boot = bootCopy[lang] || bootCopy['zh-TW'];
+        if (lang === 'en' || lang === 'en-US' || lang === 'en-GB' || lang === 'en-001') boot = bootCopy.en;
+        var splash = document.getElementById('sat-boot-splash');
+        if (splash && boot) {
+          splash.setAttribute('aria-label', boot.aria);
+          var bootLabel = splash.querySelector('.mc-loader__label');
+          var bootSubtitle = splash.querySelector('.mc-loader__subtitle');
+          var bootStatus = splash.querySelector('.mc-loader__status');
+          if (bootLabel) bootLabel.textContent = boot.label;
+          if (bootSubtitle) bootSubtitle.textContent = boot.subtitle;
+          if (bootStatus) bootStatus.textContent = boot.status;
+        }
+
+        if (location.protocol === 'file:') {
+          var status = document.querySelector('#sat-boot-splash .mc-loader__status');
+          if (status) {
+            status.textContent = '請使用 npm run dev:mobile 或 preview:mobile 啟動，不要直接開啟 HTML 檔案。';
+          }
+          document.documentElement.classList.remove('sat-boot-active');
+          return;
+        }
+
+        var skipSplash = /[?&]skipSplash=1(?:&|$)/.test(location.search);
+        var devHost = /^(localhost|127\.0\.0\.1)$/.test(location.hostname);
+        var splashMs = skipSplash ? 0 : devHost ? 800 : 6000;
+
+        if (skipSplash) {
+          var early = document.getElementById('sat-boot-splash');
+          document.documentElement.classList.remove('sat-boot-active');
+          if (early) early.remove();
+        } else {
+          var fill = document.querySelector('#sat-boot-splash .mc-loader__progress-fill');
+          var started = Date.now();
+          var anim = window.setInterval(function () {
+            if (!fill || !document.getElementById('sat-boot-splash')) {
+              window.clearInterval(anim);
+              return;
+            }
+            var pct = Math.min(92, ((Date.now() - started) / 800) * 100);
+            fill.style.width = pct + '%';
+          }, 40);
+
+          window.setTimeout(function () {
+            window.clearInterval(anim);
+            var splash = document.getElementById('sat-boot-splash');
+            if (!splash) return;
+            splash.classList.add('mc-loader--out');
+            document.documentElement.classList.remove('sat-boot-active');
+            window.setTimeout(function () {
+              splash.remove();
+            }, 480);
+          }, splashMs);
+        }
+      })();
+    </script>
+  </body>
+</html>

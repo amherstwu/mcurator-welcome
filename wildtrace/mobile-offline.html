@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="theme-color" content="#f6f7fb" />
+    <title data-i18n="offline.title">MCurator Mobile — Offline</title>
+    <style>
+      body {
+        margin: 0;
+        min-height: 100dvh;
+        display: grid;
+        place-items: center;
+        padding: 24px;
+        font-family: Inter, system-ui, sans-serif;
+        background: #f6f7fb;
+        color: #182033;
+      }
+      main {
+        max-width: 360px;
+        text-align: center;
+      }
+      h1 {
+        font-size: 1.25rem;
+        margin: 0 0 8px;
+      }
+      p {
+        margin: 0 0 16px;
+        color: #64748b;
+        line-height: 1.5;
+      }
+      a {
+        color: #3154e8;
+        font-weight: 700;
+        text-decoration: none;
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <h1 data-i18n="offline.heading">MCurator Mobile is offline</h1>
+      <p data-i18n="offline.body">The app shell is cached, but this page could not reach the network. Reconnect and reopen the installed app.</p>
+      <a href="./mobile.html#/mobile/loading" data-i18n="offline.retry">Retry</a>
+      <script>
+        (function () {
+          var copy = {
+            'zh-TW': {
+              title: 'MCurator Mobile — 離線',
+              heading: 'MCurator Mobile 目前離線',
+              body: '應用殼已快取，但此頁無法連線。請重新連線後再開啟已安裝的應用。',
+              retry: '重試',
+            },
+            en: {
+              title: 'MCurator Mobile — Offline',
+              heading: 'MCurator Mobile is offline',
+              body: 'The app shell is cached, but this page could not reach the network. Reconnect and reopen the installed app.',
+              retry: 'Retry',
+            },
+            'ja-JP': {
+              title: 'MCurator Mobile — オフライン',
+              heading: 'MCurator Mobile はオフラインです',
+              body: 'アプリのシェルはキャッシュされていますが、このページはネットワークに到達できません。再接続して、インストール済みのアプリを開き直してください。',
+              retry: '再試行',
+            },
+            'de-DE': {
+              title: 'MCurator Mobile — Offline',
+              heading: 'MCurator Mobile ist offline',
+              body: 'Die App-Hülle ist zwischengespeichert, aber diese Seite erreicht das Netz nicht. Verbinden Sie sich erneut und öffnen Sie die installierte App.',
+              retry: 'Erneut versuchen',
+            },
+          };
+          var stored = '';
+          try { stored = localStorage.getItem('MC_USER_LANG') || ''; } catch (e) { stored = ''; }
+          if (stored === 'en') stored = 'en-001';
+          var lang = stored === 'ja-JP' ? 'ja-JP' : stored === 'de-DE' || stored === 'de' ? 'de-DE' : stored === 'zh-TW' ? 'zh-TW' : 'en';
+          document.documentElement.lang = lang === 'ja-JP' ? 'ja' : lang === 'de-DE' ? 'de' : lang === 'zh-TW' ? 'zh-Hant' : 'en';
+          var pack = copy[lang];
+          document.title = pack.title;
+          var heading = document.querySelector('[data-i18n="offline.heading"]');
+          var body = document.querySelector('[data-i18n="offline.body"]');
+          var retry = document.querySelector('[data-i18n="offline.retry"]');
+          if (heading) heading.textContent = pack.heading;
+          if (body) body.textContent = pack.body;
+          if (retry) retry.textContent = pack.retry;
+        })();
+      </script>
+    </main>
+  </body>
+</html>

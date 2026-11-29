@@ -1,0 +1,1 @@
+import"./rolldown-runtime-aKtaBQYM.js";import{t as e}from"./react-XgMdbukY.js";import{i as t}from"./chunk-4N6VE7H7-Db4DBHu6.js";import{t as n}from"./jsx-runtime-DKdBMi_L.js";import"./McLocaleContext-h22jattY.js";import"./blockchainReadinessCopy-DzdLQEbB.js";e();var r=n();function i(){return(0,r.jsx)(t,{to:`/`,replace:!0})}export{i as LegacyBlockchainDevRoute};
