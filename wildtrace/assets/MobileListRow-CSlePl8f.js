@@ -1,1 +1,0 @@
-import{t as e}from"./jsx-runtime-DKdBMi_L.js";import"./MobileAIIcon-epL0EVXG.js";import"./useMobileActivateAction-CZ3UsWMh.js";var t=e();function n({children:e,"data-testid":n=`mobile-sticky-action-bar`}){return(0,t.jsx)(`div`,{className:`mn-sticky-action-bar`,"data-testid":n,children:e})}export{n as t};
