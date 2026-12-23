@@ -372,9 +372,12 @@ html:not([lang=zh-Hant]) #eraBands>*{overflow:hidden;text-overflow:ellipsis;whit
  :is(html[lang=en],html[lang=de]) #endTools button{padding-inline:11px;font-size:12.5px}
 }
 @media(max-width:480px){html:not([lang=zh-Hant]) #screen[data-step="9"] #contourControls{display:none}}
-@media(min-width:1101px) and (max-width:1300px){html:not([lang=zh-Hant]) #originTotal{max-width:112px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}}</style></head><body>
+@media(min-width:1101px) and (max-width:1300px){html:not([lang=zh-Hant]) #originTotal{max-width:190px;font-size:11px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}}
+
+/* Phones must not enlarge some blocks of text by themselves: the layout is already set for them. */
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}</style></head><body>
 <noscript>這一頁需要開啟 JavaScript 才能操作。</noscript>
-<header id="bar"><a class="logo" href="/"><img src="assets/mark-app.webp" alt="" width="40" height="40">MCurator</a><p id="who"></p><details id="langMenu"><summary aria-label="語言 Language"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h11M8.500 3.500V6M12 6c-1 4-4 7-8.500 9M5.500 9c1.500 3 4 5 7 6M12.500 20.500l4.500-11 4.500 11M14 17h6"/></svg><span>繁中</span></summary><div class="glass"><a href="guide.html" lang="zh-Hant" hreflang="zh-Hant" onclick="pickLang('zh');this.closest('details').open=false;return false" aria-current="true">繁體中文</a><a href="guide.en.html" lang="en" hreflang="en" onclick="pickLang('en')">English</a><a href="guide.ja.html" lang="ja" hreflang="ja" onclick="pickLang('ja')">日本語</a><a href="guide.de.html" lang="de" hreflang="de" onclick="pickLang('de')">Deutsch</a></div></details><a class="home" href="/">回首頁</a></header>
+<header id="bar"><a class="logo" href="/"><img src="assets/mark-app.webp" alt="" width="40" height="40">MCurator</a><p id="who"></p><details id="langMenu"><summary aria-label="語言 Language"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h11M8.500 3.500V6M12 6c-1 4-4 7-8.500 9M5.500 9c1.500 3 4 5 7 6M12.500 20.500l4.500-11 4.500 11M14 17h6"/></svg><span>繁中</span></summary><div class="glass"><a href="guide.en.html" lang="en" hreflang="en" onclick="pickLang('en')">English</a><a href="guide.html" lang="zh-Hant" hreflang="zh-Hant" onclick="pickLang('zh');this.closest('details').open=false;return false" aria-current="true">繁體中文</a><a href="guide.ja.html" lang="ja" hreflang="ja" onclick="pickLang('ja')">日本語</a><a href="guide.de.html" lang="de" hreflang="de" onclick="pickLang('de')">Deutsch</a></div></details><a class="home" href="/">回首頁</a></header>
 <main>
 <section id="start">
  <div class="open"><h1>挑一件標本，把工具都試一遍</h1><p>十五個示範都能直接操作，每試完一項，就在你的學習護照上蓋一個章。</p>
