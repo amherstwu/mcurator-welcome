@@ -1,6 +1,6 @@
 <!doctype html><html lang="zh-Hant"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>MCurator 工具教學</title><meta name="claude:search" content="A hands-on guide to a specimen passport system. Visitors pick one of twenty specimens from a white mounting board, then try fourteen small working demos: printing labels, repairing photos, brushing colour onto a reconstruction, an identification key, a round family tree, husbandry logs, QR scanning and more. Each finished demo earns an ink stamp. Similar to an interactive product tour or museum activity book.">
+<title>MCurator 工具教學</title><meta name="claude:search" content="A hands-on guide to a specimen passport system. Visitors pick one of twenty specimens from a white mounting board, then try fifteen small working demos: printing labels, repairing photos, brushing colour onto a reconstruction, an identification key, a round family tree, husbandry logs, designing a specimen page, QR scanning and more. Each finished demo earns an ink stamp. Similar to an interactive product tour or museum activity book.">
 <style>/* The passport front at list size, shared by the homepage and the guide */
 .mini{scroll-snap-align:start;aspect-ratio:.64;container-type:inline-size;display:flex;flex-direction:column;text-align:left;color:var(--paper);padding:4.6%;border-radius:16px;cursor:pointer;
  background:radial-gradient(ellipse at 5% 0,#285149,transparent 61%),linear-gradient(135deg,#102d2a,#091d1c);border:1px solid #b9d6bb91;
@@ -41,7 +41,7 @@
 /* MCurator 工具教學: a white mounting board, then dark and light benches in turn. */
 *{box-sizing:border-box;min-width:0}
 :root{color-scheme:dark;--ink:#10231e;--deep:#06120f;--mint:#9df2db;--gold:#f4d59d;--red:#c23a2b;--paper:#f4f4ea;--line:#b9eadd35;--serif:Georgia,"Songti TC","PMingLiU",serif;--gut:max(5vw,16px)}
-html{scroll-behavior:smooth;scroll-padding-top:64px;background:var(--deep)}
+html{scroll-behavior:smooth;scroll-padding-top:56px;background:var(--deep)}
 body{margin:0;color:#e9f2ee;background:var(--deep);font:16px/1.65 "Segoe UI","Microsoft JhengHei","PingFang TC",sans-serif;overflow-x:clip;padding-bottom:62px}
 h1,h2,h3,p,ol,ul,dl,dd,figure{margin:0;padding:0}ol,ul{list-style:none}img,svg{max-width:100%;display:block}
 h1,h2{font-family:var(--serif);font-weight:600;line-height:1.2;letter-spacing:.02em;word-break:keep-all;overflow-wrap:break-word}
@@ -72,9 +72,16 @@ input[type=range]{width:100%;height:44px;margin:0;accent-color:var(--hot);cursor
 #board .off{opacity:.13;filter:grayscale(1)}
 aside{display:grid;gap:18px}#mine .mini{width:100%;cursor:default;animation:land .55s cubic-bezier(.2,.8,.2,1)}.mini:hover{transform:none!important}
 @keyframes land{from{opacity:0;transform:translateY(-26px) rotate(-4deg)}}
+/* the tool directory */
+#tools{padding:clamp(46px,7vw,100px) var(--gut) clamp(30px,4vw,60px);background:var(--deep)}#tools h2{font-size:clamp(30px,4.6vw,64px)}#tools>p{max-width:44em;margin-top:12px;font-size:18px;color:#b9cbc5}
+#toolRows{margin-top:30px;border-top:1px solid #ffffff2e}#toolRows a{display:grid;grid-template-columns:26px minmax(0,14em) minmax(0,1fr) auto;gap:4px 20px;align-items:center;min-height:66px;padding:12px 14px 12px 4px;border-bottom:1px solid #ffffff2e;color:inherit;text-decoration:none;transition:background .2s,padding .25s}
+#toolRows a:hover{background:#ffffff0f;padding-left:16px}#toolRows b{font:600 20px/1.35 var(--serif)}#toolRows span{color:#b9cbc5}#toolRows small{font-size:14px;color:var(--gold);white-space:nowrap}
+#toolRows i{width:22px;height:22px;border-radius:50%;border:2px solid #ffffff59}#toolRows .ok i{background:var(--red);border-color:var(--red)}
 /* lessons */
 .part{padding:clamp(46px,7vw,100px) var(--gut) clamp(16px,2vw,28px);background:var(--deep)}.part h2{font-size:clamp(30px,4.6vw,64px)}.part p{max-width:36em;margin-top:12px;font-size:18px;color:#b9cbc5}
 .les{--hot:var(--mint);--on:#04130f;--soft:#a9bbb5;--box:#ffffff12;--rule:#ffffff26;display:grid;grid-template-columns:minmax(270px,.62fr) minmax(0,1.38fr);gap:clamp(24px,4.4vw,76px);align-items:center;padding:clamp(40px,5.4vw,84px) var(--gut);background:var(--deep)}
+/* The stamp lands from 2.4 times its size; unclipped, it would widen the whole page on a phone. */
+.les{overflow-x:clip}
 .les.alt{grid-template-columns:minmax(0,1.38fr) minmax(270px,.62fr)}.les.alt .say{order:2}
 .les.day{--hot:#0e4f42;--on:#fff;--soft:#4b605a;--box:#10231e0f;--rule:#10231e2b;background:#e6ede9;color:var(--ink);color-scheme:light}
 .les.day+.les.day,.les.day{border-top:1px solid #fff0}
@@ -161,28 +168,141 @@ pre{margin:0;padding:14px 16px;border-radius:12px;background:var(--box);font:14p
  #strip{justify-content:flex-start}
 }
 @media(max-width:640px){
+ #toolRows a{grid-template-columns:22px minmax(0,1fr) auto}#toolRows span{grid-column:2/4;grid-row:2;font-size:15px}
  #board{grid-template-columns:repeat(4,minmax(0,1fr))}#kinds{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin-right:calc(var(--gut)*-1)}#kinds button{flex:none}aside{grid-template-columns:minmax(0,1fr);justify-items:center}#mine{width:min(250px,78%)}
  #who span{display:none}.outs{grid-template-columns:minmax(0,1fr)}.outs>div:first-child{width:min(250px,80%);margin:auto}.two,.make,.gauges,.pal{grid-template-columns:minmax(0,1fr)}.two>div{min-height:0}
  .ask button{min-height:84px;padding:12px;font-size:17px}.sift{gap:5px}.log li{grid-template-columns:1fr auto;gap:0 10px}.log span{grid-column:1/3;grid-row:2}
  #pages{grid-template-columns:repeat(3,minmax(0,1fr))}.ring button{width:12.4%}.sync{grid-template-columns:minmax(0,1fr) 34px minmax(0,1fr)}.sync>div:not(.wire){min-height:330px;padding:16px 9px}.sync li{grid-template-columns:34px 1fr;font-size:14px;gap:7px}
  .scan{height:640px}.scan>button{width:66%}.scan .t1{top:32%}.scan .t2{bottom:12%}.year{gap:3px}.year button{font-size:13px}.book{grid-template-columns:minmax(0,1fr)}.brush{aspect-ratio:1.2}.map i{width:min(calc(var(--km)*5px),92%)}
 }
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*:before,*:after{animation:none!important;transition:none!important}}</style></head><body>
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*:before,*:after{animation:none!important;transition:none!important}}
+/* MC-EXHIBIT — styles for exhibitKit. Everything is scoped under .mcx and sized by its own container. */
+.mcx{container-type:inline-size;--bg:#050a0c;--ink:#eef5f2;--soft:#a9bbb6;--line:#ffffff1f;--panel:#0a1513d9;--serifs:Georgia,"Songti TC","PMingLiU",serif;color:var(--ink);background:var(--bg);font:15px/1.65 "Segoe UI","Microsoft JhengHei","PingFang TC",sans-serif;min-height:100%;position:relative}
+.mcx[data-theme=archive]{--bg:#0d2a21;--panel:#0b211aeb;--line:#e8c98733;--soft:#b9cbbd}
+.mcx[data-theme=strata]{--bg:#1d130d;--panel:#241810e6;--line:#ffb06b2e;--soft:#cdb8a6}
+.mcx[data-theme=paper]{--bg:#f3ecdc;--ink:#2b2419;--soft:#6b5e4a;--line:#2b241926;--panel:#fbf7ecf2}
+.mcx[data-theme=white]{--bg:#fff;--ink:#17201d;--soft:#5d6a66;--line:#17201d1c;--panel:#f6f8f7f2}
+/* Accent text: on light pages the accent is darkened, so a pale choice still reads. */
+.mcx{--mcx-t:var(--mcx)}.mcx:is([data-theme=paper],[data-theme=white]){--mcx-t:color-mix(in srgb,var(--mcx) 45%,var(--ink))}
+.mcx *{box-sizing:border-box}
+.mcx-in{position:relative;min-height:inherit;display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:28px;padding:30px;isolation:isolate}
+.mcx-bg{position:absolute;inset:0;z-index:-1;overflow:hidden}.mcx-bg img{width:100%;height:100%!important;object-fit:cover;opacity:.3;filter:saturate(.8)}
+.mcx-bg:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,color-mix(in srgb,var(--bg) 35%,transparent),var(--bg) 88%)}
+.mcx:is([data-theme=paper],[data-theme=white]) .mcx-bg img{opacity:.16}
+.mcx-photo{margin:0;align-self:start;position:sticky;top:20px;border-radius:16px;overflow:hidden;background:#fff;aspect-ratio:4/5;border:1px solid var(--line);box-shadow:0 24px 60px -24px #000a}
+/* !important: hosts often set img{height:auto} with a strong selector, which would crop the photo. */
+.mcx-photo img{display:block;width:100%;height:100%!important;object-fit:contain;padding:14px}.mcx-photo.fill img{object-fit:cover;padding:0}
+.mcx-main{min-width:0}
+.mcx-head small{font:600 12px/1.5 Consolas,monospace;letter-spacing:.14em;color:var(--mcx-t)}
+.mcx .mcx-main [data-title]{margin:4px 0 2px;font:600 clamp(24px,4.6cqw,40px)/1.22 var(--serifs);letter-spacing:.02em;color:var(--ink);overflow-wrap:anywhere;text-wrap:balance}
+.mcx[data-font=sans] .mcx-main [data-title]{font-family:"Segoe UI","Microsoft JhengHei",sans-serif;font-weight:700}
+.mcx-sci{margin:0!important;font:18px/1.5 Georgia,serif;color:var(--soft)}
+.mcx-blocks{margin-top:18px;display:grid;gap:12px}
+.mcx-block{padding:14px 16px;border-radius:14px;background:var(--panel);border:1px solid var(--line);transition:opacity .4s,transform .5s cubic-bezier(.2,.8,.2,1),border-color .2s,box-shadow .2s}
+.mcx-block.wait{opacity:0;transform:translateY(12px)}
+.mcx-block h4{margin:0 0 8px;font:600 13px/1.4 "Segoe UI","Microsoft JhengHei",sans-serif;letter-spacing:.06em;color:var(--mcx-t)}
+.mcx p{margin:0}.mcx dl{margin:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px 18px}
+.mcx-row{min-width:0}.mcx dt{font-size:12.5px;color:var(--soft)}.mcx dd{margin:0;overflow-wrap:anywhere}
+.mcx-tax{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:6px 0;font-family:var(--serifs)}
+.mcx-tax li{display:flex;align-items:center}.mcx-tax li:not(:last-child):after{content:"";width:16px;height:1px;margin:0 7px;background:var(--mcx);opacity:.7}
+.mcx-tax li:last-child{color:var(--mcx-t);font-weight:600}
+.mcx-time{position:relative;height:8px;border-radius:9px;background:linear-gradient(90deg,#4b6f63,#8d7a45 30%,#a0673f 60%,#6e4350);margin:8px 7px}
+.mcx-time i{position:absolute;top:50%;width:16px;height:16px;margin:-8px;border-radius:50%;background:var(--mcx);border:3px solid var(--bg);box-shadow:0 0 0 1.5px var(--mcx)}
+.mcx-ends{display:flex;justify-content:space-between;gap:10px;font-size:12.5px;color:var(--soft)}.mcx-ends b{color:var(--ink);font-size:15px;font-weight:600}
+.mcx-loc,.mcx-eco{display:flex;gap:16px;align-items:center}.mcx-loc b,.mcx-eco b{display:block;font:600 17px/1.4 var(--serifs)}.mcx-loc small{color:var(--soft);font-size:12.5px}
+.mcx-globe{flex:none;width:92px;height:92px}.mcx-globe circle:first-child{fill:color-mix(in srgb,var(--mcx) 10%,transparent);stroke:var(--mcx);stroke-width:1}.mcx-globe path{fill:none;stroke:var(--ink);stroke-width:.5;opacity:.4}
+.mcx-globe .dot{fill:var(--mcx)}.mcx-globe .halo{fill:var(--mcx);opacity:.28}
+.mcx-eco img{flex:none;width:120px;height:78px!important;object-fit:cover;border-radius:10px}.mcx-eco p{font-size:14px;color:var(--soft)}
+.mcx [data-typing]:after{content:"";display:inline-block;width:.45em;height:.95em;margin-left:2px;vertical-align:-.1em;background:var(--mcx)}
+/* Poster: the photo fills the page and the text sits over its lower half. */
+.mcx[data-layout=poster] .mcx-in{display:flex;flex-direction:column;padding:0}
+.mcx[data-layout=poster] .mcx-photo{position:relative;top:0;align-self:stretch;aspect-ratio:auto;height:clamp(260px,52cqw,520px);border:0;border-radius:0;box-shadow:none}
+.mcx[data-layout=poster] .mcx-main{padding:24px 30px 30px;position:relative}
+.mcx[data-layout=poster] .mcx-blocks{grid-template-columns:repeat(2,minmax(0,1fr))}
+.mcx[data-layout=poster] :is([data-block=overview],[data-block=taxonomy]){grid-column:1/-1}
+/* Label: one narrow column, like the plate beside a museum case. */
+.mcx[data-layout=label] .mcx-in{grid-template-columns:minmax(0,620px);justify-content:center;gap:20px}
+.mcx[data-layout=label] .mcx-photo{position:relative;top:0;aspect-ratio:3/2}
+.mcx[data-layout=label] .mcx-blocks{gap:0;border-top:2px solid var(--mcx)}
+.mcx[data-layout=label] .mcx-block{background:none;border-width:0 0 1px;border-radius:0;padding:14px 2px}
+@container (max-width:560px){
+ .mcx .mcx-in,.mcx[data-layout=label] .mcx-in{grid-template-columns:minmax(0,1fr);padding:16px;gap:16px}
+ .mcx[data-layout=poster] .mcx-in{padding:0}.mcx[data-layout=poster] .mcx-main{padding:18px 16px}
+ .mcx .mcx-photo{position:relative;top:0;aspect-ratio:4/3}
+ .mcx[data-layout=poster] .mcx-blocks{grid-template-columns:minmax(0,1fr)}
+ .mcx-eco img{width:92px;height:70px}
+}
+/* 呈現設計: the page designer, used in the guide. */
+.les.wide{grid-template-columns:minmax(0,1fr);gap:30px;--accent:var(--mint)}.les.wide .say{order:0;display:grid;grid-template-columns:minmax(0,1.38fr) minmax(270px,.62fr);gap:0 clamp(24px,4.4vw,76px);align-items:end}.les.wide .say>:not(.todo){grid-column:1}.les.wide .todo{grid-column:2;grid-row:1/5;margin:0}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+#exRail{display:flex;gap:8px;overflow-x:auto;padding:4px 2px 12px;scrollbar-width:thin;scrollbar-color:#ffffff33 transparent}
+#exRail button{position:relative;flex:none;width:58px;height:58px;border-radius:12px;overflow:hidden;background:#fff;opacity:.72;border:2px solid transparent;transition:opacity .2s,border-color .2s}
+#exRail button:hover{opacity:1}#exRail button[aria-pressed=true]{opacity:1;border-color:var(--accent)}
+#exRail .cut{width:100%;height:100%}
+#exRail .made:after{content:"";position:absolute;right:4px;top:4px;width:9px;height:9px;border-radius:50%;background:#1f8f70;border:1.5px solid #fff}
+.exWrap{display:grid;grid-template-columns:minmax(0,1fr) 360px;gap:18px;align-items:start}
+.exView{min-width:0}
+.exBar{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:10px}
+.exBar b{margin-right:auto;font:600 16px var(--serif);min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.exBtn{min-height:38px;padding:0 14px;border-radius:30px;border:1px solid #ffffff30;color:#e8f2ef;font-size:14px}
+.exBtn:hover:not(:disabled){border-color:var(--accent)}.exBtn:disabled{opacity:.4;cursor:default}.exBtn[aria-pressed=true]{background:#eef3f1;color:#0b1210}
+.exBtn.go{background:var(--accent);color:#04120f;border-color:transparent;font-weight:600}
+#exStage{height:min(74vh,720px);overflow-y:auto;border-radius:18px;border:1px solid #ffffff26;background:#05080a;transition:width .35s;margin:0 auto;width:100%;scrollbar-width:thin;scrollbar-color:#8886 transparent}
+#exStage.phone{width:min(390px,100%)}
+#exStage .mcx-block{cursor:pointer}#exStage .mcx-block:hover{border-color:var(--mcx)}
+.exPanel{border:1px solid #ffffff22;border-radius:18px;background:#0b1112;padding:14px;display:flex;flex-direction:column;height:calc(min(74vh,720px) + 48px)}
+.exTabs{display:grid;grid-template-columns:repeat(3,1fr);gap:4px;padding:4px;border-radius:12px;background:#ffffff0d;margin-bottom:14px}
+.exTabs button{min-height:38px;border-radius:9px;font-size:14px;color:#c7d3d0}.exTabs button[aria-selected=true]{background:#eef3f1;color:#0b1210;font-weight:600}
+.exPane{flex:1;overflow-y:auto;min-height:0;padding:0 4px 8px;scrollbar-width:thin;scrollbar-color:#ffffff33 transparent}
+.exPane h4{margin:16px 0 8px;font-size:13.5px;font-weight:600;color:#dfe8e5}.exPane h4:first-child{margin-top:0}
+.exPane .seg{display:flex;flex-wrap:wrap;gap:6px}
+.exPane .seg button{position:relative;display:flex;align-items:center;gap:8px;min-height:38px;padding:0 12px;border-radius:10px;border:1px solid #ffffff24;font-size:13.5px;color:#dbe6e2}
+.exPane .seg button:hover{border-color:#ffffff66}.exPane .seg button[aria-pressed=true]{border-color:var(--accent);background:color-mix(in srgb,var(--accent) 16%,transparent);color:#fff}
+.exSw{width:18px;height:18px;border-radius:50%;border:1px solid #ffffff55}.exSw.night{background:#050a0c}.exSw.archive{background:#17513e}.exSw.paper{background:#f3ecdc}.exSw.strata{background:#8a4e2a}.exSw.white{background:#fff}
+#exLayouts{display:grid;grid-template-columns:repeat(3,1fr)}#exLayouts button{flex-direction:column;padding:10px 4px;gap:6px;font-size:13px}
+.ly{display:grid;width:46px;height:32px;gap:2px;grid-template:repeat(2,1fr)/1fr 1.2fr}.ly s{background:#ffffff66;border-radius:2px}.ly s:first-child{background:var(--accent)}
+.ly.split s:first-child{grid-row:1/3}.ly.poster s:first-child{grid-column:1/3}.ly.label{width:26px;grid-template:1.4fr 1fr 1fr/1fr}
+#exAccents button{width:38px;height:38px;padding:0;justify-content:center;border-radius:50%}#exAccents i{width:24px;height:24px;border-radius:50%}
+.exColorRow{display:flex;align-items:center;gap:10px;margin-top:8px;font-size:13.5px;color:#c7d3d0}#exColor{width:52px;height:34px;padding:2px;border-radius:8px;border:1px solid #ffffff30;background:none;cursor:pointer}
+#exBlocks{list-style:none;margin:0;padding:0;display:grid;gap:6px}
+#exBlocks li{display:flex;align-items:center;gap:4px;min-height:48px;padding:0 6px 0 4px;border-radius:11px;border:1px solid #ffffff1c;background:#ffffff08;transition:border-color .2s,background .2s}
+#exBlocks li.off label{color:#81908c}#exBlocks li.hit,#exBlocks li.drag{border-color:var(--accent);background:color-mix(in srgb,var(--accent) 14%,#0b1112)}
+#exBlocks .grip{cursor:grab;touch-action:none;padding:10px 7px;color:#7f908c;user-select:none}
+#exBlocks label{flex:1;display:flex;gap:10px;align-items:center;font-size:14.5px;cursor:pointer;min-height:44px}#exBlocks label small{display:block;font-size:12px;color:#8b9b96}
+#exBlocks input{width:18px;height:18px;accent-color:var(--accent)}
+#exBlocks button{width:34px;height:36px;border-radius:8px;font-size:15px}#exBlocks button:hover:not(:disabled){background:#ffffff16}#exBlocks button:disabled{opacity:.25}
+.exPane :is(input:not([type]),textarea){width:100%;padding:10px 12px;border-radius:10px;border:1px solid #ffffff2a;background:#05090a;color:#eef5f2;font:inherit;font-size:16px;line-height:1.6}
+.exPane :is(input,textarea):focus-visible{outline:2px solid var(--accent);outline-offset:1px}.exPane textarea{resize:vertical;min-height:120px}
+.exPane ::placeholder{color:#7d8c88}
+.exField{display:grid;grid-template-columns:88px minmax(0,1fr) 36px;gap:6px;margin-bottom:6px}.exField button{border-radius:9px;font-size:18px}.exField button:hover{background:#ffffff16}
+.exFoot{border-top:1px solid #ffffff1a;padding-top:12px;display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+#exSaved{width:100%;font-size:13px;color:#9fb0ac;transition:color .2s}#exSaved.blip{color:var(--accent)}
+#exFullView{width:min(1180px,96vw);height:min(94dvh,1000px);max-width:none;max-height:none;padding:0;border:1px solid #ffffff30;border-radius:20px;background:#05080a;color:#eef5f2;overflow:hidden}
+#exFullView::backdrop{background:#000c}#exFullBody{height:100%;overflow-y:auto}
+#exFullClose{position:absolute;right:14px;top:14px;z-index:5;width:44px;height:44px;border-radius:50%;background:#0b1112;border:1px solid #ffffff40;color:#fff;font-size:22px}
+@media(max-width:1000px){.les.wide .say{display:block}.les.wide .todo{margin-top:22px}.exWrap{grid-template-columns:minmax(0,1fr)}.exPanel{height:auto}.exPane{max-height:none;overflow:visible}#exStage{height:min(46svh,520px)}.exView{position:sticky;top:56px;z-index:5;background:var(--deep);padding:8px 0 10px}}
+@media(max-width:560px){
+ #exStage{height:38svh}.exBar b{width:auto;flex:1 1 0;font-size:14px}.exBtn{min-height:42px;padding:0 13px}#exDesk,#exPhone{display:none}
+ .exPane .seg button{min-height:42px}#exBlocks button{width:40px;height:42px}
+ #exFullView{width:100vw;height:100dvh;border-radius:0;border:0}
+}
+@media(prefers-reduced-motion:reduce){.mcx-block,#exStage{transition:none}}</style></head><body>
 <noscript>這一頁需要開啟 JavaScript 才能操作。</noscript>
 <header id="bar"><a class="logo" href="index.html"><img src="assets/mark-app.png" alt="" width="40" height="40">MCurator</a><p id="who"></p><a class="home" href="index.html">回首頁</a></header>
 <main>
 <section id="start">
- <div class="open"><h1>挑一件標本，把工具都試一遍</h1><p>十四個示範都能直接操作，每試完一項，就在你的學習護照上蓋一個章。</p>
+ <div class="open"><h1>挑一件標本，把工具都試一遍</h1><p>十五個示範都能直接操作，每試完一項，就在你的學習護照上蓋一個章。</p>
  <div id="kinds" role="group" aria-label="標本類別"></div></div>
  <div class="table"><div id="board" role="group" aria-label="標本板，點一件開始"></div>
  <aside><div id="mine" aria-live="polite"></div><a class="go" href="#label">用這件標本開始</a></aside></div>
 </section>
+<section id="tools"><h2>一份標本資料，接上各種研究工具</h2><p>六種官方工具都讀寫同一份標本護照，在會員後台使用。點一列，直接試那個工具。</p><div id="toolRows"></div></section>
 <div id="lessons"></div>
 <section id="end"><div class="book"><div class="cover"><h2>你的學習護照</h2><p id="score"></p><p>接下來換成你自己的標本。官方工具在會員後台使用。</p><a class="go" href="https://mcurator.com/">加入會員，使用官方工具</a><button id="reset" class="plain">清除所有章，重新開始</button></div><div id="pages" role="list" aria-label="已蓋的章"></div></div></section>
 </main>
-<nav id="strip" aria-label="十四個示範"></nav>
+<nav id="strip" aria-label="十五個示範"></nav>
 <script>
-const cards=[{"type":"昆蟲","mc":"MC - 064101","sat":"SAT-MC-000601","group":"ALLOTOPUS","name":"Allotopus moellenkampi babai","common":"Golden stag beetle","place":"馬來西亞・霹靂","date":"2018/09/12","by":"MCurator Studio","access":"館藏級示範","pct":100,"tax":"Animalia → Arthropoda → Insecta → Coleoptera → Lucanidae → Allotopus","license":"CC BY-NC 4.0","lat":4.6,"lon":101.1,"review":"已審核","asset":"MC-ASSET-064101","catalog":"MC-64101","stamp":"典藏編碼 MC-GEO-64101","exportText":"QR · CSV · JSON — 可追溯匯出","source":"https://mcurator.com/assets/images/insect/hero-passport/allotopus-moellenkampi-babai.png","file":"assets/b99bbfa5ede052f9.png","link":"已連結 SAT","fit":"contain"},{"type":"植物","mc":"MC - 033012","sat":"SAT-MC-000412","group":"SOLIDAGO","name":"Solidago canadensis","common":"Canada goldenrod","place":"北美洲・溫帶草甸","date":"2022/04/18","by":"Herbarium digitization","access":"研究館藏公開","pct":91,"tax":"Plantae → Angiospermae → Asteraceae → Astereae → Solidago","license":"CC BY-SA 4.0","lat":47,"lon":-101,"review":"已審核","asset":"MC-ASSET-000412","catalog":"MC-33012","stamp":"典藏編碼 MC-GEO-33012","exportText":"QR · CSV · JSON - 皆維持解鎖","source":"https://mcurator.com/assets/images/plant/hero-passport/solidago-canadensis.png","file":"assets/f472a90aa0d89976.png","link":"已連結 SAT","fit":"contain"},{"type":"海洋","mc":"MC - 088204","sat":"SAT-MC-000788","group":"TACHYPLEUS","name":"Tachypleus tridentatus","common":"Tri-spine horseshoe crab","place":"台灣・西部沿岸","date":"2023/11/08","by":"Coastal survey team","access":"研究資料共享","pct":83,"tax":"Animalia → Arthropoda → Merostomata → Limulidae → Tachypleus","license":"CC BY 4.0","lat":23.6,"lon":120.1,"review":"未審核","asset":"MC-ASSET-000788","catalog":"MC-88204","stamp":"典藏編碼 MC-GEO-88204","exportText":"QR · CSV · JSON - 皆維持解鎖","source":"https://mcurator.com/assets/images/marine/hero-passport/tachypleus-tridentatus.png","file":"assets/0747da3d6e26877b.png","link":"已連結 SAT","fit":"contain"},{"type":"化石","mc":"MC - 010550","sat":"SAT-MC-000205","group":"TRILOBITA","name":"Harpides grimmi","common":"Ordovician trilobite","place":"瑞典 · 奧德維斯期","date":"地質標本 · 無採集日","by":"NRM Palaeo archive","access":"博物館數位館藏","pct":100,"tax":"Animalia → Arthropoda → Trilobita → Harpididae","license":"CC0 1.0","lat":59,"lon":15,"review":"已審核","asset":"MC-ASSET-000205","catalog":"MC-10550","stamp":"典藏編碼 MC-GEO-10550","exportText":"QR · CSV · JSON - 皆維持解鎖","source":"https://mcurator.com/assets/images/fossil/hero-passport/harpides-grimmi.png","file":"assets/9535ac3c2dffe094.png","link":"已驗證匯出","fit":"contain"},{"type":"鳥類","mc":"MC - 022018","sat":"SAT-MC-000218","group":"COPSYCHUS","name":"Copsychus saularis","common":"Oriental magpie-robin","place":"台灣・台北","date":"2024/03/14","by":"Bird banding team","access":"研究資料共享","pct":88,"tax":"Animalia → Chordata → Aves → Passeriformes → Muscicapidae → Copsychus","license":"CC BY 4.0","lat":25.04,"lon":121.55,"review":"已審核","asset":"MC-ASSET-000218","catalog":"MC-22018","stamp":"典藏編碼 MC-GEO-22018","exportText":"QR · CSV · JSON — 可追溯匯出","source":"https://mcurator.com/assets/images/bird/hero-passport/copsychus-saularis.png","file":"assets/69b2f211487fb353.png","link":"已連結 SAT","fit":"contain"},{"type":"礦石","mc":"MC - 051003","sat":"SAT-MC-000503","group":"QUARTZ","name":"Amethyst","common":"Purple quartz crystal","place":"巴西・米納斯吉拉斯","date":"2020/09/06","by":"Mineralogy collection","access":"館藏級示範","pct":94,"tax":"Mineral → Silicate → Quartz → Amethyst","license":"CC BY-NC 4.0","lat":-18.5,"lon":-44.2,"review":"已審核","asset":"MC-ASSET-000503","catalog":"MC-51003","stamp":"典藏編碼 MC-GEO-51003","exportText":"QR · CSV · JSON — 可追溯匯出","source":"https://mcurator.com/assets/images/mineral/hero-passport/amethyst-quartz.png","file":"assets/73671e11124b91ad.png","link":"已連結 SAT","fit":"contain"},{"type":"甲殼類","mc":"MC - 077041","sat":"SAT-MC-000741","group":"PSEUDOCARCINUS","name":"Pseudocarcinus gigas","common":"Tasmanian giant crab","place":"澳洲・塔斯馬尼亞","date":"2023/07/22","by":"Marine survey team","access":"研究館藏公開","pct":86,"tax":"Animalia → Arthropoda → Malacostraca → Decapoda → Oziidae → Pseudocarcinus","license":"CC BY-SA 4.0","lat":-42,"lon":146.7,"review":"已審核","asset":"MC-ASSET-000741","catalog":"MC-77041","stamp":"典藏編碼 MC-GEO-77041","exportText":"QR · CSV · JSON — 可追溯匯出","source":"https://mcurator.com/assets/images/crustacean/hero-passport/pseudocarcinus-gigas.png","file":"assets/e07ed811c2bc3fa0.png","link":"已連結 SAT","fit":"contain"},{"type":"貝殼","mc":"MC - 066022","sat":"SAT-MC-000622","group":"BUCCINUM","name":"Buccinum undatum","common":"Common whelk","place":"挪威・卑爾根","date":"2022/11/03","by":"Malacology archive","access":"博物館數位館藏","pct":92,"tax":"Animalia → Mollusca → Gastropoda → Neogastropoda → Buccinidae → Buccinum","license":"CC0 1.0","lat":60.39,"lon":5.32,"review":"已審核","asset":"MC-ASSET-000622","catalog":"MC-66022","stamp":"典藏編碼 MC-GEO-66022","exportText":"QR · CSV · JSON — 可追溯匯出","source":"https://mcurator.com/assets/images/shell/hero-passport/buccinum-undatum.png","file":"assets/87d906ca888727d1.png","link":"已連結 SAT","fit":"contain"},{"type":"恐龍復原","mc":"MC - 099001","sat":"SAT-MC-000901","group":"YUTYRANNUS","name":"Yutyrannus huali","common":"Feathered tyrannosaur","place":"中國・遼寧","date":"白堊紀早期 · 地質復原","by":"Paleo reconstruction studio","access":"學術復原示範","pct":100,"tax":"Animalia → Chordata → Dinosauria → Tyrannosauroidea → Yutyrannus","license":"CC BY-NC 4.0","lat":41.6,"lon":122.8,"review":"已審核","asset":"MC-ASSET-000901","catalog":"MC-99001","stamp":"典藏編碼 MC-GEO-99001","exportText":"QR · CSV · JSON — 可追溯匯出","source":"https://mcurator.com/assets/images/dino/hero-passport/yutyrannus-huali.png","file":"assets/0afb0837da78fa06.png","link":"已驗證匯出","fit":"cover"},{"type":"學術復原","mc":"MC - 099002","sat":"SAT-MC-000902","group":"OVATIOVERMIS","name":"Ovatiovermis cribratus","common":"Cambrian lobopodian","place":"加拿大・伯吉斯頁岩","date":"寒武紀 · 化石復原","by":"Paleo illustration lab","access":"研究資料共享","pct":95,"tax":"Animalia → Lobopodia → Ovatiovermis","license":"CC BY 4.0","lat":51.4,"lon":-116.5,"review":"已審核","asset":"MC-ASSET-000902","catalog":"MC-99002","stamp":"典藏編碼 MC-GEO-99002","exportText":"QR · CSV · JSON — 可追溯匯出","source":"https://mcurator.com/assets/images/paleo/hero-passport/ovatiovermis-cribratus.png","file":"assets/bcaf723801102e6d.png","link":"已連結 SAT","fit":"cover"},{"type":"鱗翅目","mc":"MC - 064201","sat":"SAT-MC-000616","group":"KANISKA","name":"Kaniska canace","common":"Blue admiral","place":"台灣・南投","date":"2022/08/30","by":"Lin Mei-hua","access":"研究資料共享","pct":83,"tax":"Animalia → Arthropoda → Insecta → Lepidoptera → Nymphalidae → Kaniska","license":"CC BY 4.0","lat":23.9,"lon":120.9,"review":"未審核","asset":"MC-ASSET-000616","catalog":"MC-64201","stamp":"典藏編碼 MC-GEO-64201","exportText":"QR · CSV · JSON — 可追溯匯出","source":"https://mcurator.com/assets/images/lepidoptera/hero-passport/kaniska-canace.png","file":"assets/14f04fb143a74f16.png","link":"已連結 SAT","fit":"contain"},{"type":"古生物","mc":"MC - 099101","sat":"SAT-MC-000911","group":"UTAHNAX","name":"Utahnax vannieri","common":"Anomalocarid predator","place":"美國・猶他州","date":"寒武紀 · 化石復原","by":"Paleo reconstruction studio","access":"學術復原示範","pct":97,"tax":"Animalia → Radiodonta → Anomalocarididae → Utahnax","license":"CC BY-NC 4.0","lat":39.5,"lon":-111.6,"review":"已審核","asset":"MC-ASSET-000911","catalog":"MC-99101","stamp":"典藏編碼 MC-GEO-99101","exportText":"QR · CSV · JSON — 可追溯匯出","source":"https://mcurator.com/assets/images/paleobio/hero-passport/utahnax-vannieri.png","file":"assets/1038cc9f19d276f7.png","link":"已連結 SAT","fit":"cover"},{"type":"絕種生物","mc":"MC - 099102","sat":"SAT-MC-000912","group":"THYLACINUS","name":"Thylacinus potens","common":"Tasmanian tiger","place":"澳洲・塔斯馬尼亞","date":"1936 · 最後紀錄","by":"Museum archive","access":"館藏級示範","pct":100,"tax":"Animalia → Chordata → Mammalia → Dasyuromorphia → Thylacinidae","license":"CC0 1.0","lat":-42,"lon":146.7,"review":"已審核","asset":"MC-ASSET-000912","catalog":"MC-99102","stamp":"典藏編碼 MC-GEO-99102","exportText":"QR · CSV · JSON — 可追溯匯出","source":"https://mcurator.com/assets/images/extinct/hero-passport/thylacinus-potens.png","file":"assets/a33c4bac53e3abae.png","link":"已驗證匯出","fit":"cover"},{"type":"軟骨魚","mc":"MC - 099103","sat":"SAT-MC-000913","group":"STETHACANTHUS","name":"Stethacanthus altonensis","common":"Ironing-board shark","place":"美國・密蘇里","date":"石炭紀 · 化石復原","by":"Paleo illustration lab","access":"研究資料共享","pct":94,"tax":"Animalia → Chondrichthyes → Stethacanthidae → Stethacanthus","license":"CC BY 4.0","lat":38.5,"lon":-92.5,"review":"已審核","asset":"MC-ASSET-000913","catalog":"MC-99103","stamp":"典藏編碼 MC-GEO-99103","exportText":"QR · CSV · JSON — 可追溯匯出","source":"https://mcurator.com/assets/images/chondrichthyes/hero-passport/stethacanthus-altonensis.png","file":"assets/61ee35f20bf3b331.png","link":"已連結 SAT","fit":"cover"},{"type":"棘魚綱","mc":"MC - 099104","sat":"SAT-MC-000914","group":"DINICHTHYS","name":"Dinichthys terrelli","common":"Devonian armored fish","place":"美國・俄亥俄","date":"泥盆紀晚期 · 化石復原","by":"Paleo reconstruction studio","access":"學術復原示範","pct":96,"tax":"Animalia → Chordata → Placodermi → Arthrodira → Dinichthys","license":"CC BY-NC 4.0","lat":40.3,"lon":-82.8,"review":"已審核","asset":"MC-ASSET-000914","catalog":"MC-99104","stamp":"典藏編碼 MC-GEO-99104","exportText":"QR · CSV · JSON — 可追溯匯出","source":"https://mcurator.com/assets/images/acanthodii/hero-passport/dinichthys-terrelli.png","file":"assets/212bed3ac19f51af.png","link":"已連結 SAT","fit":"cover"},{"type":"哺乳類","mc":"MC - 099105","sat":"SAT-MC-000915","group":"ODOBENOCETOPS","name":"Odobenocetops peruvianus","common":"Prehistoric walrus whale","place":"秘魯・皮斯科盆地","date":"中新世 · 古環境復原","by":"Paleo illustration lab","access":"研究資料共享","pct":93,"tax":"Animalia → Chordata → Mammalia → Cetacea → Odobenocetops","license":"CC BY 4.0","lat":-14,"lon":-76.1,"review":"已審核","asset":"MC-ASSET-000915","catalog":"MC-99105","stamp":"典藏編碼 MC-GEO-99105","exportText":"QR · CSV · JSON — 可追溯匯出","source":"https://mcurator.com/assets/images/mammal/hero-passport/odobenocetops-peruvianus.png","file":"assets/3c4cd43fde0be63c.png","link":"已連結 SAT","fit":"cover"},{"type":"種子","mc":"MC - 064301","sat":"SAT-MC-000617","group":"CASTANOSPERMUM","name":"Castanospermum australe","common":"Moreton Bay chestnut seed","place":"澳洲・昆士蘭","date":"2023/03/14","by":"Seed bank digitization","access":"研究館藏公開","pct":88,"tax":"Plantae → Angiospermae → Fabaceae → Castanospermum","license":"CC BY-SA 4.0","lat":-22.5,"lon":144.5,"review":"已審核","asset":"MC-ASSET-000617","catalog":"MC-64301","stamp":"典藏編碼 MC-GEO-64301","exportText":"QR · CSV · JSON — 可追溯匯出","source":"https://mcurator.com/assets/images/seed/hero-passport/castanospermum-australis.png","file":"assets/75f5ce96ca12853f.png","link":"已連結 SAT","fit":"contain"},{"type":"菌菇","mc":"MC - 064401","sat":"SAT-MC-000618","group":"CRATERELLUS","name":"Craterellus cornucopioides","common":"Black trumpet","place":"法國・阿韋龍","date":"2023/10/06","by":"Mycology digitization lab","access":"研究館藏公開","pct":86,"tax":"Fungi → Basidiomycota → Agaricomycetes → Cantharellales → Craterellaceae","license":"CC BY-SA 4.0","lat":44.35,"lon":2.57,"review":"已審核","asset":"MC-ASSET-000618","catalog":"MC-64401","stamp":"典藏編碼 MC-GEO-64401","exportText":"QR · CSV · JSON — 可追溯匯出","source":"https://mcurator.com/assets/images/fungi/hero-passport/craterellus-cornucopioides.png","file":"assets/26e0b847967f6acc.png","link":"已連結 SAT","fit":"contain"},{"type":"骨骼標本","mc":"MC - 064402","sat":"SAT-MC-000619","group":"MANIS","name":"Manis pentadactyla","common":"Chinese pangolin skeleton","place":"台灣・台北","date":"2019/04/22","by":"Vertebrate collections","access":"館藏級示範","pct":91,"tax":"Animalia → Chordata → Mammalia → Pholidota → Manidae → Manis","license":"CC BY-NC 4.0","lat":25.04,"lon":121.55,"review":"已審核","asset":"MC-ASSET-000619","catalog":"MC-64402","stamp":"典藏編碼 MC-GEO-64402","exportText":"QR · CSV · JSON — 可追溯匯出","source":"https://mcurator.com/assets/images/skeleton/hero-passport/manis-pentadactyla.png","file":"assets/fbe17aca0ffe3165.png","link":"已連結 SAT","fit":"contain"},{"type":"衣藻","name":"Chlamydomonas reinhardtii","mc":"MC - MI74102","catalog":"MC-MI74102","group":"CHLAMYDOMONAS","common":"萊茵衣藻","place":"Mcurator lab","by":"Laboratory documentation","date":"未提供實驗日期","access":"限研究可見","sat":"SAT-MC-000507","asset":"MC-ASSET-000507","review":"已審核","tax":"Eukaryota → Viridiplantae → Chlorophyta → Chlorophyceae → Chlamydomonadales → Chlamydomonadaceae → Chlamydomonas → Chlamydomonas reinhardtii","license":"CC BY-NC 4.0（示範）","stamp":"NHM • MC • BOT-MI74102 • β","pct":94,"exportText":"QR • CSV • JSON — 可追溯匯出","file":"assets/alga.jpg","source":"https://mcurator.com/","note":"官網流程示例日期欄顯示三疊紀晚期，與實驗室紀錄不符，日期待核對。","link":"實驗室示例","fit":"cover"}],images=["assets/mark-app.png","assets/planet-preview.jpg","assets/clouds.jpg","assets/specimen-00.png","assets/specimen-01.png","assets/specimen-02.png","assets/specimen-03.png","assets/specimen-04.png","assets/specimen-05.png","assets/specimen-06.png","assets/specimen-07.png","assets/specimen-08.png","assets/specimen-09.png","assets/specimen-10.png","assets/specimen-11.png","assets/specimen-12.png","assets/specimen-13.png","assets/specimen-14.png","assets/specimen-15.png","assets/specimen-16.png","assets/specimen-17.png","assets/specimen-18.png","assets/specimen-19.jpg","assets/field-0.jpg","assets/field-1.jpg","assets/field-2.jpg","assets/field-3.jpg","assets/field-4.jpg","assets/field-5.jpg","assets/field-6.jpg","assets/field-7.jpg","assets/field-8.jpg","assets/relief-00.png","assets/relief-01.png","assets/relief-02.png","assets/relief-03.png","assets/relief-04.png","assets/relief-05.png","assets/relief-06.png","assets/relief-07.png","assets/relief-08.png","assets/relief-09.png","assets/relief-10.png","assets/relief-11.png","assets/relief-12.png","assets/relief-13.png","assets/relief-14.png","assets/relief-15.png","assets/relief-16.png","assets/relief-17.png","assets/relief-18.png","assets/relief-19.png"];
+const cards=[{"type":"昆蟲","mc":"MC - 064101","sat":"SAT-MC-000601","group":"ALLOTOPUS","name":"Allotopus moellenkampi babai","common":"Golden stag beetle","place":"馬來西亞・霹靂","date":"2018/09/12","by":"MCurator Studio","access":"館藏級示範","pct":100,"tax":"Animalia → Arthropoda → Insecta → Coleoptera → Lucanidae → Allotopus","license":"CC BY-NC 4.0","lat":4.6,"lon":101.1,"review":"已審核","asset":"MC-ASSET-064101","catalog":"MC-64101","stamp":"典藏編碼 MC-GEO-64101","exportText":"QR · CSV · JSON — 可追溯匯出","source":"https://mcurator.com/assets/images/insect/hero-passport/allotopus-moellenkampi-babai.png","file":"assets/b99bbfa5ede052f9.png","link":"已連結 SAT","fit":"contain"},{"type":"植物","mc":"MC - 033012","sat":"SAT-MC-000412","group":"SOLIDAGO","name":"Solidago canadensis","common":"Canada goldenrod","place":"北美洲・溫帶草甸","date":"2022/04/18","by":"Herbarium digitization","access":"研究館藏公開","pct":91,"tax":"Plantae → Angiospermae → Asteraceae → Astereae → Solidago","license":"CC BY-SA 4.0","lat":47,"lon":-101,"review":"已審核","asset":"MC-ASSET-000412","catalog":"MC-33012","stamp":"典藏編碼 MC-GEO-33012","exportText":"QR · CSV · JSON - 皆維持解鎖","source":"https://mcurator.com/assets/images/plant/hero-passport/solidago-canadensis.png","file":"assets/f472a90aa0d89976.png","link":"已連結 SAT","fit":"contain"},{"type":"海洋","mc":"MC - 088204","sat":"SAT-MC-000788","group":"TACHYPLEUS","name":"Tachypleus tridentatus","common":"Tri-spine horseshoe crab","place":"台灣・西部沿岸","date":"2023/11/08","by":"Coastal survey team","access":"研究資料共享","pct":83,"tax":"Animalia → Arthropoda → Merostomata → Limulidae → Tachypleus","license":"CC BY 4.0","lat":23.6,"lon":120.1,"review":"未審核","asset":"MC-ASSET-000788","catalog":"MC-88204","stamp":"典藏編碼 MC-GEO-88204","exportText":"QR · CSV · JSON - 皆維持解鎖","source":"https://mcurator.com/assets/images/marine/hero-passport/tachypleus-tridentatus.png","file":"assets/0747da3d6e26877b.png","link":"已連結 SAT","fit":"contain"},{"type":"化石","mc":"MC - 010550","sat":"SAT-MC-000205","group":"TRILOBITA","name":"Harpides grimmi","common":"Ordovician trilobite","place":"瑞典 · 奧德維斯期","date":"地質標本 · 無採集日","by":"NRM Palaeo archive","access":"博物館數位館藏","pct":100,"tax":"Animalia → Arthropoda → Trilobita → Harpididae","license":"CC0 1.0","lat":59,"lon":15,"review":"已審核","asset":"MC-ASSET-000205","catalog":"MC-10550","stamp":"典藏編碼 MC-GEO-10550","exportText":"QR · CSV · JSON - 皆維持解鎖","source":"https://mcurator.com/assets/images/fossil/hero-passport/harpides-grimmi.png","file":"assets/9535ac3c2dffe094.png","link":"已驗證匯出","fit":"contain"},{"type":"鳥類","mc":"MC - 022018","sat":"SAT-MC-000218","group":"COPSYCHUS","name":"Copsychus saularis","common":"Oriental magpie-robin","place":"台灣・台北","date":"2024/03/14","by":"Bird banding team","access":"研究資料共享","pct":88,"tax":"Animalia → Chordata → Aves → Passeriformes → Muscicapidae → Copsychus","license":"CC BY 4.0","lat":25.04,"lon":121.55,"review":"已審核","asset":"MC-ASSET-000218","catalog":"MC-22018","stamp":"典藏編碼 MC-GEO-22018","exportText":"QR · CSV · JSON — 可追溯匯出","source":"https://mcurator.com/assets/images/bird/hero-passport/copsychus-saularis.png","file":"assets/69b2f211487fb353.png","link":"已連結 SAT","fit":"contain"},{"type":"礦石","mc":"MC - 051003","sat":"SAT-MC-000503","group":"QUARTZ","name":"Amethyst","common":"Purple quartz crystal","place":"巴西・米納斯吉拉斯","date":"2020/09/06","by":"Mineralogy collection","access":"館藏級示範","pct":94,"tax":"Mineral → Silicate → Quartz → Amethyst","license":"CC BY-NC 4.0","lat":-18.5,"lon":-44.2,"review":"已審核","asset":"MC-ASSET-000503","catalog":"MC-51003","stamp":"典藏編碼 MC-GEO-51003","exportText":"QR · CSV · JSON — 可追溯匯出","source":"https://mcurator.com/assets/images/mineral/hero-passport/amethyst-quartz.png","file":"assets/73671e11124b91ad.png","link":"已連結 SAT","fit":"contain"},{"type":"甲殼類","mc":"MC - 077041","sat":"SAT-MC-000741","group":"PSEUDOCARCINUS","name":"Pseudocarcinus gigas","common":"Tasmanian giant crab","place":"澳洲・塔斯馬尼亞","date":"2023/07/22","by":"Marine survey team","access":"研究館藏公開","pct":86,"tax":"Animalia → Arthropoda → Malacostraca → Decapoda → Oziidae → Pseudocarcinus","license":"CC BY-SA 4.0","lat":-42,"lon":146.7,"review":"已審核","asset":"MC-ASSET-000741","catalog":"MC-77041","stamp":"典藏編碼 MC-GEO-77041","exportText":"QR · CSV · JSON — 可追溯匯出","source":"https://mcurator.com/assets/images/crustacean/hero-passport/pseudocarcinus-gigas.png","file":"assets/e07ed811c2bc3fa0.png","link":"已連結 SAT","fit":"contain"},{"type":"貝殼","mc":"MC - 066022","sat":"SAT-MC-000622","group":"BUCCINUM","name":"Buccinum undatum","common":"Common whelk","place":"挪威・卑爾根","date":"2022/11/03","by":"Malacology archive","access":"博物館數位館藏","pct":92,"tax":"Animalia → Mollusca → Gastropoda → Neogastropoda → Buccinidae → Buccinum","license":"CC0 1.0","lat":60.39,"lon":5.32,"review":"已審核","asset":"MC-ASSET-000622","catalog":"MC-66022","stamp":"典藏編碼 MC-GEO-66022","exportText":"QR · CSV · JSON — 可追溯匯出","source":"https://mcurator.com/assets/images/shell/hero-passport/buccinum-undatum.png","file":"assets/87d906ca888727d1.png","link":"已連結 SAT","fit":"contain"},{"type":"恐龍復原","mc":"MC - 099001","sat":"SAT-MC-000901","group":"YUTYRANNUS","name":"Yutyrannus huali","common":"Feathered tyrannosaur","place":"中國・遼寧","date":"白堊紀早期 · 地質復原","by":"Paleo reconstruction studio","access":"學術復原示範","pct":100,"tax":"Animalia → Chordata → Dinosauria → Tyrannosauroidea → Yutyrannus","license":"CC BY-NC 4.0","lat":41.6,"lon":122.8,"review":"已審核","asset":"MC-ASSET-000901","catalog":"MC-99001","stamp":"典藏編碼 MC-GEO-99001","exportText":"QR · CSV · JSON — 可追溯匯出","source":"https://mcurator.com/assets/images/dino/hero-passport/yutyrannus-huali.png","file":"assets/0afb0837da78fa06.png","link":"已驗證匯出","fit":"cover"},{"type":"學術復原","mc":"MC - 099002","sat":"SAT-MC-000902","group":"OVATIOVERMIS","name":"Ovatiovermis cribratus","common":"Cambrian lobopodian","place":"加拿大・伯吉斯頁岩","date":"寒武紀 · 化石復原","by":"Paleo illustration lab","access":"研究資料共享","pct":95,"tax":"Animalia → Lobopodia → Ovatiovermis","license":"CC BY 4.0","lat":51.4,"lon":-116.5,"review":"已審核","asset":"MC-ASSET-000902","catalog":"MC-99002","stamp":"典藏編碼 MC-GEO-99002","exportText":"QR · CSV · JSON — 可追溯匯出","source":"https://mcurator.com/assets/images/paleo/hero-passport/ovatiovermis-cribratus.png","file":"assets/bcaf723801102e6d.png","link":"已連結 SAT","fit":"cover"},{"type":"鱗翅目","mc":"MC - 064201","sat":"SAT-MC-000616","group":"KANISKA","name":"Kaniska canace","common":"Blue admiral","place":"台灣・南投","date":"2022/08/30","by":"Lin Mei-hua","access":"研究資料共享","pct":83,"tax":"Animalia → Arthropoda → Insecta → Lepidoptera → Nymphalidae → Kaniska","license":"CC BY 4.0","lat":23.9,"lon":120.9,"review":"未審核","asset":"MC-ASSET-000616","catalog":"MC-64201","stamp":"典藏編碼 MC-GEO-64201","exportText":"QR · CSV · JSON — 可追溯匯出","source":"https://mcurator.com/assets/images/lepidoptera/hero-passport/kaniska-canace.png","file":"assets/14f04fb143a74f16.png","link":"已連結 SAT","fit":"contain"},{"type":"古生物","mc":"MC - 099101","sat":"SAT-MC-000911","group":"UTAHNAX","name":"Utahnax vannieri","common":"Anomalocarid predator","place":"美國・猶他州","date":"寒武紀 · 化石復原","by":"Paleo reconstruction studio","access":"學術復原示範","pct":97,"tax":"Animalia → Radiodonta → Anomalocarididae → Utahnax","license":"CC BY-NC 4.0","lat":39.5,"lon":-111.6,"review":"已審核","asset":"MC-ASSET-000911","catalog":"MC-99101","stamp":"典藏編碼 MC-GEO-99101","exportText":"QR · CSV · JSON — 可追溯匯出","source":"https://mcurator.com/assets/images/paleobio/hero-passport/utahnax-vannieri.png","file":"assets/1038cc9f19d276f7.png","link":"已連結 SAT","fit":"cover"},{"type":"絕種生物","mc":"MC - 099102","sat":"SAT-MC-000912","group":"THYLACINUS","name":"Thylacinus potens","common":"Tasmanian tiger","place":"澳洲・塔斯馬尼亞","date":"1936 · 最後紀錄","by":"Museum archive","access":"館藏級示範","pct":100,"tax":"Animalia → Chordata → Mammalia → Dasyuromorphia → Thylacinidae","license":"CC0 1.0","lat":-42,"lon":146.7,"review":"已審核","asset":"MC-ASSET-000912","catalog":"MC-99102","stamp":"典藏編碼 MC-GEO-99102","exportText":"QR · CSV · JSON — 可追溯匯出","source":"https://mcurator.com/assets/images/extinct/hero-passport/thylacinus-potens.png","file":"assets/a33c4bac53e3abae.png","link":"已驗證匯出","fit":"cover"},{"type":"軟骨魚","mc":"MC - 099103","sat":"SAT-MC-000913","group":"STETHACANTHUS","name":"Stethacanthus altonensis","common":"Ironing-board shark","place":"美國・密蘇里","date":"石炭紀 · 化石復原","by":"Paleo illustration lab","access":"研究資料共享","pct":94,"tax":"Animalia → Chondrichthyes → Stethacanthidae → Stethacanthus","license":"CC BY 4.0","lat":38.5,"lon":-92.5,"review":"已審核","asset":"MC-ASSET-000913","catalog":"MC-99103","stamp":"典藏編碼 MC-GEO-99103","exportText":"QR · CSV · JSON — 可追溯匯出","source":"https://mcurator.com/assets/images/chondrichthyes/hero-passport/stethacanthus-altonensis.png","file":"assets/61ee35f20bf3b331.png","link":"已連結 SAT","fit":"cover"},{"type":"棘魚綱","mc":"MC - 099104","sat":"SAT-MC-000914","group":"DINICHTHYS","name":"Dinichthys terrelli","common":"Devonian armored fish","place":"美國・俄亥俄","date":"泥盆紀晚期 · 化石復原","by":"Paleo reconstruction studio","access":"學術復原示範","pct":96,"tax":"Animalia → Chordata → Placodermi → Arthrodira → Dinichthys","license":"CC BY-NC 4.0","lat":40.3,"lon":-82.8,"review":"已審核","asset":"MC-ASSET-000914","catalog":"MC-99104","stamp":"典藏編碼 MC-GEO-99104","exportText":"QR · CSV · JSON — 可追溯匯出","source":"https://mcurator.com/assets/images/acanthodii/hero-passport/dinichthys-terrelli.png","file":"assets/212bed3ac19f51af.png","link":"已連結 SAT","fit":"cover"},{"type":"哺乳類","mc":"MC - 099105","sat":"SAT-MC-000915","group":"ODOBENOCETOPS","name":"Odobenocetops peruvianus","common":"Prehistoric walrus whale","place":"秘魯・皮斯科盆地","date":"中新世 · 古環境復原","by":"Paleo illustration lab","access":"研究資料共享","pct":93,"tax":"Animalia → Chordata → Mammalia → Cetacea → Odobenocetops","license":"CC BY 4.0","lat":-14,"lon":-76.1,"review":"已審核","asset":"MC-ASSET-000915","catalog":"MC-99105","stamp":"典藏編碼 MC-GEO-99105","exportText":"QR · CSV · JSON — 可追溯匯出","source":"https://mcurator.com/assets/images/mammal/hero-passport/odobenocetops-peruvianus.png","file":"assets/3c4cd43fde0be63c.png","link":"已連結 SAT","fit":"cover"},{"type":"種子","mc":"MC - 064301","sat":"SAT-MC-000617","group":"CASTANOSPERMUM","name":"Castanospermum australe","common":"Moreton Bay chestnut seed","place":"澳洲・昆士蘭","date":"2023/03/14","by":"Seed bank digitization","access":"研究館藏公開","pct":88,"tax":"Plantae → Angiospermae → Fabaceae → Castanospermum","license":"CC BY-SA 4.0","lat":-22.5,"lon":144.5,"review":"已審核","asset":"MC-ASSET-000617","catalog":"MC-64301","stamp":"典藏編碼 MC-GEO-64301","exportText":"QR · CSV · JSON — 可追溯匯出","source":"https://mcurator.com/assets/images/seed/hero-passport/castanospermum-australis.png","file":"assets/75f5ce96ca12853f.png","link":"已連結 SAT","fit":"contain"},{"type":"菌菇","mc":"MC - 064401","sat":"SAT-MC-000618","group":"CRATERELLUS","name":"Craterellus cornucopioides","common":"Black trumpet","place":"法國・阿韋龍","date":"2023/10/06","by":"Mycology digitization lab","access":"研究館藏公開","pct":86,"tax":"Fungi → Basidiomycota → Agaricomycetes → Cantharellales → Craterellaceae","license":"CC BY-SA 4.0","lat":44.35,"lon":2.57,"review":"已審核","asset":"MC-ASSET-000618","catalog":"MC-64401","stamp":"典藏編碼 MC-GEO-64401","exportText":"QR · CSV · JSON — 可追溯匯出","source":"https://mcurator.com/assets/images/fungi/hero-passport/craterellus-cornucopioides.png","file":"assets/26e0b847967f6acc.png","link":"已連結 SAT","fit":"contain"},{"type":"骨骼標本","mc":"MC - 064402","sat":"SAT-MC-000619","group":"MANIS","name":"Manis pentadactyla","common":"Chinese pangolin skeleton","place":"台灣・台北","date":"2019/04/22","by":"Vertebrate collections","access":"館藏級示範","pct":91,"tax":"Animalia → Chordata → Mammalia → Pholidota → Manidae → Manis","license":"CC BY-NC 4.0","lat":25.04,"lon":121.55,"review":"已審核","asset":"MC-ASSET-000619","catalog":"MC-64402","stamp":"典藏編碼 MC-GEO-64402","exportText":"QR · CSV · JSON — 可追溯匯出","source":"https://mcurator.com/assets/images/skeleton/hero-passport/manis-pentadactyla.png","file":"assets/fbe17aca0ffe3165.png","link":"已連結 SAT","fit":"contain"},{"type":"衣藻","name":"Chlamydomonas reinhardtii","mc":"MC - MI74102","catalog":"MC-MI74102","group":"CHLAMYDOMONAS","common":"萊茵衣藻","place":"Mcurator lab","by":"Laboratory documentation","date":"未提供實驗日期","access":"限研究可見","sat":"SAT-MC-000507","asset":"MC-ASSET-000507","review":"已審核","tax":"Eukaryota → Viridiplantae → Chlorophyta → Chlorophyceae → Chlamydomonadales → Chlamydomonadaceae → Chlamydomonas → Chlamydomonas reinhardtii","license":"CC BY-NC 4.0（示範）","stamp":"NHM • MC • BOT-MI74102 • β","pct":94,"exportText":"QR • CSV • JSON — 可追溯匯出","file":"assets/alga.jpg","source":"https://mcurator.com/","note":"官網流程示例日期欄顯示三疊紀晚期，與實驗室紀錄不符，日期待核對。","link":"實驗室示例","fit":"cover"}],images=["assets/mark-app.png","assets/planet-preview.jpg","assets/clouds.jpg","assets/specimen-00.png","assets/specimen-01.png","assets/specimen-02.png","assets/specimen-03.png","assets/specimen-04.png","assets/specimen-05.png","assets/specimen-06.png","assets/specimen-07.png","assets/specimen-08.png","assets/specimen-09.png","assets/specimen-10.png","assets/specimen-11.png","assets/specimen-12.png","assets/specimen-13.png","assets/specimen-14.png","assets/specimen-15.png","assets/specimen-16.png","assets/specimen-17.png","assets/specimen-18.png","assets/specimen-19.jpg","assets/field-0.jpg","assets/field-1.jpg","assets/field-2.jpg","assets/field-3.jpg","assets/field-4.jpg","assets/field-5.jpg","assets/field-6.jpg","assets/field-7.jpg","assets/field-8.jpg","assets/relief-00.png","assets/relief-01.png","assets/relief-02.png","assets/relief-03.png","assets/relief-04.png","assets/relief-05.png","assets/relief-06.png","assets/relief-07.png","assets/relief-08.png","assets/relief-09.png","assets/relief-10.png","assets/relief-11.png","assets/relief-12.png","assets/relief-13.png","assets/relief-14.png","assets/relief-15.png","assets/relief-16.png","assets/relief-17.png","assets/relief-18.png","assets/relief-19.png"],zones=[["霧林溪谷","霧沿谷底流動，坡面隨光線顯出樹冠起伏。","forest","072321","aee398","659984","afffca",1],["溫帶草甸","緩丘之間有一道淺谷，草籽跟著風掠過坡面。","grass","232b1c","eac46c","bcae75","ffdc82",3],["潮間帶沙洲","潮線推進，海水沿著潮溝淹過低窪沙洲。","tide","092530","edc995","669f9f","a4fff0",2],["古海沉積岩層","沿露頭追蹤層理，觀察侵蝕切出的階狀岩壁。","strata","281e18","ffc886","b3997b","ffdf9a",4],["低丘林緣","風穿過河谷，沿著平原和山林交界吹向坡頂。","woods","0c2828","c7d887","679c90","c7f8b1",6],["晶岩山脊","移動光線，看稜角分明的岩脊與晶面一一反光。","crystal","211930","e0adfa","937eae","f3c6ff",0],["大陸棚坡折","從淺棚往深處延伸，坡度增加，水中光束逐漸變暗。","shelf","041c31","64c4d7","1e6382","8aeafe",2],["峽灣礫岸","沿岩岸看狹長的水道，漣漪在灣口交疊。","fjord","102330","b1ccda","7295a7","a7ecff",2],["火山湖盆","視線越過冷色的山稜和低處湖面，遠處可見火山錐。","volcano","242631","f6cfac","8e9ca6","ffe1ad",5],["古海陡坡","細小的懸浮物穿過光束，陡坡向海盆深處延伸。","wall","041f28","6ad6bd","276f78","a0ffea",4],["山地林窗","光斑越過層疊的山谷，照亮林間開闊處。","canopy","0a2234","90e2c3","58899c","96e4ff",1],["古海淺棚","沙紋沿著海床鋪展，水面折射的光在上方游移。","shoal","082a33","a9dcbf","2e898c","c0fbe2",4],["溫帶丘陵","層層丘陵之間，風把草籽帶向稀疏的林地。","grass","292e21","ddba7a","a49968","ffe1ad",6],["古海水道","狹長的海底水道切入淺棚，懸浮微粒沿流向漂移。","channel","05192e","7cbeef","345f82","8ad4ff",4],["古海深盆","盆地向中央下陷，沉降的碎屑穿越暗色海水。","basin","071825","669ed2","1d506d","8dd7ff",4],["沿岸陸棚","沿海床沙脊看向外海，水波在淺處投下光紋。","shoal","042534","92ddd8","448597","acfff6",4],["河岸林地","蜿蜒水道在河灘間分流，兩岸起伏逐漸變緩。","river","132c22","b6d97a","86a36f","d6fca7",3],["林下濕谷","低霧貼著地面，細小孢子沿著谷地上升。","spore","231e17","d4bc7a","8d9066","ffd695",3],["淺山林地","低矮山脊分隔出緩坡與山溝，微光穿過林間。","woods","162523","a8cc86","608375","d2efa1",6],["淡水微觀環境","從水膜看向細微的底質紋理，觀察水中懸浮物。","micro","0a2b29","91d88c","307868","c9ff99",7]];
 // Shared by the homepage and the guide: the QR code and the small passport.
 function makeCode(id){
  const side=21,grid=Array.from({length:side},()=>Array(side).fill(null))
@@ -227,7 +347,191 @@ function miniCard(k,attr='',age=''){
   +'<span class="mf">'+row('產地',c.place)+row('日期',c.date)+row('採集者',c.by)+row('是否公開',c.access)+'</span>'
   +'<span class="mb"><span class="mr"><b>完成度 '+c.pct+'%</b><i>'+esc(c.link)+'</i></span><span class="mg"><s style="width:'+c.pct+'%"></s></span><span class="mx">'+esc(c.exportText)+'</span><span class="mt">'+esc(c.stamp)+'</span></span></button>'
 }
-// MCurator 工具教學. One specimen, fourteen small working demos. Nothing is sent; only the stamps are remembered, in this browser.
+// Million years before today, per specimen; 0 means living.
+const ages=[0,0,0,470,0,0,0,0,125,508,0,500,0,340,372,5,0,0,0,0]
+// MC-EXHIBIT — how one specimen is presented. Portable on purpose: it reads nothing from the page
+// around it, so the same file serves this homepage and the ORIGIN hall (see origin-kit/README.md).
+// exhibitKit.render(element, specimen, spec, {animate}) draws a page; a spec is plain JSON.
+const exhibitKit=(()=>{
+ const SCHEMA='mc-exhibit/1'
+ // Block ids are ORIGIN's own article section ids (originAtlasArticle.mjs), plus "custom".
+ const blocks=[['overview','簡介'],['identification','編號'],['taxonomy','分類'],['geological','年代'],['locality','產地'],['ecology','棲地'],['collection','採集與典藏'],['references','授權與引用'],['custom','自訂欄位']]
+ const themes=[['night','星空','#9df2db'],['archive','典藏綠','#e8c987'],['paper','館藏紙','#8a4b22'],['strata','地層','#ffb06b'],['white','白盒子','#1f6f5c']]
+ const layouts=[['split','左圖右文'],['poster','滿版海報'],['label','展場說明牌']]
+ const accents=['#9df2db','#e8c987','#ffb06b','#c3b8f2','#ff9d9d','#9cc9ff']
+ const reveals=[['type','逐字打出'],['rise','依序浮現'],['none','直接顯示']]
+ const limits={title:60,intro:400,label:12,value:80,extra:4}
+ // Words drawn on the page. A host in another language passes its own set as opt.labels.
+ const words={catalog:'典藏編碼',sat:'SAT ID',type:'類型',today:'今天',oldest:'5.4 億年前',ago:n=>'約 '+n+' 百萬年前',region:'區域級位置 · 不公開精確座標',by:'採集者',date:'日期',access:'公開範圍',license:'授權',cite:'引用格式',blocks:Object.fromEntries(blocks)}
+ const ids=blocks.map(b=>b[0]),pickOf=(v,list,d)=>list.some(x=>x[0]===v)?v:d
+ const text=(v,n)=>String(v==null?'':v).slice(0,n)
+ const e=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';')
+ const safeUrl=u=>/^(https:\/\/|data:image\/|assets\/|\/(?!\/))/i.test(String(u||''))?String(u):''
+ // Any stored or imported spec passes through here, so unknown values never reach the page.
+ function normalize(s){
+  s=s&&typeof s==='object'?s:{}
+  const order=(Array.isArray(s.order)?s.order:[]).filter((x,i,a)=>ids.includes(x)&&a.indexOf(x)===i)
+  const theme=pickOf(s.theme,themes,'night')
+  return {schema:SCHEMA,theme,layout:pickOf(s.layout,layouts,'split'),reveal:pickOf(s.reveal,reveals,'type'),
+   accent:/^#[0-9a-f]{6}$/i.test(s.accent)?s.accent:themes.find(t=>t[0]===theme)[2],
+   photo:['auto','whole','fill'].includes(s.photo)?s.photo:'auto',font:s.font==='sans'?'sans':'serif',backdrop:s.backdrop!==false,
+   title:text(s.title,limits.title),intro:text(s.intro,limits.intro),
+   order:order.concat(ids.filter(x=>!order.includes(x))),hidden:(Array.isArray(s.hidden)?s.hidden:[]).filter(x=>ids.includes(x)),
+   extra:(Array.isArray(s.extra)?s.extra:[]).slice(0,limits.extra).map(x=>({label:text(x&&x.label,limits.label),value:text(x&&x.value,limits.value)}))}
+ }
+ // Only the look travels when a design is applied to other specimens; written text stays where it was written.
+ const styleOf=s=>{const {theme,layout,reveal,accent,photo,font,backdrop,order,hidden}=normalize(s);return {theme,layout,reveal,accent,photo,font,backdrop,order,hidden}}
+ // A small globe turned to the region. Input is rounded to 5 degrees: the page never shows a precise site.
+ function globe(at){
+  const r=Math.PI/180,la=Math.round(at[0]/5)*5,lo=Math.round(at[1]/5)*5,q=la*.6*r
+  const pt=(a,o)=>{const v=a*r,u=(o-lo-18)*r,c=Math.cos(v);return [50+42*c*Math.sin(u),50-42*(Math.sin(v)*Math.cos(q)-c*Math.cos(u)*Math.sin(q)),Math.sin(v)*Math.sin(q)+c*Math.cos(u)*Math.cos(q)]}
+  let d='';const line=f=>{let pen=0;for(let i=0;i<=60;i++){const p=f(i/60);if(p[2]<0){pen=0;continue}d+=(pen?'L':'M')+p[0].toFixed(1)+' '+p[1].toFixed(1);pen=1}}
+  for(let a=-60;a<=60;a+=30)line(t=>pt(a,t*360-180));for(let o=0;o<360;o+=30)line(t=>pt(t*180-90,o))
+  const p=pt(la,lo)
+  return '<svg class="mcx-globe" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="42"/><path d="'+d+'"/><circle class="halo" cx="'+p[0].toFixed(1)+'" cy="'+p[1].toFixed(1)+'" r="9"/><circle class="dot" cx="'+p[0].toFixed(1)+'" cy="'+p[1].toFixed(1)+'" r="3"/></svg>'
+ }
+ const t=v=>'<span data-t>'+e(v)+'</span>',row=(k,v)=>v?'<div class="mcx-row"><dt>'+e(k)+'</dt><dd>'+t(v)+'</dd></div>':'',rows=h=>h?'<dl>'+h+'</dl>':''
+ const draw={
+  overview:(m,s)=>{const v=s.intro||m.intro;return v?'<p>'+t(v)+'</p>':''},
+  identification:(m,s,w)=>rows(row(w.catalog,m.catalog)+row(w.sat,m.sat)+row(w.type,m.type)),
+  taxonomy:m=>m.taxonomy&&m.taxonomy.length?'<ol class="mcx-tax">'+m.taxonomy.map(x=>'<li>'+t(x)+'</li>').join('')+'</ol>':'',
+  geological:(m,s,w)=>m.ageMa>0?'<div class="mcx-time"><i style="left:'+(Math.sqrt(Math.min(m.ageMa,541)/541)*100).toFixed(1)+'%"></i></div><p class="mcx-ends"><span>'+e(w.today)+'</span><b>'+t(w.ago(m.ageMa))+'</b><span>'+e(w.oldest)+'</span></p>':m.period?'<p>'+t(m.period)+'</p>':'',
+  locality:(m,s,w)=>m.place?'<div class="mcx-loc">'+(m.region?globe(m.region):'')+'<div><b>'+t(m.place)+'</b><small>'+e(w.region)+'</small></div></div>':'',
+  ecology:m=>m.habitat?'<div class="mcx-eco">'+(safeUrl(m.habitatImage)?'<img alt="" src="'+e(safeUrl(m.habitatImage))+'">':'')+'<div><b>'+t(m.habitat)+'</b><p>'+t(m.habitatNote||'')+'</p></div></div>':'',
+  collection:(m,s,w)=>rows(row(w.by,m.by)+row(w.date,m.date)+row(w.access,m.access)),
+  references:(m,s,w)=>rows(row(w.license,m.license)+row(w.cite,m.citation||(m.name?m.name+'，'+[m.catalog,m.sat].filter(Boolean).join('，')+'。MCurator。':''))),
+  custom:(m,s)=>rows(s.extra.map(x=>x.label&&x.value?row(x.label,x.value):'').join(''))
+ }
+ function html(m,spec,opt={}){
+  const w=Object.assign({},words,opt.labels),h=opt.heading==='h2'?'h2':'h3',s=normalize(spec),whole=s.photo==='auto'?m.whole!==false:s.photo==='whole',bg=s.backdrop&&safeUrl(m.habitatImage)
+  const body=s.order.filter(id=>!s.hidden.includes(id)).map(id=>{const x=draw[id](m,s,w);return x?'<section class="mcx-block" data-block="'+id+'"><h4>'+e(w.blocks[id]||id)+'</h4>'+x+'</section>':''}).join('')
+  return '<article class="mcx" data-theme="'+s.theme+'" data-layout="'+s.layout+'" data-font="'+s.font+'" style="--mcx:'+s.accent+'"><div class="mcx-in">'
+   +(bg?'<div class="mcx-bg"><img alt="" src="'+e(bg)+'"></div>':'')
+   +'<figure class="mcx-photo '+(whole?'whole':'fill')+'"><img alt="'+e(m.name)+'" src="'+e(safeUrl(m.image))+'"></figure>'
+   +'<div class="mcx-main"><div class="mcx-head"><small>'+e(m.group||m.type)+'</small><'+h+' data-title>'+e(s.title||m.common||m.name)+'</'+h+'><p class="mcx-sci"><em>'+e(m.name)+'</em></p></div><div class="mcx-blocks">'+body+'</div></div></div></article>'
+ }
+ const still=()=>typeof matchMedia==='function'&&matchMedia('(prefers-reduced-motion: reduce)').matches
+ // Timed from the clock, not from frames, so a slow page still finishes on schedule. Returns stop().
+ function play(el,mode){
+  if(mode==='none'||still())return ()=>{}
+  const parts=[...el.querySelectorAll('.mcx-block')].map(b=>({b,ts:[...b.querySelectorAll('[data-t]')].map(n=>({n,s:n.textContent}))}))
+  let at=200;const jobs=[]
+  for(const p of parts){p.b.classList.add('wait');jobs.push({at,b:p.b})
+   if(mode==='type'){let q=at+120;for(const x of p.ts){const ms=Math.min(700,Math.max(140,x.s.length*22));x.at=q;x.ms=ms;q+=ms*.6;x.n.style.minHeight='1em';x.n.textContent='';jobs.push(x)}at=q+60}else at+=150}
+  const t0=performance.now();let timer=0
+  const finish=()=>{clearInterval(timer);for(const j of jobs)if(j.b)j.b.classList.remove('wait');else{j.n.textContent=j.s;delete j.n.dataset.typing}}
+  timer=setInterval(()=>{const now=performance.now()-t0;let left=0
+   for(const j of jobs){if(j.done)continue;if(now<j.at){left++;continue}
+    if(j.b){j.b.classList.remove('wait');j.done=1;continue}
+    const k=Math.min(1,(now-j.at)/j.ms);j.n.textContent=j.s.slice(0,Math.ceil(k*j.s.length));if(k<1){left++;j.n.dataset.typing=''}else{j.done=1;delete j.n.dataset.typing}}
+   if(!left)clearInterval(timer)},28)
+  return finish
+ }
+ function render(el,specimen,spec,opt={}){
+  el.__mcxStop?.();el.innerHTML=html(specimen,spec,opt)
+  el.__mcxStop=opt.animate?play(el,normalize(spec).reveal):null
+  return el.firstElementChild
+ }
+ return {SCHEMA,blocks,themes,layouts,accents,reveals,limits,normalize,styleOf,html,render}
+})()
+// 呈現設計: the visitor designs how each specimen is shown, using the ORIGIN page kit (exhibit.js).
+// Designs stay on this device, one per specimen. One lesson of the guide; done(n) ticks its steps.
+let exDone=()=>{}
+const put=(id,s)=>{$(id).textContent=s},fields=images.slice(23,32)
+const exMarkup=`<div id="exRail" role="group" aria-label="選擇要設計的標本"></div><div class="exWrap"><div class="exView"><div class="exBar"><b id="exName"></b><button id="exDesk" class="exBtn" aria-pressed="true">電腦</button><button id="exPhone" class="exBtn" aria-pressed="false">手機</button><button id="exPlay" class="exBtn">↻ 重播</button><button id="exFull" class="exBtn go">觀眾視角</button></div><div id="exStage" tabindex="0" role="region" aria-label="標本頁預覽，點段落可到內容設定"></div></div><div class="exPanel"><div class="exTabs" role="tablist" aria-label="設計項目"><button id="exTab0" role="tab" aria-controls="exPane0">樣式</button><button id="exTab1" role="tab" aria-controls="exPane1">內容</button><button id="exTab2" role="tab" aria-controls="exPane2">文字</button></div><div id="exPane0" class="exPane" role="tabpanel" aria-labelledby="exTab0"><h4>版型</h4><div id="exLayouts" class="seg" role="group" aria-label="版型"></div><h4>主題</h4><div id="exThemes" class="seg" role="group" aria-label="主題"></div><h4>強調色</h4><div id="exAccents" class="seg" role="group" aria-label="強調色"></div><label class="exColorRow"><input id="exColor" type="color">自選顏色</label><h4>照片</h4><div id="exPhoto" class="seg" role="group" aria-label="照片"></div><h4>背景</h4><div id="exBack" class="seg" role="group" aria-label="背景"></div><h4>標題字體</h4><div id="exFont" class="seg" role="group" aria-label="標題字體"></div><h4>出場效果</h4><div id="exReveal" class="seg" role="group" aria-label="出場效果"></div></div><div id="exPane1" class="exPane" role="tabpanel" aria-labelledby="exTab1" hidden><h4>勾選要顯示的段落，拖曳或按箭頭排序</h4><ol id="exBlocks"></ol></div><div id="exPane2" class="exPane" role="tabpanel" aria-labelledby="exTab2" hidden><h4><label for="exTitle">標題</label></h4><input id="exTitle" maxlength="60"><h4><label for="exIntro">導言</label></h4><textarea id="exIntro" maxlength="400" rows="5"></textarea><h4>自訂欄位（最多 4 個）</h4><div id="exExtra"></div><button id="exAdd" class="exBtn">＋ 新增欄位</button></div><div class="exFoot"><span id="exSaved" role="status">設計會存在這台裝置</span><button id="exUndo" class="exBtn">復原</button><button id="exReset" class="exBtn">還原預設</button><button id="exAll" class="exBtn">版型套用到全部</button></div></div></div><dialog id="exFullView" aria-label="觀眾看到的標本頁"><button id="exFullClose" aria-label="關閉">×</button><div id="exFullBody"></div></dialog>`
+let exK=0,exTab=0,exWide=true,exStore={},exUndoStack=[],exTyping=0,exNote=0
+const EX_KEY='mcurator.atlas.exhibits.v1'
+function exSpecimen(k){
+ const c=cards[k],z=zones[k],lab=k===19
+ return {name:c.name,common:c.common,group:c.group,type:c.type,catalog:c.catalog,sat:c.sat,image:photo(k),whole:c.fit!=='cover',place:c.place,date:c.date,by:c.by,access:c.access,license:c.license,
+  taxonomy:c.tax.split(' → '),ageMa:ages[k],region:lab?null:[c.lat,c.lon],habitat:z[0],habitatNote:z[1],habitatImage:fields[z[7]],
+  intro:c.common+'（'+c.name+'），'+c.place+'。'+(ages[k]?'生存年代約為 '+ages[k]+' 百萬年前。':'')+'這份紀錄保存了分類、採集與授權資料，可以在同一頁查證。'}
+}
+const exSpec=()=>exhibitKit.normalize(exStore[exK])
+function exSave(){
+ let kept=true;try{localStorage.setItem(EX_KEY,JSON.stringify(exStore))}catch{kept=false}
+ put('exSaved',kept?'已儲存在這台裝置':'目前只保留到關閉頁面');$('exSaved').classList.add('blip');clearTimeout(exNote);exNote=setTimeout(()=>$('exSaved').classList.remove('blip'),700)
+}
+// Typing in one box counts as one step to undo.
+function exChange(patch,{typing=false,animate=false,panel=true}={}){
+ const now=performance.now()
+ if(!typing||now-exTyping>1500){exUndoStack.push(JSON.stringify(exStore));if(exUndoStack.length>40)exUndoStack.shift()}
+ exTyping=typing?now:0
+ exStore[exK]=exhibitKit.normalize(Object.assign(exSpec(),patch));exSave();exDraw(animate);if(panel)exPanel();else exButtons()
+ if(patch.layout||patch.theme)exDone(0)
+ if(patch.title||patch.intro||patch.extra?.some(x=>x.label&&x.value))exDone(1)
+}
+function exDraw(animate=false){
+ const el=$('exStage'),top=el.scrollTop
+ exhibitKit.render(el,exSpecimen(exK),exSpec(),{animate});if(!animate)el.scrollTop=top;else el.scrollTop=0
+ el.querySelectorAll('.mcx-block').forEach(b=>b.onclick=()=>{exTabTo(1);const r=$('exBlocks').querySelector('[data-id="'+b.dataset.block+'"]');if(r){r.classList.add('hit');setTimeout(()=>r.classList.remove('hit'),1200);const box=$('exBlocks').parentElement;box.scrollTop=r.offsetTop-box.offsetTop-20}})
+}
+// Bring the part being edited into the preview.
+function exShow(id){const el=$('exStage'),b=el.querySelector('[data-block="'+id+'"]');if(b)el.scrollTo({top:el.scrollTop+b.getBoundingClientRect().top-el.getBoundingClientRect().top-el.clientHeight*.25,behavior:calm?'auto':'smooth'})}
+function exButtons(){$('exUndo').disabled=!exUndoStack.length;$('exReset').disabled=!exStore[exK]
+ Array.from($('exRail').children).forEach((b,i)=>{b.setAttribute('aria-pressed',String(i===exK));b.classList.toggle('made',!!exStore[i])})}
+const exSeg=(id,list,now,set)=>{$(id).innerHTML=list.map(([k,n])=>'<button data-v="'+k+'" aria-pressed="'+(k===now)+'">'+n+'</button>').join('');Array.from($(id).children).forEach(b=>b.onclick=()=>{set(b.dataset.v);[...$(id).children].find(x=>x.dataset.v===b.dataset.v)?.focus()})}
+function exPanel(){
+ const s=exSpec(),kit=exhibitKit
+ exSeg('exThemes',kit.themes.map(t=>[t[0],'<i class="exSw '+t[0]+'"></i>'+t[1]]),s.theme,v=>exChange({theme:v,accent:kit.themes.find(t=>t[0]===v)[2]}))
+ exSeg('exLayouts',kit.layouts.map(([k,n])=>[k,'<i class="ly '+k+'"><s></s><s></s><s></s></i>'+n]),s.layout,v=>exChange({layout:v}))
+ exSeg('exAccents',kit.accents.map(c=>[c,'<i style="background:'+c+'"></i><span class="sr">強調色 '+c+'</span>']),s.accent,v=>exChange({accent:v}))
+ $('exColor').value=s.accent
+ exSeg('exPhoto',[['auto','自動'],['whole','完整顯示'],['fill','填滿']],s.photo,v=>exChange({photo:v}))
+ exSeg('exFont',[['serif','襯線'],['sans','黑體']],s.font,v=>exChange({font:v}))
+ exSeg('exReveal',kit.reveals,s.reveal,v=>exChange({reveal:v},{animate:true}))
+ exSeg('exBack',[['1','棲地影像'],['','純色']],s.backdrop?'1':'',v=>exChange({backdrop:!!v}))
+ if(document.activeElement!==$('exTitle'))$('exTitle').value=s.title;if(document.activeElement!==$('exIntro'))$('exIntro').value=s.intro
+ $('exTitle').placeholder=cards[exK].common;$('exIntro').placeholder=exSpecimen(exK).intro
+ const name=id=>kit.blocks.find(b=>b[0]===id)[1],m=exSpecimen(exK)
+ const none=id=>id==='geological'&&!m.ageMa?'現生標本，不顯示':id==='custom'&&!s.extra.some(x=>x.label&&x.value)?'在「文字」新增欄位後顯示':''
+ $('exBlocks').innerHTML=s.order.map((id,i)=>'<li data-id="'+id+'"'+(s.hidden.includes(id)?' class="off"':'')+'><span class="grip" aria-hidden="true">⠿</span><label><input type="checkbox"'+(s.hidden.includes(id)?'':' checked')+'><span>'+name(id)+(none(id)?'<small>'+none(id)+'</small>':'')+'</span></label><button data-d="-1" aria-label="'+name(id)+'往上移"'+(i?'':' disabled')+'>↑</button><button data-d="1" aria-label="'+name(id)+'往下移"'+(i<s.order.length-1?'':' disabled')+'>↓</button></li>').join('')
+ Array.from($('exBlocks').children).forEach((li,i)=>{const id=li.dataset.id
+  li.querySelector('input').onchange=ev=>{exChange({hidden:ev.target.checked?s.hidden.filter(x=>x!==id):s.hidden.concat(id)});exShow(id);$('exBlocks').querySelector('[data-id="'+id+'"] input').focus()}
+  li.querySelectorAll('button').forEach(b=>b.onclick=()=>{const o=s.order.slice(),j=i+ +b.dataset.d;o.splice(i,1);o.splice(j,0,id);exChange({order:o});exShow(id);const r=$('exBlocks').querySelector('[data-id="'+id+'"]');(r.querySelector('[data-d="'+b.dataset.d+'"]:not(:disabled)')||r.querySelector('button:not(:disabled)')).focus()})
+  exDrag(li,li.querySelector('.grip'))})
+ if(!$('exExtra').contains(document.activeElement)||$('exExtra').children.length!==s.extra.length){
+  $('exExtra').innerHTML=s.extra.map((x,i)=>'<div class="exField"><input aria-label="欄位名稱 '+(i+1)+'" placeholder="例：尺寸" maxlength="'+kit.limits.label+'" value="'+esc(x.label)+'"><input aria-label="欄位內容 '+(i+1)+'" placeholder="例：體長 82 mm" maxlength="'+kit.limits.value+'" value="'+esc(x.value)+'"><button aria-label="刪除欄位 '+(i+1)+'">×</button></div>').join('')
+  Array.from($('exExtra').children).forEach((d,i)=>{const [a,b]=d.querySelectorAll('input')
+   a.oninput=b.oninput=()=>{const list=exSpec().extra;list[i]={label:a.value,value:b.value};exChange({extra:list},{typing:true});exShow('custom')}
+   d.querySelector('button').onclick=()=>{$('exAdd').focus();exChange({extra:exSpec().extra.filter((_,j)=>j!==i)})}})
+ }
+ $('exAdd').disabled=s.extra.length>=kit.limits.extra
+ exButtons()
+}
+function exDrag(li,grip){
+ grip.onpointerdown=ev=>{ev.preventDefault();const list=$('exBlocks');grip.setPointerCapture(ev.pointerId);li.classList.add('drag')
+  grip.onpointermove=m=>{for(const o of list.children){if(o===li)continue;const r=o.getBoundingClientRect();if(m.clientY>r.top&&m.clientY<r.bottom){const after=[...list.children].indexOf(o)>[...list.children].indexOf(li);list.insertBefore(li,after?o.nextSibling:o);break}}}
+  grip.onpointerup=grip.onpointercancel=()=>{grip.onpointermove=grip.onpointerup=grip.onpointercancel=null;li.classList.remove('drag');const order=[...list.children].map(x=>x.dataset.id);if(order.join()!==exSpec().order.join()){exChange({order});exShow(li.dataset.id)}}}
+}
+function exTabTo(i){exTab=i;for(let k=0;k<3;k++){$('exTab'+k).setAttribute('aria-selected',String(k===i));$('exTab'+k).tabIndex=k===i?0:-1;$('exPane'+k).hidden=k!==i}}
+function exPick(k,animate=true){exK=k;exTyping=0;$('exExtra').innerHTML='';put('exName',cards[k].type+' · '+cards[k].name);exDraw(animate&&exSeen());exPanel()}
+const exSeen=()=>{const r=$('exStage').getBoundingClientRect();return r.top<innerHeight&&r.bottom>0}
+// The specimen chosen on the board opens here as well.
+function exFollow(){if($('exRail').children.length&&exK!==cur)exPick(cur,false)}
+function designSetup(done){
+ exDone=done
+ try{const o=JSON.parse(localStorage.getItem(EX_KEY)||'{}');for(const k in o)if(cards[k])exStore[k]=exhibitKit.normalize(o[k])}catch{exStore={}}
+ $('exRail').innerHTML=cards.map((c,i)=>'<button data-k="'+i+'" title="'+esc(c.type+' · '+c.name)+'" aria-label="'+esc(c.type+' '+c.name)+'">'+cut(i)+'</button>').join('')
+ Array.from($('exRail').children).forEach(b=>b.onclick=()=>exPick(+b.dataset.k))
+ for(let i=0;i<3;i++){$('exTab'+i).onclick=()=>exTabTo(i);$('exTab'+i).onkeydown=e=>{const d=e.key==='ArrowRight'?1:e.key==='ArrowLeft'?2:0;if(d){e.preventDefault();exTabTo((i+d)%3);$('exTab'+exTab).focus()}}}
+ $('exColor').oninput=e=>exChange({accent:e.target.value},{typing:true,panel:false})
+ $('exTitle').oninput=e=>exChange({title:e.target.value},{typing:true,panel:false})
+ $('exIntro').oninput=e=>exChange({intro:e.target.value},{typing:true,panel:false})
+ $('exAdd').onclick=()=>{exChange({extra:exSpec().extra.concat({label:'',value:''})});$('exExtra').lastElementChild?.querySelector('input').focus()}
+ $('exUndo').onclick=()=>{if(!exUndoStack.length)return;exStore=JSON.parse(exUndoStack.pop());exTyping=0;$('exExtra').innerHTML='';exSave();exDraw();exPanel()}
+ $('exReset').onclick=()=>{exUndoStack.push(JSON.stringify(exStore));delete exStore[exK];$('exExtra').innerHTML='';exSave();exDraw();exPanel()}
+ $('exAll').onclick=()=>{exUndoStack.push(JSON.stringify(exStore));const look=exhibitKit.styleOf(exSpec());cards.forEach((_,i)=>exStore[i]=exhibitKit.normalize(Object.assign({},exStore[i],look)));exSave();exPanel();put('exSaved','版型已套用到 '+cards.length+' 件標本，文字各自保留')}
+ $('exPlay').onclick=()=>exDraw(true)
+ for(const [id,w] of [['exDesk',true],['exPhone',false]])$(id).onclick=()=>{exWide=w;$('exDesk').setAttribute('aria-pressed',String(w));$('exPhone').setAttribute('aria-pressed',String(!w));$('exStage').classList.toggle('phone',!w)}
+ $('exFull').onclick=()=>{exhibitKit.render($('exFullBody'),exSpecimen(exK),exSpec(),{animate:true});$('exFullView').showModal();exDone(2);$('exFullBody').scrollTop=0}
+ $('exFullClose').onclick=()=>$('exFullView').close()
+ $('exFullView').onclick=e=>{if(e.target===$('exFullView'))$('exFullView').close()}
+ exTabTo(0);exPick(cur,false)
+ // First arrival plays the reveal once.
+ if(typeof IntersectionObserver==='function'){const io=new IntersectionObserver(l=>{if(l.some(x=>x.isIntersecting)){io.disconnect();exDraw(true)}},{threshold:.35});io.observe($('exStage'))}
+}
+// MCurator 工具教學. One specimen, fifteen small working demos. Nothing is sent; only the stamps are remembered, in this browser.
 const $=id=>document.getElementById(id),clamp=(x,a=0,b=1)=>Math.min(b,Math.max(a,x)),calm=matchMedia('(prefers-reduced-motion:reduce)').matches
 const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';'),photo=k=>images[3+k],fullFit=k=>cards[k].fit==='cover'?' fullFit':''
 const on=(box,sel,fn)=>box.querySelectorAll(sel).forEach(n=>{n.onclick=()=>fn(n)}),press=(box,sel,b)=>box.querySelectorAll(sel).forEach(n=>n.setAttribute('aria-pressed',String(n===b)))
@@ -261,7 +565,6 @@ const located=k=>Number.isFinite(cards[k].lat)
 // ---- the lessons ----
 // follow: rebuilt when another specimen is chosen. build(box, done): done(n) ticks step n.
 const lessons=[
-{part:['六種官方工具','每一種都讀寫同一張標本護照，做過的事不用再抄一次。']},
 {id:'label',short:'標籤',tool:'標本護照工作室',title:'挑好欄位，標籤就排好了',usp:'不用開排版軟體。學名、編號與 QR 碼自動就位，換尺寸也不必重排。',steps:['多放一個欄位','換一種尺寸'],follow:1,build(box,done){
  const got=['name','place','date'];let size=[70,30]
  box.innerHTML='<div class="mat"><div class="tag"></div></div><div class="row">'+'<div class="seg" role="group" aria-label="標籤欄位">'+Object.entries(fieldNames).map(([k,t])=>'<button data-f="'+k+'" aria-pressed="'+got.includes(k)+'">'+t+'</button>').join('')+'</div>'+seg('s','標籤尺寸',[['50x20','50×20'],['70x30','70×30'],['100x50','100×50']],'70x30')+'</div>'
@@ -402,7 +705,10 @@ const lessons=[
    const m=Math.max(...r.map(x=>x[1]));res.innerHTML='<ol class="bars">'+r.map(([n,v,t],i)=>'<li style="--w:'+v/m*100+'%;--n:'+i+'"><span>'+esc(n)+'</span><b>'+t+'</b></li>').join('')+'</ol>'}
   else res.innerHTML='<pre>'+esc(l==='js'?'const res = await fetch(\n  API + "'+path+'",\n  { headers: {\n    Authorization: `Bearer ${KEY}`\n  } }\n)\nconst data = await res.json()':l==='py'?'import requests\n\nr = requests.get(\n    API + "'+path+'",\n    headers={\n        "Authorization": f"Bearer {KEY}"\n    },\n)\nprint(r.json())':'curl "$API'+path+'" \\\n  -H "Authorization: Bearer $KEY"')+'</pre>'}
  for(const k of ['s','a','l'])on(box,'[data-'+k+']',b=>{press(box,'[data-'+k+']',b);if(k==='s')s=b.dataset.s;else if(k==='a')a=b.dataset.a;else l=b.dataset.l;draw();done(k==='l'?1:0)});draw()}}]
+lessons.splice(lessons.findIndex(l=>l.id==='share')-1,0,{id:'present',short:'設計',tool:'呈現設計',wide:1,title:'每件標本，用你的方式說',usp:'換版型、配色、欄位順序，寫自己的導言。每件標本各存一份設計，這套版面之後也用在起源館的標本頁。',steps:['換一種版型或主題','改標題或導言，或加一個欄位','打開觀眾視角，看成品'],build(box,done){box.innerHTML=exMarkup;queueMicrotask(()=>designSetup(done))}})
 const list=lessons.filter(l=>l.id)
+// The directory at the top: [lesson, name, what it does, planned]
+const toolRows=[['label','標本護照工作室','選好欄位，自動排出可列印的標籤與護照。'],['repair','照片修復','處理褪色、泛黃與破損，保留原圖對照。'],['rebuild','古生物復原','從輪廓、線稿一路畫到完整場景。'],['key','分類檢索與論文輔助','依特徵逐步縮小範圍，協助鑑定與整理文獻。'],['tree','演化樹','挑幾件標本，找出共同的分類。'],['log','飼育紀錄','記下溫度、濕度與每天的觀察。'],['make','開放 API','讓館所與實驗室的工具讀取公開紀錄。寫回仍須持有者同意。',1],['share','用戶工具','使用者自製的工具可以分享給其他人。',1]]
 
 // ---- stamps ----
 const store='mcurator-guide-stamps';let got=new Set
@@ -412,11 +718,12 @@ const stamp=(l,i)=>'<span class="stamp" style="--r:'+((i*47)%31-15)+'deg'+(l.sho
 function passport(){
  $('score').textContent=got.size+' / '+list.length
  $('pages').innerHTML=list.map((l,i)=>'<a role="listitem" href="#'+l.id+'" aria-label="'+l.short+(got.has(l.id)?'，已完成':'，還沒試')+'">'+(got.has(l.id)?stamp(l,i):'<span class="blank">'+l.short+'</span>')+'</a>').join('')
+ $('toolRows').innerHTML=toolRows.map(([id,n,d,soon])=>'<a href="#'+id+'"'+(got.has(id)?' class="ok"':'')+'><i></i><b>'+n+'</b><span>'+d+'</span><small>'+(soon?'規劃中':got.has(id)?'試過了':'')+'</small></a>').join('')
  for(const a of $('strip').children)a.classList.toggle('ok',got.has(a.hash.slice(1)))
 }
 // ---- page ----
 const days=['label','key','log','offline','propose','make']
-$('lessons').innerHTML=lessons.map(l=>l.part?'<div class="part"><h2>'+l.part[0]+'</h2><p>'+l.part[1]+'</p></div>':'<section class="les'+(days.includes(l.id)?' day':'')+(list.indexOf(l)%2?' alt':'')+'" id="'+l.id+'"><div class="say">'+(l.tool?'<small>'+l.tool+'</small>':'')+'<h2>'+l.title+'</h2><p>'+l.usp+'</p><ol class="todo">'+l.steps.map(s=>'<li><i></i><span>'+s+'</span></li>').join('')+'</ol>'+(l.note?'<p class="fine">'+l.note+'</p>':'')+'</div><div class="stage"></div></section>').join('')
+$('lessons').innerHTML=lessons.map(l=>l.part?'<div class="part"><h2>'+l.part[0]+'</h2><p>'+l.part[1]+'</p></div>':'<section class="les'+(days.includes(l.id)?' day':'')+(l.wide?' wide':list.indexOf(l)%2?' alt':'')+'" id="'+l.id+'"><div class="say">'+(l.tool?'<small>'+l.tool+'</small>':'')+'<h2>'+l.title+'</h2><p>'+l.usp+'</p><ol class="todo">'+l.steps.map(s=>'<li><i></i><span>'+s+'</span></li>').join('')+'</ol>'+(l.note?'<p class="fine">'+l.note+'</p>':'')+'</div><div class="stage"></div></section>').join('')
 $('strip').innerHTML=list.map(l=>'<a href="#'+l.id+'"><i></i>'+l.short+'</a>').join('')
 function build(l){
  const s=$(l.id),box=document.createElement('div');box.className='stage';l.ticks??=new Set
@@ -433,6 +740,7 @@ function choose(k,first){
  cur=k;$('mine').innerHTML=miniOf(cards[k]);$('who').innerHTML=cut(k)+'<span>'+esc(cards[k].name)+'</span>'
  $('board').querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',String(+b.dataset.k===k)))
  for(const l of list)if(first||l.follow)build(l)
+ if(!first)exFollow()
 }
 on($('board'),'button',b=>choose(+b.dataset.k))
 choose(0,true);passport()
