@@ -4143,7 +4143,7 @@ const oldest=538.8,toX=a=>Math.sqrt(a/oldest),fromX=x=>oldest*x*x
 let deepT=0,playing=0,focusFor=-2,deepFor='',deepPick=null,deepItem=null,deepMove=null,deepGlobe=null,deepBusy=false,deepSeen=false,deepWas=0
 let tunnelAt=0,tunnelTo=0,tunnelLean=0,tunnelLeanTo=0
 // Scenes that are films. Each needs assets/era/<name>.mp4 and its first frame as <name>.jpg.
-const eraFilms=['miaolingian','furongian','wenlock','ludlow','devonian-middle','devonian-late','miss-early','penn-late','cisuralian','guadalupian','lopingian','triassic-middle','triassic-late','jurassic-early','jurassic-late','cretaceous-late','paleocene','eocene','oligocene','miocene','pliocene','pleistocene','holocene','today'].map(n=>'era-'+n)
+const eraFilms=['terreneuvian','cambrian-2','miaolingian','furongian','wenlock','ludlow','devonian-middle','devonian-late','miss-early','penn-late','cisuralian','guadalupian','lopingian','triassic-middle','triassic-late','jurassic-early','jurassic-late','cretaceous-late','paleocene','eocene','oligocene','miocene','pliocene','pleistocene','holocene','today'].map(n=>'era-'+n)
 // A second film of the same scene, played after the first.
 const filmNext={'era-cretaceous-late':'era-cretaceous-late-2'}
 // Automatic play stays this long (ms) on a film, and waits at most filmWait for it to load.
