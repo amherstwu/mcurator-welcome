@@ -1277,7 +1277,7 @@ body{background:#000}
 .dtKey span{display:flex;align-items:center;gap:6px}.dtKey i{width:14px;height:3px;border-radius:2px}
 .dtKey .warm{background:linear-gradient(90deg,#6fc3e8,#ff9a5c)}.dtKey .cold{height:10px;background:#8fd0f04d}.dtKey .dot{width:6px;height:6px;border-radius:50%;background:#ffb06b}.dtKey .end{width:0;height:0;border:4px solid transparent;border-top:0;border-bottom:7px solid #ff8a5c;border-radius:0}
 /* The rewind button: an ammonite whose coil fills as the trip goes back. */
-#rewind .dtPlay{grid-area:scene;align-self:start;justify-self:end;margin:calc(var(--dh) - 158px) 0 0;z-index:131;display:flex;align-items:center;gap:12px;padding:0 16px 0 0;text-align:left;color:#fff;border-radius:50px;background:linear-gradient(90deg,#06090be6 45%,#06090b00)}
+#rewind .dtPlay{grid-area:line;align-self:center;justify-self:start;margin:0 0 0 10px;z-index:2;display:flex;align-items:center;gap:12px;padding:0 16px 0 0;text-align:left;color:#fff}
 .dtPlay svg{width:92px;height:92px;flex:none;border-radius:50%;background:radial-gradient(circle at 38% 30%,#2b2115,#0b0a09 70%);box-shadow:0 10px 30px #000a;transition:box-shadow .3s}
 .dtPlay svg *{fill:none;stroke-linecap:round}
 .dtPlay .rim{stroke:#ffffff26;stroke-width:1.5}#dialFilm{stroke:var(--accent);stroke-width:2.5;stroke-dasharray:1;stroke-dashoffset:1;stroke-linecap:butt!important;transform:rotate(-90deg) scaleY(-1);transform-origin:48px 48px}
@@ -1287,17 +1287,19 @@ body{background:#000}
 .dtPlay.on .go{display:none}.dtPlay.on .wait{display:block}
 .dtPlay b{display:block;font:600 17px/1.35 Georgia,"Noto Serif TC",serif;white-space:nowrap}.dtPlay small{display:block;font-size:12.5px;line-height:1.5;color:#c9d2d0;font-variant-numeric:tabular-nums}.dtPlay span{min-width:112px;max-width:132px}
 .dtPlay:hover svg{box-shadow:0 0 0 1px var(--gold),0 0 34px #e8c48a59}.dtPlay:hover b{color:var(--gold)}.dtPlay:hover .go{transform:translateX(-3px)}
-.dtPlay:active svg{transform:scale(.96)}.dtPlay:focus-visible{outline:2px solid var(--gold);outline-offset:4px}
+.dtPlay:active svg{transform:scale(.96)}#rewind .dtPlay:focus-visible{outline:none}.dtPlay:focus-visible svg{outline:2px solid var(--gold);outline-offset:3px}
+/* It stands at the head of the time line, like the play button of a player, so it never covers a film. */
+@media(min-width:1001px){#rewind .dtLine{margin-left:264px}}
 .dtActs{display:flex;flex-wrap:wrap;justify-content:flex-end;gap:10px;align-items:center;margin:0 14px}
 .dtActs .pathBtn{padding-block:6px}
 .dtActs>*{margin:0!important}
 #rewind .credit{margin:14px auto 0;max-width:86em;font-size:11.5px;line-height:1.6;color:#8b9b97;text-align:center}
 @media(min-width:1001px){.dtKey{position:absolute;left:0;bottom:-36px}}
 
-/* Narrow desktops: the words go under the dial, clear of the front film. */
-@media(min-width:1001px) and (max-width:1380px){#rewind .dtPlay{flex-direction:column;gap:4px;padding:0;text-align:center;background:none;margin-top:calc(var(--dh) - 176px)}.dtPlay svg{width:78px;height:78px}.dtPlay span{min-width:0}.dtPlay b{font-size:14px;text-shadow:0 0 8px #000,0 1px 4px #000}.dtPlay small{display:none}}
+/* Narrow desktops: the words go under the dial, to leave the time line its length. */
+@media(min-width:1001px) and (max-width:1380px){#rewind .dtLine{margin-left:126px}#rewind .dtPlay{align-self:start;flex-direction:column;gap:4px;padding:0;text-align:center;width:104px;margin-left:4px}.dtPlay svg{width:78px;height:78px}.dtPlay span{min-width:0}.dtPlay b{font-size:14px}.dtPlay small{display:none}}
 @media(max-width:1000px){
- .dt{grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-areas:"read read" "scene scene" "event event" "line line" "play play" "acts acts" "globe card";grid-template-rows:none;gap:16px 18px}
+ .dt{grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-areas:"read read" "scene scene" "play play" "event event" "line line" "acts acts" "globe card";grid-template-rows:none;gap:16px 18px}
  .dtScene{height:auto;aspect-ratio:4/2.75;max-height:62svh}
  .dtCap{width:auto;right:18%}
  #rewind .dtPlay{grid-area:play;justify-self:center;margin:0}.dtActs{justify-content:center}
@@ -1317,7 +1319,8 @@ body{background:#000}
  .dtGlobe b{font-size:14px}
 }
 @media(prefers-reduced-motion:reduce){.dying .dtEvent,.toll .x{animation:none}.eraFocus .mini.arrive,.dtHit.on:before{animation:none}.dtHit.on:before{opacity:0}}
-@media(min-width:1001px){.dtKey{left:230px}}
+@media(min-width:1001px){.dtKey{left:0}}
+@media(min-width:1001px) and (max-width:1380px){.dtKey{left:104px}}
 /* Section links and business section. */
 #more{overflow:clip}
 #more>section{scroll-margin-top:0}
@@ -4080,7 +4083,7 @@ function playDial(){
  $('dialTrip').style.strokeDashoffset=(1-(end&&!playing?1:(n-1-k+film)/n)).toFixed(4)
  $('dialFilm').style.strokeDashoffset=(1-film).toFixed(4)
  put('dialWord',playing?'暫停':end?'從今天再走一次':deepT>.02?'從這裡往回走':'開始時光回溯')
- put('dialNote',playing?'第 '+(n-k)+' / '+n+' 幕':n+' 幕，影片逐支播完')
+ put('dialNote',playing?filmsOn[n-1-k]?.waiting()?'影片載入中…':'第 '+(n-k)+' / '+n+' 幕':n+' 幕，影片逐支播完')
 }
 // Travels to age t, slower for longer trips. pick keeps the chosen specimen on the right-hand card.
 function deepGo(t,pick=null){
@@ -4252,7 +4255,7 @@ function deepFrame(now){
 function filmSetup(v){
  const b=v.parentNode,k=+b.dataset.k,f=deepFrames[k],i=deepFrames.length-1-k,need=f.ev!==undefined&&!f.next?2:1
  // A lone extinction film runs twice, to leave time to read the explanation.
- let on=false,part=0,plays=0,done=false,idle=0,last=-1,blocked=false
+ let on=false,part=0,plays=0,done=false,idle=0,stall=0,last=-1,blocked=false
  const list=[f.file,f.next||filmNext[f.file]].filter(Boolean),still=p=>{if(f.next&&b.firstChild.getAttribute('src'))b.firstChild.src=eraSrc(list[p])}
  const fetchPart=()=>{v.preload='auto';v.src='assets/era/'+list[part]+'.mp4'}
  const show=s=>v.classList.toggle('on',s)
@@ -4260,28 +4263,33 @@ function filmSetup(v){
  const final=()=>playing&&part===list.length-1&&plays>=need-1
  v.muted=true
  v.addEventListener('playing',()=>{if(on)show(true)})
+ // Data still arriving: a slow connection is waited for.
+ v.addEventListener('progress',()=>{idle=0})
  v.addEventListener('timeupdate',()=>{if(v.duration-v.currentTime<.7&&!final()&&v.classList.contains('on')){show(false);still(1-part)}})
  v.addEventListener('ended',()=>{
   if(final()){done=true;deepWake();return}
   if(part===list.length-1)plays++
   if(list[1]){part=1-part;fetchPart();if(f.next&&on)deepType('eraSceneNote',part?f.nextNote:f.note)}else v.currentTime=0;if(on)play()})
  const run=s=>{if(s===on)return;on=s;if(!s){v.pause();return}
-  plays=idle=0;done=false
+  plays=idle=stall=0;done=false
   if(playing){if(part){part=0;fetchPart();still(0)}else if(v.readyState)v.currentTime=0}
   play()}
  return {run,
   step(){const d=Math.abs(i-tunnelAt)
    // Fetched only when the traveller is close and not just rushing past; let go again when far, so few films are open at once.
-   if(!calm&&d<2.5&&Math.abs(tunnelTo-tunnelAt)<1&&!v.getAttribute('src'))fetchPart()
+   // The film on screen comes first: its neighbours wait until it can play through.
+   if(!calm&&d<2.5&&Math.abs(tunnelTo-tunnelAt)<1&&!v.getAttribute('src')&&(d<.5||!filmsOn.some(f=>f.hungry())))fetchPart()
    else if(d>5&&v.getAttribute('src')){show(false);run(false);v.removeAttribute('src');v.load();part=0;still(0)}
    run(!calm&&d<.5);if(calm)show(false)
    if(on&&!playing&&v.ended){done=false;plays=0;play()}},
   // How much of this scene's film has run, 0..1.
   part:()=>done?1:clamp((part/list.length+plays/need)+(v.duration?v.currentTime/v.duration:0)/(list.length*need)),
-  // Has the film run to its last frame? Only a film that cannot play, or gets no data for 12 seconds, is passed over.
+  hungry:()=>on&&v.readyState<4&&!v.error&&!blocked,
+  waiting:()=>on&&stall>900,
+  // Has the film run to its last frame? Only a film that cannot play is passed over, or one whose download has stood still for a minute.
   over(ms){if(done)return true
-   if(v.currentTime!==last){last=v.currentTime;idle=0}else idle+=ms
-   return idle>(v.error||blocked?2500:12000)}}
+   if(v.currentTime!==last){last=v.currentTime;idle=stall=0}else{idle+=ms;stall+=ms}
+   return idle>(v.error||blocked?2500:v.networkState===2?60000:12000)}}
 }
 function tunnelDraw(){
  const box=$('eraScene'),w=$('tunnel').clientWidth,list=$('tunnel').children,small=innerWidth<=700
@@ -5019,6 +5027,8 @@ function groundSetup(){
   if(deep){if(Math.abs(deepT-ageShown)>.8){const d=old(deepT);if(d){const first=!target.startsWith('t');ageShown=deepT;swap(d,'t'+deepT,!first&&mixAt>=1)}}}
   else{ageShown=-9;if(target!=='s'+spec)site(spec,d=>{if(!(groundScenes[where_][6]>.5)&&selected===spec)swap(d,'s'+spec)})}
   const text=deep?(deepT<1?'背景地形 · 今天的大陸':'背景地形 · 約 '+Math.round(deepT)+' 百萬年前的海陸'):'背景地形 · '+(spec===19?'實驗室示意地貌':cards[spec].place)
+  // On a low screen the caption would sit on the rewind button; that section shows the age anyway.
+  const hide=deep&&innerHeight<920;if($('groundTag').hidden!==hide)$('groundTag').hidden=hide
   if(text!==tagWas){tagWas=text;put('groundTag',text)}
   if(mixAt<1)mixAt=Math.min(1,mixAt+dt/(deep?650:1000))
   const s=window.scrollY,ds=s-lastScroll;lastScroll=s
