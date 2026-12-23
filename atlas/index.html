@@ -903,17 +903,6 @@ body{background:#000}
 @media(hover:none){.tool,.path{transform:none!important}}
 
 /* Collection: every specimen as a small passport in the 1.0 card style. */
-.kinds{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin:0 auto 26px;max-width:980px}
-.kinds button{font-size:14px;min-height:36px;padding:4px 14px;border-radius:20px;border:1px solid #ffffff26;color:#d6e2de;background:#0a0f10b0;transition:background .2s,color .2s,border-color .2s}
-.kinds button:hover{border-color:var(--accent);color:var(--accent)}
-.kinds button[aria-pressed=true]{background:#9df2db;color:#04130f;border-color:transparent}
-.shelfWrap{position:relative}
-.shelf{display:grid;grid-auto-flow:column;grid-auto-columns:calc((100% - 3*18px)/4);gap:18px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding-inline:12px;padding:14px 12px 34px;scrollbar-width:none;perspective:1200px}
-.shelf::-webkit-scrollbar{display:none}
-.shelfNav{position:absolute;top:50%;transform:translateY(-50%);z-index:2;width:44px;height:44px;border-radius:50%;background:#0b1011e6;border:1px solid #ffffff30;font-size:24px;color:#eef3f1}
-.shelfNav:hover{border-color:var(--accent);color:var(--accent)}
-#shelfPrev{left:0}#shelfNext{right:0}
-@media(min-width:601px){.shelfWrap{padding-inline:52px}}
 .mini{scroll-snap-align:start;aspect-ratio:.64;container-type:inline-size;display:flex;flex-direction:column;text-align:left;color:var(--paper);padding:4.6%;border-radius:16px;cursor:pointer;
  background:radial-gradient(ellipse at 5% 0,#285149,transparent 61%),linear-gradient(135deg,#102d2a,#091d1c);border:1px solid #b9d6bb91;
  box-shadow:0 1px 0 #ffffff14 inset,1px 1px 0 #2b4a44,2px 2px 0 #24403b,3px 3px 0 #1d3632,4px 4px 0 #172d2a,6px 10px 18px #000c,10px 26px 50px #000d;
@@ -949,8 +938,6 @@ body{background:#000}
 .mini .mt{font:3.3cqw/1.4 Consolas,monospace;color:#a2bcb1}
 .mini .mg{display:block;height:1.5cqw;margin:1cqw 0 1.6cqw;background:#ffffff26;border-radius:3px;overflow:hidden}
 .mini .mg s{display:block;height:100%;background:linear-gradient(90deg,#52d1a8,#bcf9d1)}
-@media(max-width:900px){.shelf{grid-auto-columns:calc((100% - 14px)/2);gap:14px}}
-@media(max-width:600px){.shelf{grid-auto-columns:62vw;gap:14px;padding-inline:4px}.shelfNav{display:none}.kinds{flex-wrap:nowrap;overflow-x:auto;justify-content:flex-start;scrollbar-width:none;padding-bottom:4px}.kinds button{flex:none}}
 
 /* Pages of mcurator.com */
 #siteMenu{position:relative}
@@ -1455,100 +1442,14 @@ body{background:#000}
  #exFullView{width:100vw;height:100dvh;border-radius:0;border:0}
 }
 @media(prefers-reduced-motion:reduce){#roleRows li{animation:none}.mcx-block,#exStage{transition:none}}
-/* 特色 and the list of research tools */
-.fxSeg{display:inline-flex;gap:3px;padding:4px;border:1px solid #ffffff22;border-radius:14px;background:#0008;max-width:100%;overflow-x:auto;scrollbar-width:none}
-.fxSeg.wrap{flex-wrap:wrap}
-.fxSeg button{min-height:38px;padding:0 14px;border-radius:10px;color:#c5d2ce;font-size:14px;white-space:nowrap}
-.fxSeg button:hover{color:#fff}.fxSeg button[aria-pressed=true]{background:#eef3f1;color:#0b1210}
-.featWrap{display:grid;grid-template-columns:minmax(280px,.72fr) minmax(0,1.28fr);gap:clamp(20px,3vw,44px);align-items:stretch}
-#featList{display:flex;flex-direction:column;justify-content:space-between}
-#featList button{position:relative;display:grid;gap:4px;text-align:left;padding:15px 0 15px 20px;min-height:44px;border-radius:0;transition:padding .35s cubic-bezier(.2,.7,.2,1)}
-#featList button:before{content:'';position:absolute;left:0;top:14px;bottom:14px;width:2px;background:#ffffff24;transition:background .3s}
-#featList b{font:600 clamp(19px,1.65vw,24px)/1.3 var(--serif);color:#93a29e;transition:color .3s}
-#featList span{font-size:14px;line-height:1.6;color:#8b9a96}
-#featList button:hover b{color:#dce6e3}
-#featList button[aria-selected=true]{padding-left:30px}
-#featList button[aria-selected=true]:before{background:var(--accent);box-shadow:0 0 14px var(--accent)}
-#featList button[aria-selected=true] b{color:#fff}#featList button[aria-selected=true] span{color:#cdd9d5}
-#featList{background:#05090ad9;border-radius:20px;padding:10px 18px}
-#featStage{background:#070b0cf0;border:1px solid #ffffff1c;border-radius:20px}
-#featStage{min-height:540px;padding:clamp(16px,2vw,28px);display:grid}
-.fx{display:flex;flex-direction:column;gap:20px;min-width:0;animation:fxIn .5s cubic-bezier(.2,.7,.2,1)}
-@keyframes fxIn{from{opacity:0;transform:translateY(14px)}}
-.fxTop{display:flex;flex-wrap:wrap;gap:12px 18px;align-items:end;justify-content:space-between}
-.fx label{font-size:13px;color:#a5b4b0;display:grid;gap:6px}
-.fxIn{min-height:44px;padding:0 14px;border-radius:12px;border:1px solid #ffffff33;background:#000a;color:#fff;font:inherit;font-size:16px;min-width:0;width:100%}
-.fxIn:focus{outline:2px solid var(--accent);outline-offset:1px}
-.fxOut{flex:1;display:grid;place-items:center;min-height:390px;min-width:0}
-.fxOut>*{animation:fxIn .4s cubic-bezier(.2,.7,.2,1)}
-.fxOut pre{margin:0;width:100%;white-space:pre-wrap;overflow-wrap:anywhere;font:15px/1.8 Consolas,monospace;color:#c6d6d1}
-.fxOut mark{background:color-mix(in srgb,var(--accent) 26%,transparent);color:#fff;border-radius:4px;padding:1px 4px}
-.fxMini .mini{width:248px;pointer-events:none}
-.fxPaper{background:#fbfaf5;color:#171a19;display:grid;grid-template-columns:minmax(0,1fr) 34%;gap:14px;align-items:center;padding:18px;border-radius:4px;width:min(440px,100%);box-shadow:0 18px 50px #000a;font-size:14px;line-height:1.5}
-.fxPaper>div{display:grid;gap:2px;min-width:0}.fxPaper em{font:italic 600 18px/1.3 Georgia,serif;overflow-wrap:anywhere}.fxPaper b{font:600 12px Consolas,monospace}
-.fxPaper svg{width:100%;height:auto;display:block}.fxPaper svg *{stroke:none!important}
-.fxRec{margin:auto 0;display:grid;gap:0}
-.fxRec div{display:grid;grid-template-columns:minmax(130px,.8fr) minmax(0,1.6fr);gap:16px;padding:15px 4px;border-bottom:1px solid #ffffff17;align-items:baseline}
-.fxRec dt{color:var(--accent);font-size:15px;animation:fxFlip .5s calc(var(--n)*55ms) both cubic-bezier(.2,.7,.2,1)}
-.fxRec dd{margin:0;font-size:17px;overflow-wrap:anywhere}.fxRec .fix:first-child dd{font-style:italic;font-family:Georgia,serif}
-@keyframes fxFlip{from{opacity:0;transform:rotateX(80deg)}}
-.fxDesk{position:relative;flex:1;min-height:470px;border-radius:14px;overflow:hidden;background:radial-gradient(ellipse at 40% 20%,#1b2422,#0a0e0e);touch-action:pan-y}
-.fxTag{position:absolute;width:min(270px,58%);text-align:left;padding:0;transition:filter .3s,opacity .3s;opacity:.72}
-.fxTag .fxPaper{padding:11px;font-size:11px;gap:8px}.fxTag em{font-size:13px}.fxTag b{font-size:10px}
-.fxTag.t0{left:4%;top:7%;transform:rotate(-5deg)}.fxTag.t1{right:4%;top:22%;transform:rotate(6deg)}.fxTag.t2{left:9%;bottom:7%;transform:rotate(3deg)}
-.fxTag.on{opacity:1}
-.fxPhone{position:absolute;left:var(--x,82%);top:var(--y,66%);transform:translate(-50%,-72px);width:158px;height:250px;border-radius:24px;border:5px solid #dfe5e3;background:#0005;box-shadow:0 26px 60px #000c;pointer-events:none;transition:left .12s linear,top .12s linear}
-.fxLens{height:130px;position:relative;display:grid;place-items:end center;padding-bottom:4px;font-size:12px;color:#fff}
-.fxLens i{position:absolute;inset:14px 24px 24px;border:2px solid var(--accent);border-radius:10px;box-shadow:0 0 18px color-mix(in srgb,var(--accent) 50%,transparent)}
-.fxLens span{background:#000a;border-radius:8px;padding:1px 8px}
-.fxFound{position:absolute;left:0;right:0;bottom:0;top:130px;background:#0b1211;border-radius:0 0 18px 18px;padding:8px;display:none;grid-template-columns:44px minmax(0,1fr);gap:1px 8px;align-content:start;font-size:11px;color:#fff;pointer-events:auto}
-.hit .fxFound{display:grid}.fxFound img{grid-row:1/4;width:44px;height:52px;object-fit:contain;background:#fff;border-radius:5px}.fxFound small{font:600 9px Consolas,monospace;color:var(--accent)}.fxFound b{font:italic 600 12px/1.25 Georgia,serif;overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}.fxFound span{color:#a9b8b4;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.fxGo{grid-column:1/3;min-height:32px;margin-top:5px;border-radius:10px;background:var(--accent);color:#04120f;font-size:13px;font-weight:600}
-.fxTwo{display:grid;grid-template-columns:1fr 1fr;gap:16px}.fxTwo>div{display:grid;gap:12px;align-content:start;padding:18px;border:1px solid #ffffff1c;border-radius:14px;min-height:196px;justify-items:start}.fxTwo label{width:100%}
-.fxCap{font-size:13px!important;color:var(--accent)}.fxHint{font-size:13px;color:#93a29e}.fxNow{font-size:19px}
-.fxDiff{display:grid;gap:6px;font-size:18px}.fxDiff del{color:#d99a8c}.fxDiff ins{color:#aef0cf;text-decoration:none}
-.fxBtns{display:flex;flex-wrap:wrap;gap:8px}
-.fxLog{list-style:none;margin:10px 0 0 6px;padding:0 0 0 22px;border-left:2px solid #ffffff22;display:grid;gap:14px}
-.fxLog li{position:relative;display:grid;grid-template-columns:8.5em minmax(0,1fr) auto;gap:12px;font-size:15px;align-items:baseline}
-.fxLog li:before{content:'';position:absolute;left:-28px;top:.45em;width:10px;height:10px;border-radius:50%;background:#7d8c89}.fxLog li.new:before{background:var(--accent);box-shadow:0 0 14px var(--accent)}
-.fxLog b{font-weight:500;color:#fff}.fxLog span{color:#b9c6c3}.fxLog small{font-size:13px;color:#8b9a96}.fxLog .new{animation:fxIn .4s}
-.fxSwitch{display:flex;align-items:center;gap:12px;min-height:44px;font-size:17px;color:#fff}
-.fxSwitch i{width:56px;height:32px;border-radius:20px;background:#ffffff2b;position:relative;transition:background .3s}.fxSwitch i:after{content:'';position:absolute;left:4px;top:4px;width:24px;height:24px;border-radius:50%;background:#fff;transition:transform .3s cubic-bezier(.3,1.5,.5,1)}
-.fxSwitch[aria-checked=true] i{background:var(--accent)}.fxSwitch[aria-checked=true] i:after{transform:translateX(24px)}
-.fxSync{display:grid;grid-template-columns:minmax(0,1fr) 90px minmax(0,1fr);flex:1;align-items:stretch}
-.fxSync>div:not(.fxWire){border:1px solid #ffffff1c;border-radius:16px;padding:18px;min-height:350px}
-.fxSync ul{list-style:none;margin:14px 0 0;padding:0;display:grid;gap:8px}.fxSync li{padding:10px 12px;border-radius:10px;background:#ffffff0f;font-size:14px;animation:fxIn .4s}.fxSync li.none{background:none;padding-left:0;color:#8b9a96}.fxSent li:not(.none){background:color-mix(in srgb,var(--accent) 17%,transparent)}
-.fxWire{align-self:center;height:2px;background:repeating-linear-gradient(90deg,#ffffff3d 0 6px,transparent 6px 12px);position:relative}.fxWire i{position:absolute;top:-5px;left:0;width:12px;height:12px;border-radius:50%;background:var(--accent);opacity:0}.live .fxWire{background:var(--accent)}.live .fxWire i{opacity:1;animation:fxRun .48s linear infinite}
-@keyframes fxRun{to{left:calc(100% - 12px)}}
-.fxRange output{color:#fff}.fxRange input{width:100%;min-width:190px;accent-color:var(--accent);height:28px}
-.fxMap{position:relative;flex:1;min-height:420px;border-radius:14px;overflow:hidden;background:#0a1211;isolation:isolate}
-.fxMap img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:contrast(1.25) brightness(.62)}
-.fxMap:before{content:'';position:absolute;inset:0;background:var(--accent);mix-blend-mode:color;opacity:.8;z-index:1}
-.fxMap i{position:absolute;z-index:2;left:50%;top:46%;width:calc(var(--km)*7px);aspect-ratio:1;transform:translate(-50%,-50%);border-radius:50%;border:2px solid #ffdfa3;background:#ffdfa326;backdrop-filter:blur(9px);transition:width .3s,opacity .4s}
-.fxMap>b{position:absolute;z-index:3;left:52%;top:43%;width:18px;height:18px;border-radius:50% 50% 50% 0;transform:translate(-50%,-100%) rotate(-45deg) scale(0);background:#ffdfa3;box-shadow:0 0 24px #ffdfa3;transition:transform .45s cubic-bezier(.3,1.6,.5,1)}
-.fxMap.owner i{opacity:.35;backdrop-filter:none}.fxMap.owner>b{transform:translate(-50%,-100%) rotate(-45deg) scale(1)}
-.fxMap p{position:absolute;z-index:3;left:14px;bottom:14px;background:#000c;border-radius:12px;padding:12px 16px;display:grid;gap:3px;font:16px/1.5 Consolas,monospace}.fxMap p b{font:600 16px var(--serif)}.fxMap p small{font:13px/1.5 "Microsoft JhengHei",sans-serif;color:#b9c6c3}
-
-.fxRange.wide{width:100%}
-#more :is(#featList,.fxSeg,.fx) :is(button,input):focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+/* The one-column list of research tools */
 .toolList{list-style:none;margin:0 auto;padding:6px 28px;max-width:860px;background:#05090ad9;border:1px solid #ffffff1c;border-radius:20px}
 .toolList li{display:grid;grid-template-columns:minmax(0,13em) minmax(0,1fr) auto;gap:4px 22px;align-items:baseline;padding:17px 0;border-top:1px solid #ffffff17}.toolList li:first-child{border-top:0}
 .toolList b{font:600 19px/1.4 var(--serif);color:#fff}.toolList span{font-size:15px;line-height:1.7;color:#b9c6c3}.toolList small{font-size:13px;color:#ffdfa3;white-space:nowrap}
 .toolCtas{display:flex;justify-content:center;margin-top:28px}.toolCtas .cta{margin:0}
-@media(max-width:900px){
- .featWrap{grid-template-columns:minmax(0,1fr)}
- #featList{flex-direction:row;display:flex;gap:6px;overflow-x:auto;height:auto;scrollbar-width:none;padding:0;margin:0 -4px;justify-content:flex-start;align-items:stretch}
- #featList button{flex:none;width:min(68vw,270px);padding:12px 14px!important;border-radius:14px;background:#0b1011;align-content:start}#featList button:before{top:0;bottom:auto;left:14px;right:14px;width:auto;height:2px}#featList b{font-size:18px}
-}
 @media(max-width:700px){
- #featStage{min-height:500px}.fxTop{align-items:stretch;flex-direction:column}.fxTwo{grid-template-columns:1fr;gap:10px}.fxTwo>div{min-height:0;padding:14px}
- .fxLog li{grid-template-columns:1fr auto;gap:2px 10px}.fxLog span{grid-column:1/3;grid-row:2}
- .fxSync{grid-template-columns:minmax(0,1fr) 30px minmax(0,1fr)}.fxSync>div:not(.fxWire){padding:12px}.fxSync li{font-size:13px;padding:9px}
- .fxRec div{grid-template-columns:7.4em minmax(0,1fr);gap:10px}.fxRec dd{font-size:15px}.fxRec dt{font-size:14px;overflow-wrap:anywhere}
  .toolList{padding:2px 18px}.toolList li{grid-template-columns:minmax(0,1fr) auto;padding:14px 0}.toolList span{grid-column:1/3;grid-row:2}
- .fxDesk{min-height:600px}.fxTag{width:66%}.fxTag.t1{top:30%}.fxTag.t2{bottom:13%}.fxPhone{width:140px;height:236px}
 }
-@media(prefers-reduced-motion:reduce){.fx,.fx *,#featList *{animation:none!important;transition:none!important}}
 /* Step wheel on the right edge */
 #screen #ruler{display:none}
 #screen #dial{position:absolute;left:auto;right:6px;top:50%;bottom:auto;transform:translateY(-50%);width:66px;height:162px;display:block;overflow:hidden;z-index:8;cursor:grab;touch-action:none;user-select:none;-webkit-user-select:none;border-radius:22px;background:#04100fa6;border:1px solid #ffffff1c}
@@ -1740,20 +1641,8 @@ body{background:#000}
 <div id="ground" aria-hidden="true"><canvas id="groundCanvas"></canvas><span id="groundTag"></span></div>
 <div id="bridge" class="rise"><span>標本護照完成之後</span><b>繼續探索 MCurator</b><i aria-hidden="true"></i></div>
 
-<div id="secNav" role="navigation" aria-label="頁面段落"><button id="secTop">↑ 地球</button><button data-to="feats">特色</button><button data-to="collection">館藏</button><button data-to="rewind">時光回溯</button><button data-to="tools">工具</button><button data-to="present">呈現設計</button><button data-to="origin">起源館</button><button data-to="value">商業優勢</button><button data-to="gate">開始使用</button></div>
+<div id="secNav" role="navigation" aria-label="頁面段落"><button id="secTop">↑ 地球</button><button data-to="rewind">時光回溯</button><button data-to="tools">工具</button><button data-to="present">呈現設計</button><button data-to="origin">起源館</button><button data-to="value">商業優勢</button><button data-to="gate">開始使用</button></div>
 
-<section id="feats" class="band" aria-labelledby="featsTitle">
- <div class="head rise"><p class="kicker">特色</p><h2 id="featsTitle">一張標本護照，能做這六件事</h2>
- <p class="lead">每一項都可以直接動手試。示範用的是你選的標本，操作只留在這個頁面。</p></div>
- <div class="featWrap rise"><div id="featList" role="tablist" aria-label="特色" aria-orientation="vertical"></div><div id="featStage" role="tabpanel"></div></div>
-</section>
-
-<section id="collection" class="band" aria-labelledby="collectionTitle">
- <div class="head rise"><p class="kicker">館藏 · 19 類標本與 1 件研究示例</p><h2 id="collectionTitle">全部標本類別</h2>
- <p class="lead">昆蟲、植物、化石、礦石到古生物復原，每一類都有一張標本護照。點選類別或卡片，護照就會換成那件標本。</p></div>
- <div id="kinds" class="kinds rise" role="group" aria-label="標本類別"></div>
- <div class="shelfWrap rise"><button id="shelfPrev" class="shelfNav" aria-label="上一組標本">‹</button><div id="shelf" class="shelf"></div><button id="shelfNext" class="shelfNav" aria-label="下一組標本">›</button></div>
-</section>
 <section id="rewind" class="band" aria-labelledby="rewindTitle">
  <div class="head rise"><p class="kicker">時光回溯 · Deep time</p><h2 id="rewindTitle">回到每件標本的年代</h2>
  <p class="lead">拖動畫面或時間軸，穿過 38 個地質年代，看標本的產地當時漂在哪裡。</p></div>
@@ -4187,7 +4076,7 @@ const halls=[
 const socials=[['Instagram','https://www.instagram.com/mcurator'],['X','https://x.com/mcurator'],['Facebook','https://www.facebook.com/mcurator'],['YouTube','https://www.youtube.com/@mcurator'],['LinkedIn','https://www.linkedin.com/company/mcurator']]
 let hallAt=1,moreSeen=false
 function moreSetup(){
- shelfSetup();rewindSetup();rewindGlobe()
+ rewindSetup();rewindGlobe()
  halls.forEach((h,i)=>{
   const a=document.createElement('a');a.className='hall';a.href=h[4]
   a.innerHTML='<img alt="" src="'+fields[h[5]]+'"><div class="txt"><small>'+h[0]+'</small><strong>'+h[1]+'</strong><span>'+h[2]+'</span><u>'+h[3]+' →</u></div>'
@@ -4217,21 +4106,6 @@ function miniCard(k,attr='',age=''){
   +'<span class="mf">'+row('產地',c.place)+row('日期',c.date)+row('採集者',c.by)+row('是否公開',c.access)+'</span>'
   +'<span class="mb"><span class="mr"><b>完成度 '+c.pct+'%</b><i>'+esc(c.link)+'</i></span><span class="mg"><s style="width:'+c.pct+'%"></s></span><span class="mx">'+esc(c.exportText)+'</span><span class="mt">'+esc(c.stamp)+'</span></span></button>'
 }
-function shelfSetup(){
- $('kinds').innerHTML='<button data-k="-1" aria-pressed="true">全部</button>'+cards.map((c,i)=>'<button data-k="'+i+'" aria-pressed="false">'+esc(c.type)+'</button>').join('')
- $('shelf').innerHTML=cards.map((c,i)=>miniCard(i,'aria-label="'+esc(c.type+' '+c.name+'，換成這張護照')+'"')).join('')
- Array.from($('shelf').children).forEach(b=>b.onclick=()=>{stopTour();selectCard(+b.dataset.k);jump(3)})
- Array.from($('kinds').children).forEach(b=>b.onclick=()=>{
-  const k=+b.dataset.k
-  Array.from($('kinds').children).forEach(x=>x.setAttribute('aria-pressed',String(x===b)))
-  const card=k<0?$('shelf').firstElementChild:$('shelf').children[k]
-  if(card&&$('shelf').scrollTo)$('shelf').scrollTo({left:card.offsetLeft-$('shelf').offsetLeft-12,behavior:calm?'auto':'smooth'})
-  Array.from($('shelf').children).forEach((x,i)=>x.classList.toggle('pick',i===k))
- })
- const step=d=>{const s=$('shelf');s.scrollBy?.({left:d*s.clientWidth*.85,behavior:calm?'auto':'smooth'})}
- $('shelfPrev').onclick=()=>step(-1);$('shelfNext').onclick=()=>step(1)
- $('shelf').addEventListener('keydown',e=>{if(e.key==='ArrowRight'||e.key==='ArrowLeft'){e.stopPropagation()}})
-}
 function hall(i){
  hallAt=i
  Array.from($('halls').children).forEach((a,k)=>{const d=((k-i+4)%3)-1;a.dataset.pos=String(d);a.tabIndex=d?-1:0;a.setAttribute('aria-hidden',String(!!d))})
@@ -4243,8 +4117,6 @@ function moreSync(){
  moreEl.style.setProperty('--env',zone.color)
  if(deepT<.5&&focusFor!==selected&&$("eraFocus").innerHTML!==undefined)setDeep(deepT)
  if(typeof exFollow==='function')exFollow()
- if(typeof labSync==='function')labSync()
- const shelf=$('shelf');if(shelf.children)Array.from(shelf.children).forEach((b,i)=>b.classList.toggle('on',i===selected))
 }
 function tiltCards(){
  if(calm)return
@@ -5189,7 +5061,7 @@ function valueMail(){
  $('roleGo').setAttribute('href','mailto:partners@mcurator.app?subject='+encodeURIComponent('MCurator 導入洽詢：'+valueRoles[roleAt][0])+'&body='+encodeURIComponent('標本件數：'+n+'\n每件使用處：'+u+'\n每處輸入：'+m+' 分鐘\n試算可省下：'+hoursText(before-after)+' 小時\n\n想了解：'))
 }
 // Section links for the long page below the journey.
-const moreParts=['feats','collection','rewind','tools','present','origin','value','gate']
+const moreParts=['rewind','tools','present','origin','value','gate']
 function moreGo(id){stopTour();byId(id).scrollIntoView({behavior:calm?'auto':'smooth',block:'start'})}
 function valueSetup(){
  for(let i=0;i<4;i++){$('role'+i).onclick=()=>valueRole(i);$('role'+i).onkeydown=e=>{const d=e.key==='ArrowRight'?1:e.key==='ArrowLeft'?3:0;if(d){e.preventDefault();valueRole((i+d)%4);$('role'+roleAt).focus()}}}
@@ -5242,9 +5114,9 @@ void main(){
  gl_FragColor=vec4(col*a*k,a*k);
 }`
 // [horizon, depth, relief height, brightness, contour, scan, deep time] for each section.
-const groundScenes={bridge:[.42,3.4,.9,1,.2,0,0],feats:[.7,2.8,.75,.95,.6,0,0],collection:[.62,3.2,.8,.95,.3,0,0],rewind:[1.95,.95,.24,1,0,0,1],tools:[.6,3,.7,.9,.4,1,0],
+const groundScenes={bridge:[.42,3.4,.9,1,.2,0,0],rewind:[1.95,.95,.24,1,0,0,1],tools:[.6,3,.7,.9,.4,1,0],
  present:[.7,2.6,.6,.85,.7,0,0],origin:[.5,3.6,.95,.95,.2,0,0],value:[.75,2.4,.7,.85,1,0,0],gate:[.4,4,.9,1,.2,0,0]}
-let groundOver=-1,groundFrame=null
+let groundFrame=null
 function groundSetup(){
  if(!realDom)return
  const box=$('ground'),cv=$('groundCanvas'),small=matchMedia('(max-width:700px)').matches
@@ -5292,10 +5164,6 @@ function groundSetup(){
  moreEl.addEventListener('pointermove',e=>{[mx,my]=spot(e);heatGoal=1;wake()},{passive:true})
  moreEl.addEventListener('pointerleave',()=>{heatGoal=0;wake()})
  moreEl.addEventListener('pointerdown',e=>{const p=spot(e);[mx,my]=p;heatGoal=1;if(calm)return;rips.set([p[0],p[1],clock],3*ripAt);ripAt=(ripAt+1)%3;if(e.pointerType==='touch')setTimeout(()=>{heatGoal=0},700);wake()},{passive:true})
- const watch=(sel)=>moreEl.querySelectorAll(sel).forEach(n=>{const k=+n.dataset.k;if(!(k>=0))return
-  n.addEventListener('pointerenter',()=>{groundOver=k;wake()});n.addEventListener('focus',()=>{groundOver=k;wake()})
-  for(const ev of ['pointerleave','blur'])n.addEventListener(ev,()=>{groundOver=-1;wake()})})
- watch('#shelf .mini')
  // ---- frame ----
  const parts=[...Object.keys(groundScenes)].map(id=>[id,document.getElementById(id)]).filter(q=>q[1])
  let now=groundScenes.bridge.slice(),flat=0,travel=0,lastScroll=window.scrollY,clock=0,prev=0,seen=false,busy=false,ink=[.6,.95,.86],tagWas='',tintWas='',where_='bridge'
@@ -5313,10 +5181,10 @@ function groundSetup(){
   for(let i=0;i<7;i++)now[i]=lerp(now[i],goal[i],ease)
   flat=now[6]
   const deep=goal[6]>.5
-  const spec=groundOver>=0?groundOver:selected,colour=rgb('#'+zones[spec][6])
+  const spec=selected,colour=rgb('#'+zones[spec][6])
   ink=ink.map((v,i)=>lerp(v,colour[i],ease))
   if(deep){if(Math.abs(deepT-ageShown)>.8){const d=old(deepT);if(d){const first=!target.startsWith('t');ageShown=deepT;swap(d,'t'+deepT,!first&&mixAt>=1)}}}
-  else{ageShown=-9;if(target!=='s'+spec)site(spec,d=>{if(!(groundScenes[where_][6]>.5)&&(groundOver>=0?groundOver:selected)===spec)swap(d,'s'+spec)})}
+  else{ageShown=-9;if(target!=='s'+spec)site(spec,d=>{if(!(groundScenes[where_][6]>.5)&&selected===spec)swap(d,'s'+spec)})}
   const text=deep?(deepT<1?'背景地形 · 今天的大陸':'背景地形 · 約 '+Math.round(deepT)+' 百萬年前的海陸'):'背景地形 · '+(spec===19?'實驗室示意地貌':cards[spec].place)
   if(text!==tagWas){tagWas=text;put('groundTag',text)}
   if(mixAt<1)mixAt=Math.min(1,mixAt+dt/(deep?650:1000))
@@ -5342,90 +5210,6 @@ function groundSetup(){
  $('timeScrub').addEventListener('input',wake)
  cv.addEventListener('webglcontextlost',e=>{e.preventDefault();seen=false;box.hidden=true})
 }
-
-// 特色: six things a passport does, each one a small working demo on the selected specimen.
-// Everything here runs in the page. Nothing is sent or stored.
-const featWords={zh:['中文','學名','俗名','產地','採集日期','採集者','SAT ID'],en:['English','Scientific name','Common name','Locality','Collection date','Collector','SAT ID'],
- ja:['日本語','学名','一般名','産地','採集日','採集者名','SAT ID'],de:['Deutsch','Wissenschaftlicher Name','Trivialname','Fundort','Sammeldatum','Sammler','SAT-ID']}
-const featRow=c=>[c.name,c.common,c.place,c.date,c.by,c.sat]
-const seg=(name,items,at)=>'<div class="fxSeg" role="group" aria-label="'+name.split(' ')[1]+'">'+items.map(([k,t])=>'<button data-'+name.split(' ')[0]+'="'+k+'" aria-pressed="'+(k===at)+'">'+t+'</button>').join('')+'</div>'
-const press=(box,sel,on)=>box.querySelectorAll(sel).forEach(b=>b.setAttribute('aria-pressed',String(b===on)))
-const paperLabel=(c,extra='')=>'<div class="fxPaper"><div><b>MCurator　'+esc(c.mc)+'</b><em>'+esc(c.name)+'</em><span>'+esc(c.common)+'</span><span>'+esc(c.place)+'</span><span>'+esc(c.date)+'</span><b>'+esc(c.sat)+'</b></div>'+makeCode(c.sat)+extra+'</div>'
-const feats=[
- ['一筆資料，處處更新','改一個字，護照、標籤、CSV 與 JSON 一起變。',box=>{
-  const draft={...current};let view='card'
-  box.innerHTML='<div class="fxTop"><label>俗名<input class="fxIn" maxlength="40" value="'+esc(draft.common)+'"></label>'+seg('view 輸出',[['card','護照'],['label','標籤'],['csv','CSV'],['json','JSON']],view)+'</div><div class="fxOut" aria-live="polite"></div>'
-  const out=box.querySelector('.fxOut'),keep=['sat','mc','name','common','place','date','by','license']
-  const mark=s=>s.replace(esc(draft.common),'<mark>'+esc(draft.common)+'</mark>')
-  const draw=()=>{const o=Object.fromEntries(keep.map(k=>[k,draft[k]])),q=s=>'"'+String(s).replaceAll('"','""')+'"'
-   out.dataset.view=view
-   out.innerHTML=view==='card'?'<div class="fxMini">'+miniFrom(draft)+'</div>':view==='label'?paperLabel(draft):'<pre>'+mark(esc(view==='csv'?keep.join(',')+'\n'+keep.map(k=>q(draft[k])).join(','):JSON.stringify(o,null,2)))+'</pre>'}
-  box.querySelector('.fxIn').oninput=e=>{draft.common=e.target.value;draw()}
-  box.querySelectorAll('[data-view]').forEach(b=>b.onclick=()=>{if(!b.dataset.view||b===out)return;view=b.dataset.view;press(box,'button[data-view]',b);draw()})
-  draw()}],
- ['四種語言，同一筆紀錄','欄位名稱跟著語言走，學名與編號不變。',box=>{
-  box.innerHTML='<div class="fxTop">'+seg('lang 語言',Object.keys(featWords).map(k=>[k,featWords[k][0]]),'zh')+'</div><dl class="fxRec"></dl>'
-  const dl=box.querySelector('dl'),draw=l=>{dl.innerHTML=featRow(current).map((v,i)=>'<div style="--n:'+i+'" class="'+(i===0||i===5?'fix':'')+'"><dt>'+featWords[l][i+1]+'</dt><dd>'+esc(v)+'</dd></div>').join('')}
-  box.querySelectorAll('[data-lang]').forEach(b=>b.onclick=()=>{press(box,'[data-lang]',b);draw(b.dataset.lang)});draw('zh')}],
- ['掃一下，回到標本','移動手機對準桌上的標籤，護照就會打開。',box=>{
-  const ks=[selected,(selected+5)%19,(selected+11)%19].map(k=>k===19?0:k)
-  box.innerHTML='<div class="fxDesk">'+ks.map((k,i)=>'<button class="fxTag t'+i+'" data-k="'+k+'" aria-label="掃描 '+esc(cards[k].type)+' 的標籤">'+paperLabel(cards[k])+'</button>').join('')
-   +'<div class="fxPhone" aria-live="polite"><div class="fxLens"><i></i><span>對準 QR 碼</span></div><div class="fxFound"></div></div></div>'
-  const desk=box.querySelector('.fxDesk'),phone=box.querySelector('.fxPhone'),found=box.querySelector('.fxFound');let hit=-1
-  const open=k=>{if(k===hit)return;hit=k;phone.classList.toggle('hit',k>=0);desk.querySelectorAll('.fxTag').forEach(t=>t.classList.toggle('on',+t.dataset.k===k))
-   if(k>=0){found.innerHTML='<img alt="" class="'+fullFit(k).trim()+'" src="'+photo(k)+'"><small>'+esc(cards[k].sat)+'</small><b>'+esc(cards[k].name)+'</b><span>'+esc(cards[k].place)+'</span><button class="fxGo">打開護照</button>';found.querySelector('.fxGo').onclick=()=>{stopTour();selectCard(k);jump(3)}}}
-  const lock=t=>{const r=desk.getBoundingClientRect(),q=t.querySelector('svg').getBoundingClientRect();at(clamp(q.left-r.left+q.width/2,70,r.width-70),clamp(q.top-r.top+q.height/2,60,r.height-185));open(+t.dataset.k)}
-  const at=(x,y)=>{phone.style.setProperty('--x',x+'px');phone.style.setProperty('--y',y+'px')}
-  // Once a label is read the phone stays on it, so its button can be reached; leaving the phone picks it up again.
-  desk.onpointermove=e=>{if(e.pointerType==='touch')return;const r=desk.getBoundingClientRect()
-   if(hit>=0){const f=phone.getBoundingClientRect();if(e.clientX>f.left-6&&e.clientX<f.right+6&&e.clientY>f.top-6&&e.clientY<f.bottom+6)return;open(-1)}
-   at(clamp(e.clientX-r.left,70,r.width-70),clamp(e.clientY-r.top,40,r.height-60))
-   let k=-1;desk.querySelectorAll('.fxTag').forEach(t=>{const q=t.querySelector('svg').getBoundingClientRect();if(Math.abs(e.clientX-q.left-q.width/2)<q.width*.75&&Math.abs(e.clientY-q.top-q.height/2)<q.height*.75)k=+t.dataset.k});if(k>=0)lock(desk.querySelector('[data-k="'+k+'"]'))}
-  desk.querySelectorAll('.fxTag').forEach(t=>t.onclick=()=>lock(t))}],
- ['每次修改都留得住','任何人都能提議，持有者同意才會寫入。',box=>{
-  let value=current.place,wait='';const log=[['建立紀錄',value,'持有者']]
-  box.innerHTML='<div class="fxTwo"><div><small class="fxCap">提議者</small><label>產地<input class="fxIn" maxlength="40" value="'+esc(value)+'"></label><button class="exBtn go" data-a="send">送出提議</button><p class="fxHint">改一下產地再送出</p></div><div class="fxOwner"></div></div><ol class="fxLog"></ol>'
-  const inp=box.querySelector('.fxIn'),own=box.querySelector('.fxOwner'),hint=box.querySelector('.fxHint')
-  const draw=()=>{own.innerHTML='<small class="fxCap">持有者</small>'+(wait?'<p class="fxDiff"><del>'+esc(value)+'</del><ins>'+esc(wait)+'</ins></p><div class="fxBtns"><button class="exBtn go" data-a="yes">同意寫入</button><button class="exBtn" data-a="no">退回</button></div>':'<p class="fxNow">'+esc(value)+'</p><p class="fxHint">沒有待審的提議</p>')
-   box.querySelector('.fxLog').innerHTML=log.slice(-4).map(([a,v,w],i,l)=>'<li class="'+(i===l.length-1?'new':'')+'"><b>'+a+'</b><span>'+esc(v)+'</span><small>'+w+'</small></li>').join('')
-   own.querySelectorAll('[data-a]').forEach(b=>b.onclick=()=>{if(b.dataset.a==='yes'){value=wait;log.push(['同意寫入',value,'持有者'])}else log.push(['退回，維持原值',value,'持有者']);wait='';inp.value=value;hint.textContent='紀錄已留在時間線';draw()})}
-  box.querySelector('[data-a=send]').onclick=()=>{const v=inp.value.trim();if(!v||v===value){hint.textContent='內容沒有改變，先改一下產地';return}wait=v;log.push(['提出修改',v,'提議者']);hint.textContent='已送出，等持有者決定';draw()}
-  draw()}],
- ['沒有訊號也能採集','先存在手機，連上網路再補傳。',box=>{
-  let on=false,n=0,wait=[],sent=[];const names=['甲蟲，朽木上','葉背的卵塊','岩壁化石','溪邊蜻蜓','落果與種子','苔蘚樣本']
-  box.innerHTML='<div class="fxTop"><button class="fxSwitch" role="switch" aria-checked="false"><i></i><span></span></button><button class="exBtn go" data-a="add">＋ 新增一筆採集</button></div><div class="fxSync"><div><small class="fxCap">手機</small><ul class="fxWait"></ul></div><div class="fxWire" aria-hidden="true"><i></i></div><div><small class="fxCap">工作區</small><ul class="fxSent"></ul></div></div>'
-  const sw=box.querySelector('.fxSwitch'),li=(a,e)=>a.length?a.map(x=>'<li>'+x+'</li>').join(''):'<li class="none">'+e+'</li>'
-  const draw=()=>{sw.setAttribute('aria-checked',String(on));sw.lastChild.textContent=on?'已連線':'離線中';box.querySelector('.fxSync').classList.toggle('live',on&&wait.length>0)
-   box.querySelector('.fxWait').innerHTML=li(wait,on?'全部補傳完成':'先新增幾筆');box.querySelector('.fxSent').innerHTML=li(sent.slice(-6),'尚未收到')}
-  const push=()=>{if(!on||!wait.length||!box.isConnected)return;sent.push(wait.shift());draw();setTimeout(push,calm?0:480)}
-  sw.onclick=()=>{on=!on;draw();setTimeout(push,calm?0:400)}
-  box.querySelector('[data-a=add]').onclick=()=>{if(wait.length>5)return;wait.push(String(++n).padStart(2,'0')+'　'+names[(n-1)%6]);draw();setTimeout(push,calm?0:400)}
-  wait.push('01　'+names[0],'02　'+names[1]);n=2;draw()}],
- ['公開標本，不公開採集點','訪客只看到區域，擁有者看得到位置。',box=>{
-  const c=Number.isFinite(current.lat)?current:cards[0],k=cards.indexOf(c);let owner=false,km=20
-  box.innerHTML='<div class="fxTop">'+seg('who 身分',[['0','訪客看到的'],['1','擁有者看到的']],'0')+'<label class="fxRange">遮蔽範圍 <output></output><input type="range" min="5" max="60" step="5" value="20"></label></div><div class="fxMap"><img alt="" src="'+terrainMaps[k]+'"><i></i><b></b><p></p></div>'
-  const map=box.querySelector('.fxMap'),draw=()=>{map.classList.toggle('owner',owner);map.style.setProperty('--km',km);box.querySelector('output').textContent=km+' 公里'
-   const d=km>30?0:1,f=(v,a,b)=>Math.abs(v).toFixed(owner?3:d)+'° '+(v<0?b:a)
-   map.querySelector('p').innerHTML='<b>'+esc(c.place)+'</b>'+f(c.lat,'N','S')+'　'+f(c.lon,'E','W')+'<small>'+(owner?'示意座標，非真實採集點':'座標已降低精度')+'</small>'}
-  box.querySelectorAll('[data-who]').forEach(b=>b.onclick=()=>{press(box,'[data-who]',b);owner=b.dataset.who==='1';draw()})
-  box.querySelector('input').oninput=e=>{km=+e.target.value;draw()};draw()}]]
-function miniFrom(c){const k=selected,was=cards[k];cards[k]=c;const s=miniCard(k,'tabindex="-1" aria-hidden="true"');cards[k]=was;return s.replace('<button','<div').replace(/<\/button>$/,'</div>')}
-let featAt=0
-function featShow(i,focus){
- featAt=i;const list=[...$('featList').children];list.forEach((b,k)=>{b.setAttribute('aria-selected',String(k===i));b.tabIndex=k===i?0:-1})
- const st=$('featStage');st.setAttribute('aria-labelledby','feat'+i);const box=document.createElement('div');box.className='fx';st.replaceChildren(box);feats[i][2](box)
- if(focus)list[i].focus()
- if(innerWidth<=900)$('featList').scrollTo({left:list[i].offsetLeft-20,behavior:calm?'auto':'smooth'})
-}
-function featSetup(){
- if(!realDom)return
- $('featList').innerHTML=feats.map(([t,d],i)=>'<button role="tab" id="feat'+i+'" aria-controls="featStage"><b>'+t+'</b><span>'+d+'</span></button>').join('')
- ;[...$('featList').children].forEach((b,i)=>{b.onclick=()=>featShow(i);b.onkeydown=e=>{const d={ArrowDown:1,ArrowRight:1,ArrowUp:-1,ArrowLeft:-1}[e.key];if(d){e.preventDefault();featShow((i+d+feats.length)%feats.length,true)}}})
- featShow(0)
-}
-// Follow the selected specimen.
-let labFor=-1
-function labSync(){if(!realDom||labFor===selected||!$('featStage').firstChild)return;labFor=selected;featShow(featAt)}
 
 // The ten passport steps as a small wheel on the right edge: drag it, scroll over it or tap a name.
 // It follows progress (0 to 9), so it also turns when the page itself is scrolled.
@@ -5509,7 +5293,7 @@ function bootRun(tasks){
 }
 
 if('scrollRestoration' in history)history.scrollRestoration='manual';window.scrollTo({top:0,behavior:'instant'})
-bind();setupJourney();linkSetup();eraSetup();moreSetup();siteSetup();dialSetup();fieldSetup();findsSetup();presentSetup();featSetup();valueSetup();groundSetup();siteSync();fieldControls();geoControls();sceneBindings();measure();mode();selectCard(0,false)
+bind();setupJourney();linkSetup();eraSetup();moreSetup();siteSetup();dialSetup();fieldSetup();findsSetup();presentSetup();valueSetup();groundSetup();siteSync();fieldControls();geoControls();sceneBindings();measure();mode();selectCard(0,false)
 // Interactive low resolution preview first, then the native regional texture.
 const globeReady=Promise.all([load(images[1]),load(images[2])])
 bootRun([
