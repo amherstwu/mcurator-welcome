@@ -37,7 +37,7 @@ async function wildOpen(it,host){
 const isWild=it=>!!it?.model?.wild
 // What stands under the name: the scientific name, or an honest word when there is none.
 const isBone=it=>wildOf(it.model?.wild)?.of==='bone',boneBy='3D 列印用的展示模型，不是真實標本，也不是標本掃描'
-const sciOf=it=>isWild(it)?(it.sci?it.sci+'，':'')+(isBone(it)?'3D 展示模型':'AI 展示模型'):it.sci||it.place||'物種待確認'
+const sciOf=it=>isWild(it)?(it.sci?it.sci+'，':'')+(isBone(it)?'3D 展示模型':'AI 展示模型'):it.credit?(it.sci?it.sci+'，':'')+it.credit.by.slice(0,60)+'，'+it.credit.lic:it.sci||it.place||'物種待確認'
 // Longest side against height, measured when the pictures were made.
 const wildRatio=it=>{const s=wildSize[it.model.wild];return s?Math.max(.45,Math.max(s[0],s[2])/s[1]):1}
 const wildGroups=[['set','現成展覽'],['bone','頭骨與骨架'],['fossil','化石'],['alive','會動的古生物'],['taiwan','臺灣動物']]
