@@ -58,7 +58,7 @@ function sampleMesh(){
 }
 // ---- the viewer: orthographic on purpose, so lengths look the same near and far
 async function modelOpen(it){
- const host=$('viewer').querySelector('.vFilm');if(!host)return;host.querySelector('video')?.pause();host.querySelector('.model')?.remove()
+ const host=$('viewer').querySelector('.vFilm');if(!host)return;host.querySelector('video')?.pause();host.querySelector('.model')?.remove();if(isWild(it))return wildOpen(it,host)
  const own=it.model,info=own||{how:'demo',scale:1,known:true,marks:[]},box=document.createElement('div');box.className='model';box.innerHTML='<canvas></canvas><svg></svg><p class="mName">'+(own&&own.how!=='demo'?esc(own.name)+'，'+modelHow[own.how]:modelHow.demo)+'</p><div class="tools"><button data-m aria-pressed="false">量測</button><label>側光<input type="range" min="0" max="360" value="120"></label><button data-b>回到影像</button></div><output></output>';host.append(box)
  for(const e of ['pointerdown','pointermove','pointerup','keydown'])box.addEventListener(e,x=>x.stopPropagation());box.querySelector('[data-b]').onclick=()=>{box.remove();host.querySelector('video')?.play().catch(()=>{})}
  const out=box.querySelector('output'),cv=box.querySelector('canvas'),svg=box.querySelector('svg');let mesh;try{mesh=await loadMesh(own)}catch{out.textContent='模型讀取失敗';return}

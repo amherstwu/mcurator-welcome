@@ -65,10 +65,10 @@ function wallsOf(p=planNow()){const doors=doorsOf(p),out=[];for(const r of p.roo
  return out}
 // ---- the pieces
 const ratios={}
-const ratioOf=it=>it.type==='text'?.74:isSolid(it)?.9:ratios[it.still]||(it.type==='era'?4/3:.5625)
-const mountsOf=it=>it.type==='text'?[['wall','掛牆'],['stand','立牌']]:isSolid(it)?[['case','玻璃櫃'],['plinth','展台'],['platform','大型平台'],['hang','懸吊']]:[['wall','掛牆'],['stand','立牌'],['case','玻璃櫃'],['hang','懸吊']]
+const ratioOf=it=>it.type==='text'?.74:isWild(it)&&isSolid(it)?wildRatio(it):isSolid(it)?.9:ratios[it.still]||(it.type==='era'?4/3:.5625)
+const mountsOf=it=>it.type==='text'?[['wall','掛牆'],['stand','立牌']]:isSolid(it)?[['case','玻璃櫃'],['plinth','展台'],['platform','大型平台'],['hang','懸吊']].sort((a,b)=>isWild(it)?(b[0]===wildOf(it.model.wild)?.mount)-(a[0]===wildOf(it.model.wild)?.mount):0):[['wall','掛牆'],['stand','立牌'],['case','玻璃櫃'],['hang','懸吊']]
 const mountOf=(it,q)=>{const a=mountsOf(it).map(m=>m[0]);return a.includes(q?.mount)?q.mount:a[0]}
-const usual=(it,m)=>it.type==='text'?1.5:it.type==='era'?2.7:isSolid(it)?m==='platform'?2.4:m==='hang'?1.8:.75:m==='case'?.72:1.75
+const usual=(it,m)=>it.type==='text'?1.5:it.type==='era'?2.7:isWild(it)&&isSolid(it)?wildOf(it.model.wild)?.s||.6:isSolid(it)?m==='platform'?2.4:m==='hang'?1.8:.75:m==='case'?.72:1.75
 function sizeOf(it,q){const m=mountOf(it,q),s=(q?.s||usual(it,m)),r=ratioOf(it);return r>1?[s,s/r]:[s*r,s]}
 const footOf=(it,q)=>sizeOf(it,q)[0]+(it.type?0:.5)
 const freeOf=w=>{let at=-w.len/2+.45,out=[];for(const h of w.holes){if(h.u-h.w/2-.35-at>.9)out.push([at,h.u-h.w/2-.35]);at=h.u+h.w/2+.35}if(w.len/2-.45-at>.9)out.push([at,w.len/2-.45]);return out}
