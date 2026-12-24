@@ -9,10 +9,12 @@ const templates=[
  T('night','夜間典藏','walk','plain','#3b3e43','glow','#ffe2ae',.8),T('white','白盒子','walk','plain','#ebe8e1','none','#fff8ea',.8),T('sea','深海','float','water','#0d3a4c','none','#cfe9ff',.8),
  T('strata','紅土地層','walk','strata','#b57f5c','steel','#ffe2ae',.8),T('rotunda','石造廳','ring','stone','#b0a58f','gold','#ffe2ae',.8),T('salon','收藏家書房','salon','wood','#6f4a30','wood','#ffe2ae',.8),
  T('palace','古典畫廊','salon','silk','#6e2a30','gold','#ffe2ae',.8),T('lab','研究室','wall','tile','#e3e7e6','steel','#fff8ea',.8),T('green','玻璃溫室','wall','glass','#d3dccf','wood','#fff8ea',.8),T('space','星空','float','stars','#14162a','glow','#cfe9ff',.8)]
-const finish=id=>{const d=templates.find(t=>t.id===id).d,pale=lumOf(d.color)>.6;return {mat:d.mat,color:d.color,frame:d.frame,lamp:d.lamp,glow:d.glow,floor:/plain|wood|silk/.test(d.mat)?(pale?'oakPale':'oak'):/water|stars/.test(d.mat)?'dark':pale?'slabPale':'slab',top:{plain:pale?'sky':'track',silk:'coffer',stone:'sky',wood:'coffer',strata:'track',tile:'sky',glass:'glass',water:'open',stars:'open'}[d.mat]}}
+const finish=id=>{const d=templates.find(t=>t.id===id).d,pale=lumOf(d.color)>.6;return {mat:d.mat,color:d.color,frame:d.frame,lamp:d.lamp,glow:d.glow,floor:d.mat==='silk'?'herring':/plain|wood/.test(d.mat)?(pale?'oakPale':'oak'):/water|stars/.test(d.mat)?'dark':pale?'slabPale':'slab',top:{plain:pale?'sky':'track',silk:'coffer',stone:'sky',wood:'coffer',strata:'track',tile:'sky',glass:'glass',water:'open',stars:'open'}[d.mat]}}
 const R=(id,name,x,z,w,d,h,f,more={})=>({id,name,x,z,w,d,h,photo:'',...finish(f),...more})
 // Buildings after real museum types: rooms in a line (enfilade), wings around a hall, or a loop.
 const buildings=[
+ // The official collection: one walk through time, a room for each age.
+ {id:'ages',kind:'自然',name:'地質年代館',way:'順著時間走一圈',shut:['a|f','c|f','c|e'],rooms:()=>[R('a','二疊紀',0,0,10,9,4.6,'night',{color:'#4d4640'}),R('b','三疊紀與侏羅紀',0,-9,10,9,4.6,'palace',{color:'#3a463e'}),R('c','白堊紀',10,-13,15,13,6,'palace',{color:'#5c2b2c'}),R('d','新生代的陸地',25,-9,8,9,4.4,'salon',{color:'#6b4a33'}),R('e','巨齒鯊之海',18,0,15,12,6,'sea'),R('f','等待研究',10,0,8,9,4.2,'white',{color:'#dcd6ca'})]},
  {id:'night',kind:'當代',name:'夜間典藏館',way:'環形動線',rooms:()=>[R('a','序廳',0,0,9,7,4,'night'),R('b','主展間',-2,-11,13,11,5,'night',{color:'#2f343b'}),R('c','側廳',9,0,8,7,4,'night',{color:'#45353f'})]},
  {id:'white',kind:'當代',name:'當代白盒子',way:'環形動線',rooms:()=>[R('a','序廳',0,0,10,7,4.2,'white'),R('b','主展間',0,-12,14,12,5,'white',{floor:'slabPale'}),R('c','小展間',10,0,8,7,4.2,'white',{color:'#d8d3c8'})]},
  {id:'classic',kind:'古典',name:'古典畫廊',way:'串聯展間',rooms:()=>[R('a','第一室',0,0,9,8,5,'palace',{color:'#3c4a3f'}),R('b','第二室',-1.5,-10,12,10,6,'palace'),R('c','第三室',0,-18,9,8,5,'palace',{color:'#2f4258'})]},
@@ -42,11 +44,12 @@ const buildings=[
  {id:'planet',kind:'沉浸',name:'天文館',way:'由暗到亮',rooms:()=>[R('a','發射廳',0,0,7,6,3.8,'night',{color:'#23284a',floor:'dark'}),R('b','星空廳',-4,-14,15,14,7,'space'),R('c','隕石室',11,-10,8,8,4,'night',{color:'#2b2f35',floor:'dark'})]},
  {id:'polar',kind:'沉浸',name:'極地冰原',way:'由窄到寬',rooms:()=>[R('a','冰道',0,0,5,8,3.8,'white',{color:'#bfd3de',floor:'slabPale',lamp:'#cfe9ff'}),R('b','冰原',-4,-12,14,12,6.5,'white',{color:'#d5e4ec',floor:'slabPale',top:'glass',lamp:'#cfe9ff'}),R('c','冰洞',10,-10,7,7,3.8,'white',{color:'#8fb3c6',floor:'slabPale',lamp:'#cfe9ff'})]},
  {id:'rain',kind:'沉浸',name:'雨林秘境',way:'由暗到亮',rooms:()=>[R('a','林道',0,0,5,8,3.4,'night',{color:'#26352a',floor:'dark'}),R('b','雨林',-5,-13,15,13,7.5,'green',{glow:.7,floor:'slab'}),R('c','標本小屋',10,-10,8,8,3.8,'salon')]}]
-const buildOf=id=>{const b=buildings.find(b=>b.id===id)||buildings[0];return {v:1,from:b.id,rooms:b.rooms(),props:[],put:{},shut:[],label:true}}
+const buildOf=id=>{const b=buildings.find(b=>b.id===id)||buildings[0];return {v:1,from:b.id,rooms:b.rooms(),props:[],put:{},shut:[...(b.shut||[])],label:true,...(b.id==='ages'?{zones:{...officialZones}}:{})}}
 const planNow=()=>state.museum.plan||(state.museum.plan=planFirst())
-function planFirst(){const m=state.museum,to={night:'night',white:'white',sea:'sea',strata:'strata',rotunda:'atrium',salon:'study',palace:'classic',lab:'lab',green:'glass',space:'sea'},p=buildOf(to[m.look]||'night'),d=m.design
+function planFirst(){const m=state.museum,to={night:'night',white:'white',sea:'sea',strata:'strata',rotunda:'atrium',salon:'study',palace:'classic',lab:'lab',green:'glass',space:'sea',ages:'ages'},p=buildOf(to[m.look]||'night'),d=m.design
  // A hall designed before there were floor plans keeps its own colours.
  if(d&&!m.look)for(const r of p.rooms)Object.assign(r,{mat:d.mat,color:d.color,frame:d.frame,lamp:d.lamp,glow:d.glow,photo:d.photo||''})
+ if(p.from==='ages')dressPlan(p)
  return p}
 const roomOf=id=>planNow().rooms.find(r=>r.id===id)
 const roomAt=(x,z,pad=0)=>planNow().rooms.find(r=>x>=r.x-pad&&x<=r.x+r.w+pad&&z>=r.z-pad&&z<=r.z+r.d+pad)
@@ -75,6 +78,9 @@ const freeOf=w=>{let at=-w.len/2+.45,out=[];for(const h of w.holes){if(h.u-h.w/2
 const onWall=(it,q)=>mountOf(it,q)==='wall'
 // Lay the pieces out in the order of the visit: along the walls clockwise, objects down the middle of each room.
 function arrange(list,only){
+ // A building may say which room a piece belongs to; what it does not name goes where there is space.
+ if(!only&&planNow().zones){const p=planNow(),z=i=>p.rooms.some(r=>r.id===p.zones[i.id])?p.zones[i.id]:'';for(const it of list){const o=p.put[it.id];p.put[it.id]={mount:o?.mount,s:o?.s,frame:o?.frame,label:o?.label}}
+  for(const r of p.rooms){const mine=list.filter(i=>z(i)===r.id);if(mine.length)arrange(mine,r.id)}for(const it of list)if(!z(it))placeNew(it,list);return}
  const p=planNow(),rooms=only?[roomOf(only)]:p.rooms,walls=wallsOf(p),space=r=>walls.filter(w=>w.room===r&&(w.side!=='p')).flatMap(w=>freeOf(w).map(s=>({w,a:s[0],b:s[1],len:s[1]-s[0]}))),segs=new Map(rooms.map(r=>[r,space(r)])),long=r=>segs.get(r).reduce((s,x)=>s+x.len,0),all=rooms.reduce((s,r)=>s+long(r),0)||1
  if(!only)for(const it of list){const o=p.put[it.id];p.put[it.id]={mount:o?.mount,s:o?.s,frame:o?.frame}}
  const need=list.reduce((s,it)=>s+(onWall(it,p.put[it.id])?footOf(it,p.put[it.id])+.6:1.8),0)||1,shares=new Map(rooms.map(r=>[r,[]]));let k=0,used=0
@@ -96,7 +102,7 @@ function spotOf(it,W){const p=planNow(),q=p.put[it.id];if(!q)return null;const [
  if(m==='wall'){const s=(W||wallsOf(p)).find(s=>s.key===q.on);if(!s)return null;const lim=Math.max(0,s.len/2-w/2-.05),u=Math.max(-lim,Math.min(lim,q.u||0)),y=Math.max(h/2+.12,Math.min(s.h-h/2-.1,q.y??(h>2.3?h/2+.55:midLine)));return {x:s.x+s.dx*u,z:s.z+s.dz*u,y,yaw:s.yaw,wall:s,u,w,h,m,room:s.room}}
  const r=p.rooms.find(r=>r.id===q.room);if(!r)return null;const lx=r.w/2-.5,lz=r.d/2-.5,x=Math.max(-lx,Math.min(lx,q.x||0)),z=Math.max(-lz,Math.min(lz,q.z||0)),base=m==='case'||m==='plinth'?.8:m==='platform'?.22:0,y=m==='hang'?Math.min(r.h-h/2-.2,q.y??Math.max(2,Math.min(r.h-h/2-.5,2.4))):m==='stand'?Math.max(h/2+.25,q.y??midLine):base+h/2+.04
  return {x:r.x+r.w/2+x,z:r.z+r.d/2+z,y,yaw:q.yaw||0,w,h,m,room:r,foot:m==='hang'&&y-h/2>2?0:m==='stand'?w/2:Math.max(w,h*.6)/2+(m==='platform'?.5:.12)}}
-function planSync(list){const p=planNow();if(!list.some(i=>p.put[i.id]))return arrange(list);for(const it of list)if(!p.put[it.id]||!spotOf(it))placeNew(it,list,hall.room?.id)}
+function planSync(list){const p=planNow();if(!list.some(i=>p.put[i.id]))return arrange(list);for(const it of list)if(!p.put[it.id]||!spotOf(it))placeNew(it,list,p.zones?.[it.id]||hall.room?.id)}
 // ---- going from room to room
 function routeOf(a,b){const doors=doorsOf().filter(d=>!d.shut),from=new Map([[a,null]]),q=[a];while(q.length){const r=q.shift();if(r===b)break;for(const d of doors){const o=d.a===r?d.b:d.b===r?d.a:null;if(o&&!from.has(o)){from.set(o,{r,d});q.push(o)}}}if(!from.has(b))return null;const out=[];for(let r=b;from.get(r);r=from.get(r).r)out.unshift({...from.get(r),to:r});return out}
 // ---- the curator's checks

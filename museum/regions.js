@@ -26,7 +26,7 @@ function regionFinds(g){return {mine:finds.filter(f=>inUnit(g,f.la,f.lo,borders.
 function regionView(g){let x=0,y=0,z=0;const main=g.rings.filter(r=>r.area>g.top*.2);for(const r of main){let a=0,b=0,c=0;for(let i=0;i<r.v.length;i+=3){a+=r.v[i];b+=r.v[i+1];c+=r.v[i+2]}const k=r.area/(r.v.length/3);x+=a*k;y+=b*k;z+=c*k}
  const l=Math.hypot(x,y,z)||1;x/=l;y/=l;z/=l;let m=1;for(const r of main)for(let i=0;i<r.v.length;i+=3)m=Math.min(m,r.v[i]*x+r.v[i+1]*y+r.v[i+2]*z)
  const span=Math.acos(Math.max(-1,m))*360/Math.PI;return [Math.asin(z)*180/Math.PI,Math.atan2(y,x)*180/Math.PI,Math.min(12,Math.max(.95,46/Math.max(span,5)))]}
-function unitSet(u){regions.unit=u;regions.hover=null;$('unit').querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.u===u));$('landLabel').textContent=u==='land'?'我的國家':unitName[u]
- // Taiwan first, then the countries of each continent; one long list in stroke order hides everything.
+function unitSet(u){regions.unit=u;regions.hover=null;$('unit').querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.u===u));$('landLabel').textContent=u==='land'?'選擇國家':unitName[u]
+ // The countries of each continent; one long list in stroke order hides everything.
  const opts=l=>l.map(g=>[g.id,g.name]).sort((a,b)=>a[1].localeCompare(b[1],'zh-Hant')).map(([c,n])=>'<option value="'+c+'">'+n+'</option>').join('')
- $('country').innerHTML='<option value="">全世界</option>'+(u!=='land'?opts(regions.all[u]):opts(regions.all.land.filter(g=>g.id==='TW'))+['AS','OC','EU','AF','NA','SA','AN'].map(k=>'<optgroup label="'+continents[k][0]+'">'+opts(regions.all.land.filter(g=>g.id!=='TW'&&contOf[g.id]===k))+'</optgroup>').join(''));$('plateNote').hidden=u!=='plate';countryPick()}
+ $('country').innerHTML='<option value="">全世界</option>'+(u!=='land'?opts(regions.all[u]):['AS','OC','EU','AF','NA','SA','AN'].map(k=>'<optgroup label="'+continents[k][0]+'">'+opts(regions.all.land.filter(g=>contOf[g.id]===k))+'</optgroup>').join(''));$('plateNote').hidden=u!=='plate';countryPick()}

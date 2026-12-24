@@ -18,16 +18,16 @@ const alongWay=L=>/walk|tunnel|stairs|float/.test(L)
 async function flatBuild(list,stay){
  const run=++hall.run,urls=[...new Set(list.filter(i=>i.still&&!isSolid(i)).map(i=>src(i.still)))];await Promise.all(urls.map(imgOf)).then(a=>a.forEach((g,k)=>{if(g)for(const i of list)if(i.still&&src(i.still)===urls[k])ratios[i.still]=g.naturalWidth/g.naturalHeight}));if(run!==hall.run)return
  const s=$('scene'),d=flatNow(),L=d.layout,n=list.length,was=stay&&hall.at>=0?hall.list[hall.at]:null,oldZ=stay?flat.z/(flat.min||1):0;flatClear();hall.list=list;hall.move=null
- const add=(cls,t,w,h)=>{const e=document.createElement('div');e.className=cls;Object.assign(e.style,{width:w+'px',height:h+'px',marginLeft:-w/2+'px',marginTop:-h/2+'px',transform:t});s.append(e);return e}
+ const add=(cls,t,w,h)=>{const e=document.createElement('div');e.className=cls;Object.assign(e.style,{width:w+'px',height:h+'px',marginLeft:-w/2+'px',marginTop:-h/2+'px',transform:t});const M=new DOMMatrix(t);e.spot=[M.m41,M.m42,M.m43];e.css={cls,w,h};e.mat={elements:[...M.toFloat64Array()]};s.append(e);return e}
  // One photo runs across several bays; k is the bay's turn in it.
- const strip=(e,k)=>(e.style.setProperty('--k',((k%4)+4)%4),e),RAD=RADs;flat.bay=L==='ring'?0:901
+ const strip=(e,k)=>(e.style.setProperty('--k',((k%4)+4)%4),e.run=k,e),RAD=RADs;flat.bay=L==='ring'?0:901
  const words=e=>{e.classList.add('end');e.innerHTML='<h2></h2><p></p>';e.firstChild.textContent=state.museum.title;e.lastChild.textContent=state.museum.intro},bay=900,g=540*d.gap*Math.max(.85,d.size)
  const place=[],big=it=>d.size*(it.id===d.star?1.32:1),straight=z=>({x:0,y:0,z,yaw:0}),many=Math.max(3,n)
  if(L==='walk'||L==='tunnel'){
   const len=many*g+1500,arch=L==='tunnel';for(let i=0;i<Math.ceil((len+900)/bay);i++){const z=900-bay/2-i*bay,h=arch?720:1240,y=arch?200:-60
    strip(add('wall',`translate3d(-760px,${y}px,${z}px) rotateY(90deg)`,bay+1,h),i);strip(add('wall',`translate3d(760px,${y}px,${z}px) rotateY(-90deg)`,bay+1,h),3-i);add('floor',`translate3d(0,560px,${z}px) rotateX(90deg)`,1522,bay+1)
    // Eight flat strips make the round vault.
-   if(arch)for(let k=0;k<8;k++){const a=(k+.5)*22.5;strip(add('wall vault',`translate3d(${-760*Math.cos(a*RAD)}px,${-160-760*Math.sin(a*RAD)}px,${z}px) rotateZ(${a-90}deg) rotateX(-90deg)`,2*760*Math.tan(11.25*RAD)+3,bay+1),k+i)}else add('roof',`translate3d(0,-680px,${z}px) rotateX(-90deg)`,1522,bay+1)}
+   if(arch)for(let k=0;k<8;k++){const a=(k+.5)*22.5;strip(add('wall vault',`translate3d(${-760*Math.cos(a*RAD)}px,${-160-760*Math.sin(a*RAD)}px,${z}px) rotateZ(${a-90}deg) rotateX(-90deg)`,2*760*Math.tan(11.25*RAD)+3,bay+1),k+i).k0=k}else add('roof',`translate3d(0,-680px,${z}px) rotateX(-90deg)`,1522,bay+1)}
   words(add('wall',`translate3d(0,${arch?-180:-60}px,${-len}px)`,1522,arch?1500:1240));list.forEach((it,i)=>{const e=i%2?1:-1;place.push({x:e*470,y:0,z:-760-i*g,yaw:-e*46,at:-i*g})});flat.min=-(many*g+260);flat.look=straight
  }else if(L==='stairs'){
   // Every piece has its own landing, one flight higher than the last.
@@ -65,7 +65,7 @@ async function flatBuild(list,stay){
   if(stand){const w=290*k,h=560-262,b=add('plinth',`translate3d(${p.x}px,262px,${p.z}px) rotateY(${p.yaw}deg)`,0,0);b.innerHTML='<i></i><i></i><i></i><i></i>';b.style.setProperty('--w',w+'px');b.style.setProperty('--h',h+'px');b.firstChild.textContent=it.name}
   const l=document.createElement('p');l.className='tag';l.textContent=it.name;c.append(m,l);c.onclick=()=>{if(hall.moved)return;gatePass();if(!guest){pickPiece(it);hallGo(i)}else hall.at===i&&!text?pieceOpen(it):hallGo(i)};c.onkeydown=e=>{if(e.key==='Enter')c.onclick()};part.el=c;part.m=m
   if(/walk|ring|tunnel/.test(L))add('pool',`translate3d(${p.x}px,558px,${p.z+30}px) rotateX(90deg)`,720,520);else if(L==='salon'||L==='tower')add('beam',`translate3d(${p.x}px,${p.y-20}px,${L==='tower'?-55:-12}px)`,w*1.6*k+120,h*1.4*k+160)})
- flatPaint();flat.z=stay?oldZ*flat.min:L==='tower'?-290:L==='dome'||L==='spiral'?-160:0;const at=was?list.indexOf(was):-1;hallGo(at,true);if(!stay)Object.assign(flat.cam,flat.goal);flatMove();hall.ready=true;$('hall').dataset.ready=run
+ flatPaint();flat.z=stay?oldZ*flat.min:L==='tower'?-290:L==='dome'||L==='spiral'?-160:0;const at=was?list.indexOf(was):-1;if(!hall.noGL)await fglBuild(list,run).catch(e=>{console.warn(e);fglOff()});if(run!==hall.run)return;hallGo(at,true);if(!stay)Object.assign(flat.cam,flat.goal);flat.seen=null;flatMove();hall.ready=true;$('hall').dataset.ready=run
 }
 function flatClear(){for(const v of $('scene').querySelectorAll('video')){v.pause();v.removeAttribute('src');v.load()}$('scene').replaceChildren()}
 // Colours and light need no rebuild; places and sizes do.
@@ -82,12 +82,15 @@ function flatGo(i,byTour){if(!byTour)tourStop();i=Math.min(i,hall.list.length-1)
   if(byTour&&tour.on&&!calm&&alongWay(flatNow().layout)){flat.goal=flat.look(c.at);flatTurn();there=waitFor(1500).then(()=>{if(run===flat.run){arrive();return waitFor(1100)}})}else{arrive();if(q.film&&!calm&&!tour.on)q.m.play().catch(()=>{});there=waitFor(calm?0:tour.on?1600:700)}}
  $('flat').classList.toggle('beside',!!told&&wide);$('flat').classList.toggle('above',!!told&&!wide);flatTurn();caption(i<0?null:it);barDraw();return there}
 const flatTurn=()=>{const c=flat.cam,t=flat.goal;t.yaw=c.yaw+(((t.yaw-c.yaw)%360)+540)%360-180}
-function flatMove(){const c=flat.cam;$('scene').style.transform=`translateZ(${flat.P}px) rotateX(${flat.lookY*1.6}deg) rotateY(${-c.yaw-flat.lookX*3}deg) translate3d(${-c.x}px,${-c.y}px,${-c.z}px)`}
+// Only the stretch around the visitor is drawn. A long hall is more than a hundred large planes, and a browser that runs out of
+// memory for them leaves out the nearest walls first.
+function flatCull(){const c=flat.cam,a=c.yaw*RADs,fx=-Math.sin(a),fz=-Math.cos(a),far=/ring|dome|spiral/.test(flatNow().layout)?9000:6300,sx=$('flat').clientWidth/2/flat.P*1.1,sy=$('flat').clientHeight/2/flat.P*1.1;flat.seen=[c.x,c.y,c.z,c.yaw];for(const e of $('scene').children){const p=e.spot;if(!p)continue;const x=p[0]-c.x,y=p[1]-c.y,z=p[2]-c.z,d=x*fx+z*fz,off=Math.hypot(x,y,z)>far||d<-1500||Math.abs(z*fx-x*fz)>Math.max(0,d)*sx+1150||Math.abs(y)>Math.max(0,d)*sy+1150;if(off!==(e.style.display==='none'))e.style.display=off?'none':''}}
+function flatMove(){const c=flat.cam,o=flat.seen;if(!o||Math.hypot(c.x-o[0],c.y-o[1],c.z-o[2])>160||Math.abs(c.yaw-o[3])>6)flatCull();$('scene').style.transform=`translateZ(${flat.P}px) rotateX(${flat.lookY*1.6}deg) rotateY(${-c.yaw-flat.lookX*3}deg) translate3d(${-c.x}px,${-c.y}px,${-c.z}px)`}
 function flatWalk(dz){if(!flat.look)return;if(tour.on)tourStop();gatePass();if(hall.at>=0)hallGo(-1);flat.z+=dz;if(flatNow().layout!=='ring')flat.z=Math.max(flat.min,Math.min(0,flat.z));flat.goal=flat.look(flat.z);flatTurn()}
 let flatLast=0;(function tick(now=0){requestAnimationFrame(tick);const dt=Math.min(50,now-flatLast);flatLast=now;if(!hall.on||!flat.on||!flat.goal||document.hidden||!$('back').hidden)return
  const K=hall.keys;if(K.size&&!$('form').open){const f=(K.has('w')||K.has('ArrowUp')||K.has('d')?1:0)-(K.has('s')||K.has('ArrowDown')||K.has('a')?1:0);if(f)flatWalk(-f*dt*.9)}
  const k=1-Math.exp(-dt/(calm?1:hall.slow?720:300));let d=0;for(const [n,t] of [['lookX','toX'],['lookY','toY']]){const v=flat[t]-flat[n];d+=Math.abs(v)*8;flat[n]+=v*(1-Math.exp(-dt/420))}for(const n of ['x','y','z','yaw']){const v=flat.goal[n]-flat.cam[n];d+=Math.abs(v);flat.cam[n]+=v*k}if(d>.02)flatMove()
- if(now-show3d.last<30||$('viewer').open)return;show3d.last=now;for(const it of hall.list){const q=hallPart.get(it);if(!q?.flat||!q.solid||Math.hypot(q.cam.x-flat.cam.x,q.cam.y-flat.cam.y,q.cam.z-flat.cam.z)>3200)continue;const r=show3dGet(it);if(!r.M||calm&&q.drawn)continue;show3dDraw(r.M,calm?.4:now*.00045);q.drawn=true;const c=q.m.getContext('2d');c.clearRect(0,0,594,840);c.drawImage(show3d.out,0,0,594,840)}})()
+ if(fgl.on||now-show3d.last<30||$('viewer').open)return;show3d.last=now;for(const it of hall.list){const q=hallPart.get(it);if(!q?.flat||!q.solid||Math.hypot(q.cam.x-flat.cam.x,q.cam.y-flat.cam.y,q.cam.z-flat.cam.z)>3200)continue;const r=show3dGet(it);if(!r.M||calm&&q.drawn)continue;show3dDraw(r.M,calm?.4:now*.00045);q.drawn=true;const c=q.m.getContext('2d');c.clearRect(0,0,594,840);c.drawImage(show3d.out,0,0,594,840)}})()
 {const b=$('flat');let d=null
  b.addEventListener('wheel',e=>{e.preventDefault();flatWalk(-e.deltaY*1.5)},{passive:false})
  // The head turns a little with the mouse, so the room is never a flat picture.
@@ -98,15 +101,15 @@ let flatLast=0;(function tick(now=0){requestAnimationFrame(tick);const dt=Math.m
  addEventListener('resize',()=>{if(hall.on&&flat.on&&hall.at<0&&flat.goal){flatStand();flatMove()}})}
 // ---- one name for both kinds of hall
 {const build=hallBuild,go3=hallGo,walk3=hallWalk,off=filmOff
- hallBuild=async(list,stay)=>{const f=isFlat();$('museum').dataset.form=f?'flat':'deep';if(f!==flat.on){flat.on=f;stay=false;hall.at=-1;hall.list=[];if(f)hall.move=null;else flatClear()}if(f)return flatBuild(list,stay)
+ hallBuild=async(list,stay)=>{const f=isFlat();$('museum').dataset.form=f?'flat':'deep';if(f!==flat.on){flat.on=f;stay=false;hall.at=-1;hall.list=[];if(f)hall.move=null;else{flatClear();fglOff()}}if(f)return flatBuild(list,stay)
   try{return await build(list,stay)}catch(e){if(e.message!=='3D')throw e;hall.noGL=true;$('hint').textContent='拖曳或滾動，往前走';return hallBuild(list,false)}}
  hallGo=(i,byTour)=>flat.on?flatGo(i,byTour):go3(i,byTour)
  hallWalk=(f,side)=>flat.on?flatWalk(f):walk3(f,side)
  filmOff=q=>q?.flat?q.m.pause?.():off(q)}
 // ---- choosing a form, and the panel for this kind of hall
-const deepKinds=['古典','自然','當代','沉浸'],formKinds=['2D 頁面','經典展廳','3D 建築'],formPic=(b,t)=>'forms/'+b+'-'+t+'.webp'
+const deepKinds=['古典','自然','當代','沉浸'],formKinds=['拖拉模組','2D 頁面','經典展廳','3D 建築'],formPic=(b,t)=>'forms/'+b+'-'+t+'.webp'
 let formKind=''
-function formNow(){const p=planNow();if(isPage()){const t=pages.find(t=>t.id===p.pageId);return {name:t?.name||pageLays.find(l=>l[0]===pageNow().layout)[1],pic:formPic('p',t?.id||pageNow().layout)}}if(isFlat()){const t=flats.find(t=>t.id===p.flat);return {name:t?.name||layoutsOn.find(l=>l[0]===flatNow().layout)?.[1]||'展廳',pic:t&&formPic('f',t.id)}}const b=buildings.find(b=>b.id===p.from);return {name:b?.name||'我的設計',pic:b&&formPic('b',b.id)}}
+function formNow(){const p=planNow();if(isPage()){const t=pages.find(t=>t.id===p.pageId);return {name:t?.name||pageLays.find(l=>l[0]===pageNow().layout)[1],pic:formPic('p',t?.id||(pageNow().layout==='blocks'?'mexpo':pageNow().layout))}}if(isFlat()){const t=flats.find(t=>t.id===p.flat);return {name:t?.name||layoutsOn.find(l=>l[0]===flatNow().layout)?.[1]||'展廳',pic:t&&formPic('f',t.id)}}const b=buildings.find(b=>b.id===p.from);return {name:b?.name||'我的設計',pic:b&&formPic('b',b.id)}}
 // Three families of museum; each switch goes back to the last one used of that family.
 const famNow=()=>isPage()?'page':isFlat()?'flat':'deep',famBtns=()=>'<div class="seg fams" role="group" aria-label="展示方式">'+[['page','2D 頁面'],['flat','經典展廳'],['deep','3D 建築']].map(([k,n])=>'<button type="button" data-fam="'+k+'" aria-selected="'+(k===famNow())+'" aria-pressed="'+(k===famNow())+'">'+n+'</button>').join('')+'</div>'
 function famSet(k){if(k===famNow())return;planKeep();const p=planNow();if(k==='deep')delete p.mode;else{p.mode=k;k==='page'?(p.page||(p.pageId='scroll'),pageNow()):flatNow()}formAgain()}
@@ -116,12 +119,13 @@ function formsOpen(use){
  openForm('博物館形式','<div class="chips formTabs">'+['',...formKinds].concat(mine.length||old.length||off?['我的']:[]).map(k=>'<button type="button" data-k="'+k+'">'+(k||'全部')+'</button>').join('')+'</div><div class="chips deepTabs">'+deepKinds.map(k=>'<button type="button" data-k="'+k+'">'+k+'</button>').join('')+'</div><div class="forms">'
   +(off?'<div data-of="我的">'+card('data-deep',planIso(p.rooms),'我的平面圖','回到原本的建築',false)+'</div>':'')
   +mine.map((t,i)=>'<div data-of="我的">'+card('data-mine="'+i+'"',t.plan.mode==='page'?pic(formPic('p',t.plan.page.layout)):t.plan.mode==='flat'?miniOf(t.plan.show):planIso(t.plan.rooms),t.name,'我的模板',false)+'</div>').join('')+old.map((t,i)=>'<div data-of="我的">'+card('data-old="'+i+'"',miniOf(t.d),t.name,'我的模板',false)+'</div>').join('')
-  +part('2D 頁面','像網頁和圖錄一樣，不用走動')+pages.map(t=>'<div data-of="2D 頁面">'+card('data-p="'+t.id+'"',pic(formPic('p',t.id)),t.name,t.sub,pn&&p.pageId===t.id)+'</div>').join('')+part('經典展廳','沿著牆面滑過一件件展品')+flats.map(t=>'<div data-of="經典展廳">'+card('data-f="'+t.id+'"',pic(formPic('f',t.id)),t.name,layoutsOn.find(l=>l[0]===t.d.layout)[1],fl&&p.flat===t.id)+'</div>').join('')+part('3D 建築','走進去，展間、牆面與動線都能改')+buildings.map(b=>'<div data-of="3D 建築 '+b.kind+'">'+card('data-b="'+b.id+'"',pic(formPic('b',b.id)),b.name,b.way,!off&&p.from===b.id)+'</div>').join('')+'</div>','關閉',async()=>{},'wide gallery')
+  +part('拖拉模組','選一套，再拖拉、增減、換展品')+pages.filter(t=>t.d.layout==='blocks'&&!t.flat).map(t=>'<div data-of="拖拉模組">'+card('data-p="'+t.id+'"',pic(formPic('p',t.id)),t.name,t.sub,pn&&p.pageId===t.id)+'</div>').join('')+part('2D 頁面','像網頁和圖錄一樣，不用走動')+pages.filter(t=>t.d.layout!=='blocks'||t.flat).map(t=>'<div data-of="2D 頁面">'+card('data-p="'+t.id+'"',pic(formPic('p',t.id)),t.name,t.sub,pn&&p.pageId===t.id)+'</div>').join('')+part('經典展廳','沿著牆面滑過一件件展品')+flats.map(t=>'<div data-of="經典展廳">'+card('data-f="'+t.id+'"',pic(formPic('f',t.id)),t.name,layoutsOn.find(l=>l[0]===t.d.layout)[1],fl&&p.flat===t.id)+'</div>').join('')+part('3D 建築','走進去，展間、牆面與動線都能改')+buildings.map(b=>'<div data-of="3D 建築 '+b.kind+'">'+card('data-b="'+b.id+'"',pic(formPic('b',b.id)),b.name,b.way,!off&&p.from===b.id)+'</div>').join('')+'</div>','關閉',async()=>{},'wide gallery')
  const f=$('form'),tabs=()=>{f.querySelectorAll('[data-k]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.k===formKind)));const deep=deepKinds.includes(formKind);if(deep)f.querySelector('[data-k="3D 建築"]').setAttribute('aria-pressed','true');f.querySelector('.deepTabs').hidden=!deep&&formKind!=='3D 建築';f.querySelectorAll('[data-of]').forEach(e=>e.hidden=!!formKind&&!(e.dataset.of===formKind||e.dataset.of.split(' ').at(-1)===formKind||e.dataset.of.startsWith(formKind+' ')))};if(![...f.querySelectorAll('[data-k]')].some(b=>b.dataset.k===formKind))formKind='';tabs()
  f.querySelectorAll('[data-k]').forEach(b=>b.onclick=()=>{formKind=b.dataset.k;tabs();f.scrollTop=0});const on=(s,fn)=>f.querySelectorAll(s).forEach(b=>b.onclick=()=>{f.close();fn(b.dataset)})
  on('[data-b]',d=>use(buildOf(d.b)));on('[data-mine]',d=>use(structuredClone(m.plans[+d.mine].plan)));on('[data-f]',d=>flatUse(flats.find(t=>t.id===d.f).d,d.f));on('[data-p]',d=>pageUse(pages.find(t=>t.id===d.p).d,d.p));on('[data-old]',d=>flatUse(old[+d.old].d,''));on('[data-deep]',()=>{planKeep();delete planNow().mode;formAgain()})}
 function formAgain(){pickClear();if(planOpen)planShow(false);hall.fresh=true;save();museumDraw();undoShow()}
-function flatUse(d,id){planKeep();const p=planNow(),was=p.show||{};p.mode='flat';p.flat=id;p.show={...structuredClone(d),star:was.star||'',photo:d.photo||was.photo||''};formAgain()}
+function flatSet(d,id){const p=planNow(),was=p.show||{};p.mode='flat';p.flat=id;p.show={...structuredClone(d),star:was.star||'',photo:d.photo||was.photo||''}}
+function flatUse(d,id){planKeep();flatSet(d,id);formAgain()}
 function flatPane(){const d=flatNow(),range=(k,n,a,b)=>'<label class="slide"><span>'+n+'</span><input type="range" data-fr="'+k+'" min="'+a+'" max="'+b+'" step=".05" value="'+d[k]+'"></label>',pick=(a,k)=>'<div class="chips">'+a.map(([v,n])=>'<button data-fc="'+k+'" data-w="'+v+'" aria-pressed="'+(d[k]===v)+'">'+n+'</button>').join('')+'</div>'
  if(picked)return '<div class="crumb"><button data-up aria-label="回到整座館">‹</button><b>'+esc(picked.name)+'</b></div><label class="check"><input type="checkbox" data-star'+(d.star===picked.id?' checked':'')+'><span><b>當主角，放大展示</b></span></label><div class="acts"><button class="ghost" data-edit>編輯內容</button></div>'
  return formBtn()+'<h4>動線</h4>'+pick(layoutsOn,'layout')+'<h4>牆面</h4>'+pick(wallsOn,'mat')+(d.mat==='photo'?'<button class="line" data-fphoto>'+(d.photo?'換一張牆面照片':'選一張牆面照片')+'</button>':'')
