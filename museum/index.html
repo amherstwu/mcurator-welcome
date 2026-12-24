@@ -1,0 +1,34 @@
+<!doctype html><html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>MCurator 起源館</title><link rel="canonical" href="https://mcurator.com/museum/"><meta name="description" content="走進 MCurator 官方收藏館，回溯標本的年代，也能設計自己的博物館展覽。"><meta property="og:type" content="website"><meta property="og:site_name" content="MCurator"><meta property="og:locale" content="zh_TW"><meta property="og:url" content="https://mcurator.com/museum/"><meta property="og:title" content="MCurator 起源館"><meta property="og:description" content="走進 MCurator 官方收藏館，回溯標本的年代，也能設計自己的博物館展覽。"><meta property="og:image" content="https://mcurator.com/museum/share.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image"><link rel="icon" href="/welcome/assets/icon-32.png"><meta name="theme-color" content="#0e0f11">
+<link rel="stylesheet" href="style.css?v=my121wun"></head><body data-view="world">
+<header><a class="logo" href="/"><img src="/welcome/assets/mark-app.webp" alt="" width="38" height="38">MCurator</a>
+<nav aria-label="起源館"><button data-go="world">地球館</button><button data-go="museum">我的博物館</button><button data-go="study">研究交流</button><button data-go="rules">規則</button></nav><p id="note" role="status">示範版，只存在這台裝置</p></header>
+<main>
+<div id="globe"></div>
+<section id="world" aria-labelledby="wt">
+ <div class="lead"><h1 id="wt">整個地球，<br>就是一座博物館</h1><p>收藏仍然是你的。分享出來，才找得到它。</p>
+  <div class="acts"><button class="main" id="visit">走進展廳</button><button class="ghost" id="share">分享我的收藏</button><button class="ghost" id="addRecord">新增紀錄</button></div></div>
+ <div id="foot"><div id="land"><div id="unit" class="pick" role="group" aria-label="範圍單位"><button data-u="land">國家</button><button data-u="cont">洲</button><button data-u="plate">板塊</button></div><label for="country" id="landLabel">我的國家</label><select id="country"></select><p id="landCount"></p><ul id="landList"></ul><p id="plateNote" class="small" hidden>板塊邊界：Müller 等人（2022），GPlates Web Service</p></div>
+  <div id="when" aria-label="時光回溯"><div class="whenTop"><button id="whenPlay" aria-label="自動回溯到寒武紀">▶</button><p><b id="whenName">現代</b><span id="whenAge"></span></p><button class="line" id="whenNow">回到現代</button></div><p id="whenFact"></p><div class="whenTrack"><input type="range" id="whenRange" min="0" max="1000" value="0" aria-label="年代"><div id="whenBar"></div></div><button class="line" id="whenWhy">資料來源</button></div></div>
+ <div id="placing" hidden><b>點一下地球，放上位置</b><button class="line" id="placeStop">取消</button></div>
+</section>
+<section id="museum" aria-label="我的博物館" hidden>
+ <div id="stage"><div id="hall"></div><div id="flat"><div id="scene"></div></div><div id="planView" hidden><svg role="application" aria-label="平面圖"></svg><div class="planAdd"><button data-add="room">＋ 展間</button><button data-add="part">＋ 隔牆</button><button data-add="bench">＋ 長椅</button><button data-add="auto">自動排好</button></div></div><div id="map" aria-label="館內地圖"></div><p id="roomName" hidden></p><div id="stageTools"><button id="planMode">平面圖</button><button id="undo" disabled>復原</button></div><div id="room"><div class="blur"></div><div class="pane"><video muted playsinline preload="auto"></video><div id="spots"></div></div></div>
+  <div id="plate"><h2></h2><p></p></div><div id="caption" hidden><div><b></b><span></span><p></p></div><button class="ghost" id="hear" aria-label="聽導覽"><svg viewBox="0 0 24 24"><path d="M4 9v6h4l5 4V5L8 9zM16.500 8.500a5 5 0 010 7"/></svg></button><button class="ghost" id="goBack">時光回溯</button><button class="main" id="hold">拿起來看</button></div><p id="plate2" hidden></p><div id="gate" hidden></div><div id="tourBar" hidden></div>
+  <button id="prev" class="step" aria-label="上一件">‹</button><button id="next" class="step" aria-label="下一件">›</button><p id="hint"></p><div id="tray" hidden></div></div>
+ <aside id="edit" aria-label="編輯博物館"><div class="tabs" role="tablist"><button role="tab" data-tab="items">展品</button><button role="tab" data-tab="show">空間</button><button role="tab" data-tab="open">公開</button></div><div id="pane"></div></aside>
+ <button id="guest" class="ghost">編輯展覽</button>
+</section>
+<section id="study" hidden aria-labelledby="st"><div class="heroFilm" aria-hidden="true"><video muted loop playsinline preload="none" poster="films/1556.jpg" src="films/1556.mp4"></video></div><div class="wrap"><h1 id="st">收藏與學術，<br>合作才有意義</h1><p class="creed">化石露出地表就開始風化。把它找回來的人，和讀懂它的人，本來就站在同一邊。</p>
+ <div class="pact"><section><h3>收藏家做到</h3><ul><li>說清楚產地與取得方式</li><li>讓標本看得到，也借得到</li><li>轉手時，紀錄跟著標本走</li></ul></section><section><h3>研究者做到</h3><ul><li>尊重所有權，註明持有人</li><li>把研究結果回報給持有人</li><li>有實質貢獻的收藏家，一起列為作者</li></ul></section></div>
+ <details class="view"><summary>有人不同意，我們這樣回應</summary><p>部分學會主張，私人持有的標本不該作為論文依據，因為後人必須能再次檢驗。這個理由很重要。我們的答案是公開掃描、完整紀錄和明確的借閱約定，讓標本能被再次檢驗，而不是把收藏家擋在門外。</p><p id="proof"></p></details>
+ <h2>標本不出門，研究照樣做</h2><p>掃描一次，全世界的研究者都能量測。</p><ol id="ways"></ol><button class="main" id="tryModel">試試線上量測</button>
+ <h2>借去研究，所有權不動</h2><p>標本會移動，擁有者不會變。<button class="line" data-go="rules">看完整出借規則</button></p>
+ <div id="roles" role="group" aria-label="示範身分"><span>用誰的身分看</span><button data-role="owner">收藏家</button><button data-role="scholar">研究者</button></div><div id="loans"></div>
+ <h2>一起寫論文</h2><p>收藏家和研究者，都能列為作者。</p><div id="papers"></div></div></section>
+<section id="rules" hidden aria-labelledby="rt"><div class="wrap"><h1 id="rt">規則草案</h1><p>尚未生效，也不是法律文件。按「要修改」寫下意見，再一次複製出來。</p>
+ <div class="ruleBar"><a href="#b-sat">SAT 認證與權益</a><a href="#b-loan">出借給研究單位</a><a href="#b-ask">平台方針</a><span id="ruleCount" role="status"></span><button class="line" id="ruleCopy">複製修改意見</button></div><div id="ruleBody"></div></div></section>
+</main>
+<aside id="sheet" hidden aria-label="紀錄"></aside>
+<div id="back" role="dialog" aria-label="時光回溯" hidden></div><dialog id="viewer"></dialog><dialog id="form"></dialog><input id="file" type="file" accept="image/*,video/*" multiple hidden>
+<script src="data.js?v=my121wun"></script><script src="globe.js?v=my121wun"></script><script src="regions.js?v=my121wun"></script><script src="past.js?v=my121wun"></script><script src="plan.js?v=my121wun"></script><script src="planner.js?v=my121wun"></script><script src="viewer.js?v=my121wun"></script><script src="scan.js?v=my121wun"></script><script src="rules.js?v=my121wun"></script><script src="study.js?v=my121wun"></script><script src="inat.js?v=my121wun"></script><script src="show3d.js?v=my121wun"></script><script src="tour.js?v=my121wun"></script><script src="timeback.js?v=my121wun"></script><script src="script.js?v=my121wun"></script><script src="app.js?v=my121wun"></script><script src="building.js?v=my121wun"></script><script src="classic.js?v=my121wun"></script><script src="exhibit.js?v=my121wun"></script></body></html>
