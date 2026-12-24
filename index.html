@@ -1715,7 +1715,16 @@ header{pointer-events:none}header>*{pointer-events:auto}
 #storyCard[data-at=line] .scText{padding:6px 10px}#storyCard[data-at=line] em{display:none}#storyCard[data-at=line] b{font-size:15.5px}#storyCard[data-at=line] u{margin:0;font-size:13px}
 #storyCard[data-at=line] .scTooth{width:58px;top:8px}
 #home:has(#storyCard) #direct{display:none!important}
-.drilling #storyCard{visibility:hidden}
+.drilling :is(#storyCard,#storyMore){visibility:hidden}
+/* The second film, one slim row under the first. */
+#storyMore{position:absolute;z-index:5;display:grid;grid-template-columns:84px 1fr;align-items:center;text-align:left;padding:0;overflow:hidden;color:#f7f3ea;border-radius:14px;border-color:#ffffff33;pointer-events:auto;cursor:pointer;min-height:56px;width:clamp(196px,16.5vw,250px);transition:border-color .2s}
+#storyMore:hover,#storyMore:focus-visible{border-color:#ffdc98}
+#storyMore .scPic{position:relative;height:100%;min-height:54px;background:#111}#storyMore .scPic img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+#storyMore .scPic i{position:absolute;left:50%;top:50%;width:28px;height:28px;margin:-14px;border-radius:50%;background:#071b24c9;display:grid;place-items:center}#storyMore .scPic svg{width:14px;height:14px;fill:#ffdc98;stroke:none}
+#storyMore .scText{display:grid;gap:1px;padding:6px 10px;line-height:1.35}#storyMore b{font-size:14.5px;font-weight:600}html[lang=de] #storyMore[data-at=side]{grid-template-columns:62px 1fr}html[lang=de] #storyMore[data-at=side] b{font-size:13px}html[lang=de] #storyMore[data-at=side] .scText{padding:6px 8px}#storyMore u{text-decoration:none;font-size:13px;color:#a8f5db}
+#storyMore[data-at=line]{position:relative;width:min(330px,calc(100vw - 40px));grid-template-columns:96px 1fr;min-height:46px;margin:2px 0 4px;background:#071b24e8;text-shadow:none}#storyMore[data-at=line] .scPic{min-height:44px}#storyMore[data-at=line] :is(b,u){white-space:nowrap}#storyMore[data-at=line] .scText{display:flex;flex-wrap:wrap;justify-content:space-between;gap:0 8px;align-items:baseline}
+/* Most phones have no room for it; there the way to it is at the foot of the window of the first film (.sNext). */
+@media(max-height:890px){#storyMore[data-at=line]{display:none}}
 @media(max-height:520px){#home #storyCard[data-at=line] .scPic{min-height:46px}#home #storyCard[data-at=line] small{display:none}}
 
 #story{position:fixed;inset:0;z-index:400;color:#fff;overflow:hidden;touch-action:none;background:#050607;font-size:16px}
@@ -1792,6 +1801,58 @@ header{pointer-events:none}header>*{pointer-events:auto}
 }
 @media(max-height:520px){#story .sSay{bottom:68px}#story .sSay p{font-size:19px}#story .sSay p+p{font-size:14px;margin-top:2px}#story .sBar li span{display:none}#story .sEnd img{display:none}#story .sEnd{padding-bottom:64px}#story .sBar{bottom:6px}}
 .reduced #story .sTooth,.reduced #story .sL img,.reduced #story .sL canvas{transition:none}.reduced #story .sPin:after,.reduced #story .sRain img{animation:none}.reduced #story .sRain img{top:var(--x)}
+
+#story .sNext{display:none}
+@media(max-height:890px) and (max-aspect-ratio:1/1){#story .sNext{display:block;position:absolute;left:12px;top:84px;min-height:44px;padding:0 4px;font-size:14.5px;color:#a8f5db;text-shadow:0 1px 6px #000}#story.ended .sNext{display:none}}
+/* The film window (src/story-reel.js). */
+#reel{position:fixed;inset:0;z-index:400;color:#fff;overflow:hidden;touch-action:none;background:#02070bb8;font-size:16px;cursor:pointer;animation:sFade .25s both}
+/* The window in the middle. Everything inside is sized from its width (cqw). */
+#reel .sWin{position:absolute;left:50%;top:50%;width:min(1180px,88vw,calc((100vh - 110px)*16/9));width:min(1180px,88vw,calc((100dvh - 110px)*16/9));aspect-ratio:16/9;transform:translate(-50%,-50%);container-type:inline-size;overflow:hidden;border-radius:18px;background:#050607;box-shadow:0 0 0 1px #ffffff26,0 30px 90px #000c;cursor:default}
+@keyframes sFade{from{opacity:0}}
+#reel .sNext{display:none}
+#reel[hidden],#reel [hidden]{display:none}#reel *{box-sizing:border-box}
+#reel p,#reel h2,#reel ol,#reel figure{margin:0;padding:0;list-style:none}
+#reel button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+#reel button:focus-visible{outline:2px solid #ffdc98;outline-offset:3px;border-radius:6px}
+#reel .sFrame{position:absolute;inset:0;container-type:inline-size;cursor:pointer}
+#reel .sFrame video{display:block;width:100%;height:100%;background:#000}
+#reel .sCap{position:absolute;left:0;right:0;transform:translateY(-50%);text-align:center;font:400 max(14px,1.7cqw)/1.4 "Segoe UI","Microsoft JhengHei","PingFang TC",sans-serif;color:#f5eee1;text-shadow:0 1px 8px #000,0 0 3px #000}
+#reel .sWait{display:none;position:absolute;left:50%;top:50%;width:46px;height:46px;margin:-23px;border-radius:50%;border:3px solid #ffffff38;border-top-color:#ffdc98;animation:sSpin 1s linear infinite}#reel.wait .sWait{display:block}@keyframes sSpin{to{transform:rotate(1turn)}}
+#reel .sShade{position:absolute;inset:0;pointer-events:none;background:linear-gradient(#0009,#0000 20%,#0000 60%,#0009 86%,#000c);transition:opacity .6s}
+#reel .sHead,#reel .sBar,#reel .sClose{transition:opacity .5s}#reel.idle .sFrame{cursor:none}#reel.idle :is(.sHead,.sBar,.sShade){opacity:0}#reel.idle .sClose{opacity:.55}#reel.idle .sBar{pointer-events:none}
+@keyframes sIn{from{opacity:0;transform:translateY(14px)}}
+#reel .sHead{position:absolute;left:clamp(16px,3cqw,36px);top:clamp(12px,2.4cqw,28px);text-shadow:0 1px 10px #000}
+#reel .sHead small{font-size:14px;color:#ffdc98}#reel .sHead h2{font:600 clamp(17px,2.3cqw,27px)/1.25 Georgia,serif}
+#reel .sNote{position:absolute;right:clamp(70px,7.4cqw,86px);top:clamp(16px,2.4cqw,28px);max-width:min(46cqw,420px);text-align:right;font-size:13px;line-height:1.5;color:#e6e6e0;text-shadow:0 1px 6px #000}
+#reel .sClose{position:absolute;z-index:2;right:clamp(8px,1.5cqw,18px);top:clamp(8px,1.4cqw,16px);width:48px;height:48px;border-radius:50%;background:#0009;font-size:27px;line-height:1}
+#reel .sSay{position:absolute;left:50%;bottom:clamp(66px,8.6cqw,100px);transform:translateX(-50%);width:min(900px,calc(100cqw - 32px));text-align:center;text-shadow:0 2px 14px #000,0 0 4px #000}
+#reel .sSay p{font:500 clamp(18px,2.6cqw,30px)/1.32 Georgia,serif;text-wrap:balance}#reel .sSay p+p{margin-top:8px;font:400 clamp(14px,1.55cqw,18px)/1.6 "Segoe UI","Microsoft JhengHei","PingFang TC",sans-serif;color:#e8e4da}
+#reel .sBar{position:absolute;left:clamp(10px,2.4cqw,28px);right:clamp(10px,2.4cqw,28px);bottom:clamp(4px,1cqw,12px);display:flex;align-items:center;gap:14px}
+#reel .sBar>button{flex:none;width:48px;height:48px;border-radius:50%;background:#ffffff1f;display:grid;place-items:center}#reel .sBar>button:hover{background:#ffffff3a}
+#reel .sBar svg{width:23px;fill:none;stroke:#fff;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+#reel .sBar ol{flex:1;display:flex;gap:6px;min-width:0}#reel .sBar li{flex:1;min-width:0}#reel .sBar li button{display:block;width:100%;padding:15px 0 6px;text-align:left}
+#reel .sBar li i{display:block;height:4px;border-radius:2px;background:#ffffff40;overflow:hidden}#reel .sBar li i:after{content:'';display:block;height:100%;background:#ffdc98;transform:scaleX(var(--p,0));transform-origin:0 0;transition:transform .8s}
+#reel .sBar li span{display:block;margin-top:5px;font-size:13px;color:#d5d5cf;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}#reel .sBar [aria-current] span{color:#fff;font-weight:600}
+
+#reel .sEnd{position:absolute;inset:0;display:grid;place-content:center;justify-items:center;gap:12px;text-align:center;background:#050607e6;padding:16px 16px 76px;animation:sIn .8s both}
+#reel .sEnd img{width:min(240px,24cqw);margin-bottom:6px}#reel .sEnd h2{font:600 clamp(22px,3.6cqw,40px)/1.25 Georgia,"Songti TC","Noto Serif TC",serif}#reel .sEnd p{font-size:18px;color:#dcd8ce}
+#reel .sEnd div{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin-top:14px}#reel .sEnd button{min-height:48px;padding:0 22px;border-radius:26px;border:1px solid #ffffff5c}#reel .sEnd button:hover{background:#ffffff1f}#reel .sEnd button.primary{background:#a8f5db;border-color:#a8f5db;color:#04211a;font-weight:600}
+#reel.ended .sSay,#reel.ended .sHead,#reel.ended .sNote{visibility:hidden}
+#reel .sBar time{flex:none;font-size:14px;color:#e6e6e0;font-variant-numeric:tabular-nums}
+/* Upright phones: the picture on top of the window, words and controls under it. */
+@media(max-aspect-ratio:1/1){
+ #reel .sWin{width:min(94vw,640px);aspect-ratio:auto;height:calc(min(94vw,640px)*9/16 + 306px)}
+ #reel .sNext{display:block;position:absolute;left:14px;right:14px;bottom:2px;min-height:44px;font-size:14.5px;color:#a8f5db;border-top:1px solid #ffffff1f}#reel.ended :is(.sNext,.sBar){visibility:hidden}
+ #reel .sFrame{inset:0 0 auto;height:auto;aspect-ratio:16/9}#reel .sShade,#reel .sHead small{display:none}
+ #reel .sHead{top:calc(56.25cqw + 10px);left:16px;right:16px;text-align:center}#reel .sHead h2{font-size:15px;color:#ffdc98}
+ #reel .sSay{bottom:auto;top:calc(56.25cqw + 36px)}#reel .sSay p{font-size:19px}#reel .sSay p+p{font-size:15px;margin-top:5px}
+ #reel .sNote{top:auto;bottom:108px;left:14px;right:14px;max-width:none;text-align:center;font-size:11.5px;line-height:1.35}
+ #reel .sBar{gap:9px;bottom:52px}#reel.idle :is(.sHead,.sBar){opacity:1}#reel.idle .sBar{pointer-events:auto}
+ #reel .sBar li span{display:none}#reel .sBar li button{padding:22px 0}#reel .sEnd{padding:20px 16px;gap:9px}#reel .sEnd h2{font-size:22px}#reel .sEnd p{font-size:16px}#reel .sEnd div{gap:8px;margin-top:6px}#reel .sEnd button{min-height:44px;padding:0 16px;font-size:15px}
+}
+/* Phones held sideways. */
+@media(max-height:520px) and (min-aspect-ratio:1/1){#reel .sWin{width:min(92vw,calc((100vh - 24px)*16/9));width:min(92vw,calc((100dvh - 24px)*16/9));border-radius:12px}#reel .sSay{bottom:58px}#reel .sSay p{font-size:17px}#reel .sSay p+p{font-size:13px;margin-top:2px}#reel .sBar li span,#reel .sEnd img{display:none}#reel .sEnd{padding-bottom:58px;gap:6px}#reel .sBar{bottom:2px}}
+@media(prefers-reduced-motion:reduce){#reel{animation:none}}
 /* The bar of the narrated tours (src/voice.js). The page gives up --tourH at the bottom, so nothing is covered. */
 body.touring{--tourH:138px}
 body.touring #screen{height:calc(100dvh - var(--tourH));--unit:calc(100dvh - var(--tourH) - var(--head) - var(--foot))}body.touring #workspace{height:calc(100dvh - var(--tourH) - var(--head) - var(--foot))}
@@ -6389,12 +6450,15 @@ const storyLang=pageLang==='zh'?'zh-Hant':pageLang
 const storyIcon=p=>'<svg viewBox="0 0 24 24" aria-hidden="true">'+p+'</svg>'
 const storyPlay=storyIcon('<path d="M8 5l11 7-11 7z"/>'),storyHold=storyIcon('<path d="M8 5v14M16 5v14"/>')
 // ---- the recommendation on the globe ----
-let storyCard=null
+let storyCard=null,storyMore=null
 function storySetup(){
  if(!realDom||storyFind<0)return
  storyCard=document.createElement('button');storyCard.id='storyCard';storyCard.className='glass'
  storyCard.innerHTML='<span class="scPic"><img alt="" src="welcome/assets/films/spinosaurus.jpg"><video muted loop playsinline preload="none"></video><i>'+storyPlay+'</i></span><span class="scText"><small>推薦標本</small><b>棘龍牙齒</b><em>約 9,700 萬年前 · 摩洛哥</em><u>看牠的故事 · 2 分鐘</u></span><img class="scTooth" alt="" src="welcome/assets/story/tooth.webp">'
  storyCard.onclick=()=>storyOpen();$('originUI').append(storyCard)
+ storyMore=document.createElement('button');storyMore.id='storyMore';storyMore.className='glass'
+ storyMore.innerHTML='<span class="scPic"><img alt="" src="welcome/assets/films/mosasaur.jpg"><i>'+storyPlay+'</i></span><span class="scText"><b>滄龍的兩顆牙</b><u>看故事 · 3 分鐘</u></span>'
+ storyMore.onclick=()=>reelOpen();$('originUI').append(storyMore)
  // The tooth is the specimen on show when the page opens, seen from the Atlantic so the globe turns a little toward it.
  showFind(storyFind,true);lat=16;lon=-32
 }
@@ -6402,17 +6466,17 @@ function storySetup(){
 function storyCardFilm(){
  if(!storyCard||calm||navigator.connection?.saveData)return
  const v=storyCard.querySelector('video');v.src='welcome/assets/films/spinosaurus.mp4';v.onplaying=()=>storyCard.classList.add('live')
- setInterval(()=>{const see=progress<.2&&!story.on&&!document.hidden&&!calm;if(see===!v.paused)return;see?v.play().catch(()=>{}):v.pause()},700)
+ setInterval(()=>{const see=progress<.2&&!story.on&&!reel.on&&!document.hidden&&!calm;if(see===!v.paused)return;see?v.play().catch(()=>{}):v.pause()},700)
 }
 // Beside the globe where there is room, joined to its place by a line; under the place name elsewhere. Returns the boxes labels must avoid.
 function storyLeader(c,cam,alpha,roomy,boxW,boxH){
  if(!storyCard||voice.on)return []
- const at=roomy?'side':'line';if(storyCard.dataset.at!==at){storyCard.dataset.at=at;roomy?$('originUI').append(storyCard):$('home').querySelector('.placeSwitch').after(storyCard);homeAt=-1}
+ const at=roomy?'side':'line';if(storyCard.dataset.at!==at){storyCard.dataset.at=at;storyMore.dataset.at=at;roomy?$('originUI').append(storyCard,storyMore):$('home').querySelector('.placeSwitch').after(storyCard,storyMore);homeAt=-1}
  if(!roomy)return []
- const w=storyCard.offsetWidth,h=storyCard.offsetHeight,x=Math.max(16,Math.min(W*.055,cam.x-rad-24-w)),y=clamp(centerY-h/2+10,head+100,H-h-190),f=finds[storyFind],p=project(f.la,f.lo,cam)
- storyCard.style.left=Math.round(x)+'px';storyCard.style.top=Math.round(y)+'px'
+ const w=storyCard.offsetWidth,h=storyCard.offsetHeight,all=h+10+storyMore.offsetHeight,x=Math.max(16,Math.min(W*.055,cam.x-rad-24-w)),y=clamp(centerY-h/2+10,head+100,H-all-24),f=finds[storyFind],p=project(f.la,f.lo,cam)
+ storyCard.style.left=Math.round(x)+'px';storyCard.style.top=Math.round(y)+'px';storyMore.style.left=storyCard.style.left;storyMore.style.top=Math.round(y+h+10)+'px'
  if(p.z>.05&&deepAge<.5&&alpha>.01){c.save();c.globalAlpha=alpha*.9;c.strokeStyle='#ffdc98';c.lineWidth=1.2;c.beginPath();c.moveTo(p.x,p.y);c.lineTo(x+w+18,y+h*.5);c.lineTo(x+w,y+h*.5);c.stroke();c.restore()}
- const out=[];for(let q=y;q<=y+h+boxH;q+=boxH)out.push({x:x+w/2,y:Math.min(q,y+h)});return out
+ const out=[];for(let q=y;q<=y+all+boxH;q+=boxH)out.push({x:x+w/2,y:Math.min(q,y+all)});return out
 }
 // ---- the story ----
 function storyBuild(){
@@ -6429,12 +6493,12 @@ function storyBuild(){
  +'<i class="sShade" aria-hidden="true"></i><p class="sNote"></p><div class="sHead"><small></small><h2></h2></div><button class="sClose" aria-label="關閉故事">×</button>'
  +'<div class="sSay" aria-live="off"><p lang="en"></p>'+(pageLang==='en'?'':'<p lang="'+storyLang+'"></p>')+'</div>'
  +'<div class="sBar"><button data-a="play"></button><ol>'+storyEn.map((c,i)=>'<li><button data-c="'+i+'" aria-label="'+esc(c[0])+'"><i></i><span>'+esc(pageLang==='en'?c[0]:storyOwn[i][0])+'</span></button></li>').join('')+'</ol><button data-a="sound"></button></div>'
- +'<div class="sEnd" hidden><img alt="" src="welcome/assets/story/tooth.webp"><h2>一顆牙齒，一段故事</h2><p>你的收藏，也可以這樣被看見。</p><div><button class="primary" data-e="start">開始建立標本護照</button><button data-e="card">看這顆牙的護照</button><button data-e="again">再看一次</button></div></div>'
+ +'<div class="sEnd" hidden><img alt="" src="welcome/assets/story/tooth.webp"><h2>一顆牙齒，一段故事</h2><p>你的收藏，也可以這樣被看見。</p><div><button class="primary" data-e="start">開始建立標本護照</button><button data-e="card">看這顆牙的護照</button><button data-e="next">下一部：滄龍的兩顆牙</button><button data-e="again">再看一次</button></div></div><button class="sNext" data-e="next">'+'下一部：滄龍的兩顆牙'+' ›</button>'
  document.body.append(el);story.el=el;story.q=s=>el.querySelector(s)
  el.querySelector('.sClose').onclick=()=>storyClose()
  el.querySelector('[data-a=play]').onclick=()=>storyToggle();el.querySelector('[data-a=sound]').onclick=()=>{story.sound=!story.sound;storyMarks();if(story.audio)story.audio.muted=!story.sound}
  el.querySelectorAll('[data-c]').forEach(b=>b.onclick=()=>storyTo(+b.dataset.c,0))
- el.querySelectorAll('[data-e]').forEach(b=>b.onclick=()=>{const k=b.dataset.e;if(k==='again')return storyTo(0,0);storyClose();if(k==='card')jump(3);else $('heroStart').click()})
+ el.querySelectorAll('[data-e]').forEach(b=>b.onclick=()=>{const k=b.dataset.e;if(k==='again')return storyTo(0,0);storyClose();if(k==='next')reelOpen();else if(k==='card')jump(3);else $('heroStart').click()})
  el.addEventListener('wheel',e=>e.preventDefault(),{passive:false});el.addEventListener('touchmove',e=>e.preventDefault(),{passive:false})
  addEventListener('keydown',storyKey,true)
  document.addEventListener('visibilitychange',()=>{if(document.hidden&&story.on&&story.play)storyToggle()})
@@ -6552,6 +6616,203 @@ function storyFrame(cam){
  const g=findPoint(finds[storyFind],deepAge),p=project(g.lat,g.lon,cam),i=story.q('.sPin');i.style.transform='translate('+p.x.toFixed(1)+'px,'+p.y.toFixed(1)+'px)';i.style.opacity=p.z>.05?1:0
 }
 
+// Made by tools/story-films/homepage.py. Times are seconds of assets/films/mosasaur-story.mp4.
+const storyMosa={file:"mosasaur-story",length:199.38,chapters:[["Two Teeth","兩顆牙",0],["The Ocean","這片海",18.14],["Lizards Return","蜥蜴下海",34.91],["The Quarry Skull","採石場的頭骨",71.28],["Sixteen Kinds","十六種滄龍",94.58],["The Other Giant","另一種巨獸",119.5],["The End","終結",161.73],["What Remains","留下來的",175.68]],
+/*as-is*/en:[
+[2.6,3.75,"Two teeth."],
+[4.03,6.67,"One is a blade, made to tear."],
+[7.0,9.56,"The other is round, like a pebble."],
+[10.01,11.99,"They came from the same sea."],
+[12.11,14.47,"And they belonged to the same family."],
+[18.54,22.92,"This was Morocco, near the end of the age of dinosaurs."],
+[23.39,27.89,"Where there is desert today, there was warm, shallow ocean."],
+[28.17,30.24,"And the ocean had a ruler."],
+[30.44,32.21,"It was not a dinosaur."],
+[32.43,33.71,"It was a lizard."],
+[35.31,41.27,"Long before, in the Triassic, other reptiles had already gone back to the sea."],
+[41.71,44.26,"Now it was the lizards' turn."],
+[44.8,50.73,"Mosasaurs belonged to the same great group as today's lizards and snakes."],
+[51.17,53.89,"Their ancestors walked on land."],
+[54.25,56.32,"Legs became flippers."],
+[56.5,59.41,"Bodies grew longer than ten metres."],
+[59.91,64.3,"Then a fossil from Jordan kept the outline of the tail."],
+[64.75,69.84,"It ended in a fin, like a shark's, turned upside down."],
+[71.68,78.57,"The first famous skull came out of a quarry near Maastricht, in the seventeen hundreds."],
+[78.9,81.99,"One expert called it a crocodile."],
+[82.18,84.26,"Another called it a whale."],
+[84.39,90.89,"Two scientists, Adriaan Camper and Georges Cuvier, saw what it really was."],
+[91.11,93.48,"A giant lizard of the sea."],
+[94.98,96.99,"Now look at the teeth again."],
+[97.39,103.21,"In Morocco, scientists have named at least sixteen kinds of mosasaur."],
+[103.6,105.58,"Some had teeth to cut."],
+[105.74,107.93,"Some had teeth to pierce."],
+[108.12,113.76,"And Globidens had teeth to crush, breaking shells like stones."],
+[114.24,118.01,"One family had divided up an entire ocean."],
+[119.9,122.39,"But were they the only giants?"],
+[122.72,132.16,"In twenty twenty-six, scientists described enormous octopuses from the same age, found in Japan and Canada."],
+[132.53,135.16,"Only their jaws survived."],
+[135.35,141.11,"They were chipped and worn, from crushing shells, and perhaps even bone."],
+[141.64,145.08,"The largest was Nanaimoteuthis haggarti."],
+[145.57,149.38,"By one estimate, it reached nineteen metres."],
+[149.73,152.03,"Not every scientist agrees."],
+[152.5,155.86,"Could one have held a mosasaur in its arms?"],
+[156.16,158.4,"No fossil has ever shown it."],
+[158.7,160.34,"We can only imagine."],
+[162.13,167.29,"Then, sixty-six million years ago, an asteroid struck."],
+[167.8,170.47,"The dinosaurs vanished from the land."],
+[170.79,173.54,"The mosasaurs vanished from the sea."],
+[176.08,179.84,"What they left behind was small enough to hold."],
+[180.18,181.31,"A blade."],
+[181.43,182.52,"And a pebble."],
+[182.97,187.19,"Two teeth, from the last great lizards of the ocean."]]/*end*/,
+own:[
+"兩顆牙。",
+"一顆像刀，用來撕裂。",
+"另一顆圓圓的，像石子。",
+"牠們來自同一片海，",
+"也屬於同一個家族。",
+"這是恐龍時代末期的摩洛哥。",
+"今天的沙漠，當時是溫暖的淺海。",
+"這片海有一位主人。",
+"牠不是恐龍。",
+"牠是一隻蜥蜴。",
+"更早以前的三疊紀，別的爬行動物就已經回到海裡。",
+"現在，輪到蜥蜴了。",
+"滄龍和今天的蜥蜴、蛇同屬一大類。",
+"牠們的祖先曾在陸地上行走。",
+"腳變成了鰭。",
+"身體長到超過十公尺。",
+"後來，約旦的一件化石留下了尾巴的輪廓。",
+"末端有鰭，像倒過來的鯊魚尾。",
+"第一個有名的頭骨，十八世紀出土於馬斯垂克附近的採石場。",
+"有專家說是鱷魚，",
+"也有人說是鯨魚。",
+"兩位科學家，坎珀與居維葉，看出了真相。",
+"這是一隻巨大的海中蜥蜴。",
+"現在，再看一次這些牙齒。",
+"科學家在摩洛哥已命名至少十六種滄龍。",
+"有的牙用來切。",
+"有的牙用來刺。",
+"球齒龍的牙用來壓碎，把貝殼像石頭一樣咬開。",
+"一個家族，分享了整片海洋。",
+"但牠們是唯一的巨獸嗎？",
+"2026 年，科學家發表了同時代的巨大章魚，化石來自日本和加拿大。",
+"留下來的只有顎。",
+"上面滿是缺口和磨損，因為牠們咬碎硬殼，也許還有骨頭。",
+"最大的一種，是哈氏納奈莫蛸。",
+"有一項估計認為，牠可達十九公尺。",
+"但不是每位科學家都同意。",
+"牠會不會曾經把滄龍抱在懷裡？",
+"沒有任何化石證明過。",
+"我們只能想像。",
+"然後，六千六百萬年前，一顆小行星撞了上來。",
+"恐龍從陸地上消失。",
+"滄龍從海裡消失。",
+"牠們留下來的，小到可以握在手裡。",
+"一把刀。",
+"一顆石子。",
+"兩顆牙，來自海洋最後的巨大蜥蜴。"],
+notes:[
+[18.2,25.4,"古地理：PALEOMAP"],
+[25.4,27.9,"AI 情境重現"],
+[27.9,32.1,"AI 情境重現　北美洲"],
+[32.1,35.0,"滄龍頭骨　3D 模型"],
+[35.0,41.3,"AI 情境重現　三疊紀，不是滄龍"],
+[41.3,71.4,"AI 情境重現"],
+[71.4,84.2,"1799 年版畫　Faujas de Saint-Fond"],
+[84.2,94.7,"滄龍頭骨　3D 模型"],
+[97.2,110.4,"滄龍牙化石　實拍"],
+[110.4,113.8,"AI 情境重現　球齒龍 Globidens"],
+[113.8,117.85,"AI 情境重現"],
+[117.85,122.5,"想像畫面，沒有化石證據"],
+[122.5,132.25,"今天的有鰭章魚　NOAA Ocean Exploration"],
+[132.25,141.3,"AI 示意圖　章魚的顎"],
+[141.3,145.25,"想像畫面，沒有化石證據"],
+[145.25,152.2,"想像畫面"],
+[152.2,160.1,"想像畫面，沒有化石證據"],
+[160.1,175.75,"AI 情境重現"],
+[175.75,179.9,"滄龍牙化石　實拍"]],
+caps:[
+[18.67,21.77,46,"兩顆牙，一片海","font:600 4.6cqw/1.2 Georgia,\"Songti TC\",\"Noto Serif TC\",serif"],
+[99.5,103.2,34,"種以上，都在摩洛哥命名","left:3%;right:72%;transform:none"],
+[142.1,145.2,51.5,"哈氏納奈莫蛸","left:40%;right:4.2%;text-align:right;font-size:max(16px,3cqw);font-weight:600"],
+[145.55,151.8,21.9,"人　1.7 公尺","left:17.2%;text-align:left;transform:translateY(-100%);font-size:max(11px,1.7cqw);line-height:1.25"],
+[145.85,151.8,35.8,"滄龍　超過 10 公尺","left:17.2%;text-align:left;transform:translateY(-100%);font-size:max(11px,1.7cqw);line-height:1.25"],
+[146.15,151.8,49.7,"哈氏納奈莫蛸　估計 7–19 公尺，仍有爭議","left:17.2%;text-align:left;transform:translateY(-100%);font-size:max(11px,1.7cqw);line-height:1.25"],
+[190.8,199.38,42,["歷史版畫　Faujas de Saint-Fond，1799　哈佛大學 MCZ ／ BHL ／ Internet Archive（公共領域）","深海章魚　NOAA Ocean Exploration（公共領域）","古地理　PALEOMAP，C. R. Scotese（CC BY 4.0）","巨型章魚研究　Ikegami 等人，Science，2026","復原畫面由 AI 製作　化石與頭骨來自 MCurator 收藏與 3D 模型"],"left:15%;right:15%;font-size:max(10.5px,1.5cqw);line-height:1.65"]]}
+
+// The film window: one film with subtitles, captions and notes in the language of the page. Its words are in story-mosa.js.
+const reelFilms=[{...storyMosa,find:finds.findIndex(f=>picks[f.i][1]==='MC - F10585'),aria:'滄龍兩顆牙的故事',pic:'welcome/assets/story/two-teeth.webp',end:'兩顆牙，一片海',card:'看滄龍化石的護照',next:'下一部：棘龍牙齒'}]
+const reel={on:false,sound:true,film:reelFilms[0]}
+// ---- the film ----
+// Full HD everywhere, except on small phones and where the visitor saves data.
+const reelFile=f=>f.file+(Math.min(screen.width,screen.height)<500||navigator.connection?.saveData?'-720.mp4':'.mp4')
+function reelBuild(){
+ const f=reel.film,el=document.createElement('div');el.id='reel';el.hidden=true;el.setAttribute('role','dialog');el.setAttribute('aria-modal','true');el.setAttribute('aria-label',f.aria)
+ el.innerHTML='<div class="sWin"><div class="sFrame"><video playsinline preload="auto" src="welcome/assets/films/'+reelFile(f)+'"></video><div class="sCaps"></div><i class="sWait" aria-hidden="true"></i></div>'
+ +'<i class="sShade" aria-hidden="true"></i><p class="sNote"></p><div class="sHead"><small></small><h2></h2></div><button class="sClose" aria-label="關閉故事">×</button>'
+ +'<div class="sSay" aria-live="off"><p lang="en"></p>'+(pageLang==='en'?'':'<p lang="'+storyLang+'"></p>')+'</div>'
+ +'<div class="sBar"><button data-a="play"></button><ol>'+f.chapters.map((c,i)=>'<li style="flex-grow:'+Math.round(reelEnd(i)-c[2])+'"><button data-c="'+i+'" aria-label="'+esc(c[0])+'"><i></i><span>'+esc(pageLang==='en'?c[0]:c[1])+'</span></button></li>').join('')+'</ol><time></time><button data-a="sound"></button></div>'
+ +'<button class="sNext" data-e="next">'+f.next+' ›</button><div class="sEnd" hidden><img alt="" src="'+f.pic+'"><h2>'+f.end+'</h2><p>你的收藏，也可以這樣被看見。</p><div><button class="primary" data-e="start">開始建立標本護照</button><button data-e="card">'+f.card+'</button><button data-e="next">'+f.next+'</button><button data-e="again">再看一次</button></div></div></div>'
+ document.body.append(el);reel.el=el;reel.q=s=>el.querySelector(s);const v=reel.v=reel.q('video')
+ v.onplay=v.onpause=()=>{reelMarks();reelWake()};v.ontimeupdate=v.onseeked=reelLine;v.onended=reelDone
+ v.onwaiting=()=>el.classList.add('wait');v.onplaying=v.oncanplay=()=>el.classList.remove('wait')
+ v.onerror=()=>{el.classList.remove('wait');reel.q('.sNote').textContent='影片沒有載入，請關閉後再試一次。'}
+ el.querySelector('.sClose').onclick=()=>reelClose()
+ el.querySelector('[data-a=play]').onclick=()=>reelToggle();el.querySelector('[data-a=sound]').onclick=()=>{reel.sound=!reel.sound;v.muted=!reel.sound;reelMarks()}
+ el.querySelectorAll('[data-c]').forEach(b=>b.onclick=()=>reelTo(f.chapters[b.dataset.c][2]+.05))
+ el.querySelectorAll('[data-e]').forEach(b=>b.onclick=()=>{const k=b.dataset.e;if(k==='again')return reelTo(0);reelClose();if(k==='next')return storyOpen();if(k==='card')jump(3);else $('heroStart').click()})
+ // A click beside the window closes it. Only when the press began there too, so a drag out of the window does not.
+ let beside=false;el.addEventListener('pointerdown',e=>{beside=e.target===el});el.addEventListener('click',e=>{if(e.target===el&&beside)reelClose()})
+ // A mouse click on the picture plays or pauses; a finger brings the controls back.
+ reel.q('.sFrame').onclick=e=>{if(e.pointerType!=='touch')reelToggle()}
+ for(const k of ['pointermove','pointerdown','focusin'])el.addEventListener(k,reelWake)
+ el.addEventListener('wheel',e=>e.preventDefault(),{passive:false});el.addEventListener('touchmove',e=>e.preventDefault(),{passive:false})
+ if(!reel.keys){reel.keys=true;addEventListener('keydown',reelKey,true);document.addEventListener('visibilitychange',()=>{if(document.hidden&&reel.on)reel.v.pause()})}
+}
+function reelKey(e){
+ if(!reel.on)return
+ reelWake()
+ if(e.key==='Tab'){const b=[...reel.el.querySelectorAll('button')].filter(x=>x.offsetParent!==null),k=b.indexOf(document.activeElement);if(e.shiftKey?k<=0:k===b.length-1){e.preventDefault();b[e.shiftKey?b.length-1:0].focus()}e.stopImmediatePropagation();return}
+ const onButton=e.target?.closest?.('#reel button')&&(e.key===' '||e.key==='Enter');e.stopImmediatePropagation();if(onButton)return
+ if(e.key==='Escape')reelClose();else if(e.key===' ')reelToggle();else if(e.key==='ArrowRight')reelTo(Math.min(reel.v.currentTime+10,reel.film.length-.5));else if(e.key==='ArrowLeft')reelTo(Math.max(0,reel.v.currentTime-10));else return
+ e.preventDefault()
+}
+// Controls rest while the film runs and nobody touches them.
+function reelWake(){const el=reel.el;el.classList.remove('idle');clearTimeout(reel.idle);reel.idle=setTimeout(()=>{if(reel.on&&!reel.v.paused)el.classList.add('idle')},3200)}
+function reelOpen(n=0){
+ if(reel.on)return
+ if(reel.film!==reelFilms[n]&&reel.el){clearTimeout(reel.idle);reel.v.onerror=null;reel.v.removeAttribute('src');reel.v.load();reel.el.remove();reel.el=null}
+ reel.film=reelFilms[n];if(!reel.el)reelBuild()
+ stopTour();if(pop.open)pop.close();closeFindPop();if(typeof rockOn!=='undefined'&&rockOn)rockOpen(false)
+ reel.back=document.activeElement;reel.on=true;reel.el.hidden=false;document.body.classList.add('storying');reel.outside=[...document.body.children].filter(n=>n!==reel.el&&n.tagName!=='SCRIPT'&&!n.inert);reel.outside.forEach(n=>{n.inert=true})
+ window.scrollTo({top:0,behavior:'instant'});snapStage=0;snapTarget=-1
+ showFind(reel.film.find,true);reelTo(0);reel.q('[data-a=play]').focus({preventScroll:true})
+}
+function reelClose(){
+ if(!reel.on)return;reel.on=false;reel.v.pause();reel.el.hidden=true;document.body.classList.remove('storying');reel.outside.forEach(n=>{n.inert=false})
+ showFind(reel.film.find,true);storyMore?.focus({preventScroll:true});request()
+}
+function reelTo(t){reel.q('.sEnd').hidden=true;reel.el.classList.remove('ended');reel.v.currentTime=t;reel.v.play().catch(()=>{});reelLine()}
+function reelToggle(){if(!reel.q('.sEnd').hidden)return reelTo(0);reel.v.paused?reel.v.play().catch(()=>{}):reel.v.pause()}
+function reelDone(){if(!reel.on)return;reel.el.classList.remove('idle');reel.el.classList.add('ended');reel.q('.sEnd').hidden=false;reel.q('.sEnd .primary').focus({preventScroll:true})}
+function reelMarks(){
+ const p=reel.q('[data-a=play]'),s=reel.q('[data-a=sound]'),go=!reel.v.paused;p.innerHTML=go?storyHold:storyPlay;p.setAttribute('aria-label',go?'暫停':'播放')
+ s.innerHTML=storyIcon(reel.sound?'<path d="M4 9v6h4l5 4V5L8 9zM16.500 8.500a5 5 0 010 7M19 6a9 9 0 010 12"/>':'<path d="M4 9v6h4l5 4V5L8 9zM17 9l5 6M22 9l-5 6"/>');s.setAttribute('aria-label',reel.sound?'關閉聲音':'開啟聲音');s.setAttribute('aria-pressed',String(reel.sound))
+}
+const reelEnd=i=>reel.film.chapters[i+1]?.[2]??reel.film.length
+const reelClock=t=>Math.floor(t/60)+':'+String(Math.floor(t%60)).padStart(2,'0')
+// Subtitle, caption, note and chapter that belong to this moment. Read on every picture while the film runs.
+function reelLine(){
+ const f=reel.film,t=reel.v.currentTime,now=c=>t>=c[0]&&t<c[1],say=f.en.findIndex(now),put=(s,x)=>{const n=reel.q(s);if(n&&n.textContent!==x)n.textContent=x}
+ put('.sSay p',f.en[say]?.[2]??'');put('.sSay p:nth-child(2)',f.own[say]??'');put('.sNote',f.notes.find(now)?.[2]??'')
+ // The words in the picture: several may stand at once, each with its place and, if it needs one, its own style.
+ const caps=f.caps.filter(now),key=caps.map(c=>c[0]).join();if(reel.caps!==key||!caps.length!==!reel.q('.sCaps').firstChild){reel.caps=key;reel.q('.sCaps').innerHTML=caps.map(c=>"<p class='sCap' style='top:"+c[2]+'%;'+(c[4]||'')+"'>"+[].concat(c[3]).map(esc).join('<br>')+'</p>').join('')}
+ const ch=f.chapters.findLastIndex(c=>t>=c[2]);put('.sHead small',ch?ch+' / '+(f.chapters.length-1):'');put('.sHead h2',ch?f.chapters[ch][0]:'');put('time',reelClock(t)+' / '+reelClock(f.length))
+ reel.el.querySelectorAll('[data-c]').forEach((b,i)=>{b.style.setProperty('--p',Math.max(0,Math.min(1,(t-f.chapters[i][2])/(reelEnd(i)-f.chapters[i][2]))).toFixed(3));i===ch?b.setAttribute('aria-current','step'):b.removeAttribute('aria-current')})
+ cancelAnimationFrame(reel.raf);if(reel.on&&!reel.v.paused)reel.raf=requestAnimationFrame(reelLine)
+}
+
 // Made by tools/tour-voice.py: [length, start of the seven parts, [start, end, English], own language] of assets/voice/tour-N.mp3, in seconds.
 /*as-is*/const tourLines=[[147.46, [0.11, 8.15, 26.95, 57.93, 70.01, 86.49, 125.23], [[0.11, 1.21, "This is Earth."], [2.09, 4.04, "Most of it is covered by water."], [4.69, 7.31, "And water is good at keeping secrets."], [8.15, 10.21, "We begin with an empty card."], [10.87, 12.88, "Then a face appears."], [13.55, 19.23, "Armour. Heavy jaws. And something that looks like teeth, but isn't."], [20.04, 26.38, "They are blades of bone, sharpened against each other every time the mouth closed."], [26.95, 31.07, "The card gives it a name. Dunkleosteus terrelli."], [31.76, 35.18, "It was a placoderm, one of the armoured fishes."], [35.72, 41.28, "And the record tells us something else. This picture is a reconstruction."], [41.89, 47.23, "The armour became fossils. The rest of the body, almost never."], [47.9, 57.18, "Even its length is still debated. One recent study says about four metres, less than half of some older estimates."], [57.93, 59.26, "Now, the map."], [60.01, 65.59, "Ohio, in the United States. Hundreds of kilometres from the ocean."], [66.28, 69.26, "So what is a giant fish doing here?"], [70.01, 73.88, "First, we give the record its own identifier."], [74.42, 80.37, "On the back, its archive number, its classification, and its terms of use."], [81.16, 82.86, "The passport is complete."], [83.54, 85.78, "But the question is still open."], [86.49, 88.43, "So we turn back time."], [89.04, 94.68, "Sixty-six million years ago. The last great dinosaurs."], [95.45, 101.35, "Two hundred and fifty-two million. Most life in the sea is lost."], [101.95, 107.75, "Three hundred and twenty million. Vast forests, and not one flower."], [108.59, 111.57, "Three hundred and sixty million years ago."], [112.22, 118.44, "And here is the answer. Ohio is gone. There is only water."], [119.08, 124.56, "Something armoured moves through the dark, and everything else moves away."], [125.23, 129.68, "Its kind ruled the seas, and then disappeared."], [130.34, 137.52, "What they left behind was bone, in black stone, under a place we now call home."], [138.2, 142.51, "Every specimen is a question that someone thought to keep."], [143.34, 146.93, "MCurator. Keep the question alive."]]], [134.53, [0.12, 11.06, 22.33, 48.96, 65.98, 79.93, 115.55], [[0.12, 1.4, "This is Earth."], [1.94, 6.79, "It feels familiar. The same coastlines. The same seasons."], [7.34, 10.4, "But it has been many other planets before this one."], [11.06, 12.35, "An empty card."], [12.84, 14.78, "And then, a dinosaur."], [15.6, 19.3, "Look again. It is not covered in scales alone."], [19.86, 21.67, "It is covered in feathers."], [22.33, 27.59, "Yutyrannus huali. The name means beautiful feathered tyrant."], [28.14, 33.7, "Follow its classification, and you reach a famous family. The tyrannosaurs."], [34.38, 38.67, "It was about nine metres long, and weighed more than a tonne."], [39.16, 44.75, "And its feathers were not a guess. They were pressed into the rock beside its bones."], [45.23, 48.52, "Some were at least fifteen centimetres long."], [48.96, 52.83, "The map takes us to Liaoning, in north-eastern China."], [53.58, 60.71, "Here, fine volcanic ash and quiet lakes preserved what is almost always lost."], [61.37, 65.26, "Feathers. Skin. The outline of a life."], [65.98, 68.62, "One identifier, for one record."], [69.23, 73.74, "Turn the card, and its history is there, ready to be checked."], [74.35, 76.32, "The passport is complete."], [76.84, 79.3, "But why would a giant need feathers?"], [79.93, 81.09, "Let's go and see."], [81.72, 85.78, "Past the ice ages. Past the first grasslands."], [86.38, 91.34, "Sixty-six million years ago, we meet Tyrannosaurus rex."], [92.0, 92.78, "Keep going."], [93.22, 96.65, "One hundred and twenty-five million years ago."], [97.24, 102.4, "The air is cool. The year averages only about ten degrees."], [102.93, 108.09, "Between the trees, something enormous shakes the cold from its feathers."], [108.55, 114.85, "Perhaps they kept it warm. Perhaps they were made to be seen. Perhaps both."], [115.55, 119.66, "For most of history, no one could have imagined this animal."], [120.29, 124.71, "Then someone found the stone, and someone kept it safe."], [125.2, 129.34, "What we know about the past depends on what we choose to keep."], [130.1, 133.89, "MCurator. Every specimen changes the picture."]]], [127.69, [0.12, 8.24, 23.54, 47.31, 66.07, 79.94, 110.75], [[0.12, 1.31, "This is Earth."], [2.31, 5.23, "Everything that has ever lived, lived here."], [5.92, 7.7, "Almost all of it is gone."], [8.24, 9.43, "An empty card."], [10.08, 11.98, "A shape begins to fill it."], [12.66, 15.93, "It looks like a wolf. It is not a wolf."], [16.67, 22.84, "Its closest living relatives are small marsupials, and its young grew in a pouch."], [23.54, 27.51, "Thylacinus potens. The powerful thylacine."], [27.98, 31.05, "You may know its cousin, the Tasmanian tiger."], [31.8, 37.29, "The last one known died in a zoo in Hobart, in nineteen thirty-six."], [38.03, 41.42, "We have photographs of it. We even have film."], [41.98, 46.58, "But of this older, heavier relative, we have only fossils."], [47.31, 51.91, "The map brings us to Alcoota, in the red centre of Australia."], [52.41, 56.84, "Today, it is dry country, under an enormous sky."], [57.45, 62.09, "But the bones of many animals lie here, side by side."], [62.73, 65.4, "Something once brought them all together."], [66.07, 68.77, "We give this record its identifier."], [69.39, 73.5, "On the back, where it belongs, and how it may be used."], [74.14, 76.03, "The passport is complete."], [76.66, 79.49, "Now we can ask what happened here."], [79.94, 81.91, "Not so far, this time."], [82.67, 87.97, "Ice ages come and go. The first humans have not yet appeared."], [88.76, 92.76, "Eight million years ago, there is water at Alcoota."], [93.46, 99.6, "Crocodiles wait in it. Around it walk some of the largest birds that ever lived."], [100.34, 105.13, "And at the edge of the trees, a striped shadow may be watching."], [105.61, 109.91, "We have to imagine the stripes. Bones do not keep them."], [110.75, 114.39, "One thylacine was lost before anyone could know it."], [115.09, 117.87, "The other was lost while people were watching."], [118.58, 123.55, "We cannot bring them back. But we can stop losing what they left."], [124.22, 127.26, "MCurator. Remember it properly."]]], [133.85, [0.1, 9.35, 21.15, 46.66, 60.72, 77.26, 114.79], [[0.1, 1.28, "This is Earth."], [1.83, 5.38, "Five times, life here came close to the end."], [6.17, 8.92, "This is the story of something that came through."], [9.35, 10.57, "An empty card."], [11.15, 15.96, "Then a shell, shaped like a helmet. A long, sharp tail."], [16.64, 20.5, "It is not a fossil. This animal is alive today."], [21.15, 25.9, "Tachypleus tridentatus. The tri-spine horseshoe crab."], [26.41, 29.09, "Despite its name, it is not a crab."], [29.82, 35.04, "Follow the classification, and you find it closer to spiders and scorpions."], [35.74, 41.54, "Its blood is blue, because it carries oxygen with copper, not iron."], [42.22, 45.91, "And that blood has helped to keep our medicines safe."], [46.66, 50.07, "The map brings us to the west coast of Taiwan."], [50.6, 53.43, "Mud, tide, and shallow water."], [54.18, 60.07, "On shores like these, they come in with the tide to lay their eggs in the sand."], [60.72, 64.15, "A date. A place. An identifier."], [64.79, 68.96, "For a living species, these are not small details."], [69.57, 74.21, "They are how we know where it was, and when it stopped being there."], [74.87, 76.91, "The passport is complete."], [77.26, 79.54, "Now, follow its family back."], [80.16, 87.51, "Sixty-six million years ago, the great dinosaurs disappear. Horseshoe crabs remain."], [88.15, 91.31, "Two hundred and one million. They remain."], [91.97, 97.33, "Two hundred and fifty-two million, the worst of them all. They remain."], [97.87, 102.29, "Three hundred and seventy-two million. They are already here."], [102.77, 109.17, "Four hundred and forty-five million years ago, in an Ordovician sea, there it is."], [109.66, 114.21, "Small, and not quite the same. But a horseshoe crab."], [114.79, 118.83, "Five great extinctions, and they outlived them all."], [119.46, 125.1, "Now this species is endangered, and this time, the reason is us."], [125.53, 130.05, "What we record today may decide what is still here tomorrow."], [130.76, 133.47, "MCurator. Begin with one."]]]]/*end*/
 const tourOwn=pageLang==="en"?[]:[["這是地球。", "它的大部分，都被水覆蓋。", "而水，很會守住祕密。", "我們從一張空白的卡片開始。", "然後，一張臉出現了。", "甲片。厚重的下顎。還有看起來像牙齒、卻不是牙齒的東西。", "那是骨頭形成的刃，每次闔嘴，都會互相磨利。", "卡片給了牠名字。鄧氏魚，Dunkleosteus terrelli。", "牠是盾皮魚，披著甲片的魚類。", "紀錄還告訴我們另一件事：這張圖是復原圖。", "甲片變成了化石，身體的其他部分，幾乎從未留下。", "連牠有多長，至今仍有爭論。近年一項研究認為約四公尺，不到某些舊估計的一半。", "現在，看地圖。", "美國俄亥俄州，離海洋有數百公里。", "那麼，一條巨魚怎麼會在這裡？", "首先，我們給這筆紀錄一組專屬的識別碼。", "背面，是館號、分類，和使用條件。", "護照完成了。", "但問題，還沒有答案。", "所以，我們讓時光倒流。", "六千六百萬年前。最後的大型恐龍。", "兩億五千兩百萬年前。海裡的生命，大多消失了。", "三億兩千萬年前。遼闊的森林，卻沒有一朵花。", "三億六千萬年前。", "答案就在這裡。俄亥俄不見了，只有水。", "有個披甲的身影穿過黑暗，其他生物，紛紛避開。", "牠的族群稱霸海洋，然後消失。", "留下來的，是黑色岩石裡的骨頭，就在我們今天稱為家的地方底下。", "每一件標本，都是一個有人認為值得留下的問題。", "MCurator，讓問題繼續活著。"], ["這是地球。", "它看起來很熟悉。一樣的海岸線，一樣的四季。", "但在這之前，它曾經是許多個不同的星球。", "一張空白的卡片。", "然後，一隻恐龍。", "再看一次。覆蓋牠的，不只是鱗片。", "牠身上長滿了羽毛。", "華麗羽暴龍，Yutyrannus huali。名字的意思是「美麗的羽毛暴君」。", "沿著分類往上走，會遇到一個有名的家族：暴龍類。", "牠大約九公尺長，體重超過一公噸。", "牠的羽毛不是猜測，而是印在骨頭旁邊的岩石裡。", "有些至少十五公分長。", "地圖帶我們來到中國東北的遼寧。", "這裡細緻的火山灰和平靜的湖泊，保存了幾乎總會消失的東西。", "羽毛。皮膚。一個生命的輪廓。", "一筆紀錄，一組識別碼。", "翻到背面，它的來歷就在那裡，隨時可以查證。", "護照完成了。", "但是，一頭巨獸為什麼需要羽毛？", "我們去看看。", "穿過冰河時期，穿過最早的草原。", "六千六百萬年前，我們遇見暴龍。", "繼續走。", "一億兩千五百萬年前。", "空氣涼冷，全年平均大約只有十度。", "樹林之間，一個巨大的身影，抖落羽毛上的寒意。", "也許羽毛讓牠保暖，也許是為了被看見，也許兩者都是。", "在歷史的大部分時間裡，沒有人想像得到這種動物。", "後來，有人找到了那塊石頭，也有人把它好好保存下來。", "我們對過去知道多少，取決於我們選擇留下什麼。", "MCurator，每一件標本，都會改變我們看見的世界。"], ["這是地球。", "所有曾經活過的生命，都活在這裡。", "其中幾乎全部，都已經消失。", "一張空白的卡片。", "一個身影，慢慢填滿它。", "牠看起來像狼，但牠不是狼。", "牠現存最近的親戚，是小型有袋類，幼崽在育兒袋裡長大。", "強袋狼，Thylacinus potens。", "你也許聽過牠的表親：塔斯馬尼亞虎。", "已知的最後一隻，一九三六年死在荷巴特的動物園。", "我們有牠的照片，甚至有影片。", "但這位更古老、更壯碩的親戚，只留下化石。", "地圖帶我們來到澳洲紅色內陸的阿爾庫塔。", "今天，這裡是遼闊天空下的乾燥大地。", "但許多動物的骨頭，在這裡並肩躺著。", "曾經有什麼，把牠們全都聚到了一起。", "我們給這筆紀錄一組識別碼。", "背面寫著它屬於哪裡，可以怎麼使用。", "護照完成了。", "現在，我們可以問：這裡發生過什麼？", "這一次，不用走那麼遠。", "冰河時期來了又去。最早的人類，還沒有出現。", "八百萬年前，阿爾庫塔有水。", "鱷魚在水裡等待。岸邊走動的，是有史以來最大的鳥類之一。", "樹林邊緣，也許有個帶條紋的影子，正在觀望。", "條紋只能靠想像，骨頭不會留下它們。", "一種袋狼，在有人認識牠之前就消失了。", "另一種，在人們的注視下消失。", "我們無法讓牠們回來，但可以不再失去牠們留下的一切。", "MCurator，好好記住。"], ["這是地球。", "有五次，這裡的生命幾乎走到盡頭。", "這是一個撐了過來的故事。", "一張空白的卡片。", "然後是一片像頭盔的甲殼，一根又長又尖的尾劍。", "牠不是化石，這種動物今天還活著。", "三棘鱟，Tachypleus tridentatus。", "英文名字裡有「蟹」，但牠不是螃蟹。", "沿著分類看，牠和蜘蛛、蠍子更親近。", "牠的血是藍色的，因為攜帶氧氣的是銅，不是鐵。", "這種血，也幫忙守護了我們的用藥安全。", "地圖帶我們來到台灣西海岸。", "泥灘，潮汐，淺淺的海水。", "在這樣的海岸，牠們隨著潮水上來，把卵產在沙裡。", "一個日期。一個地點。一組識別碼。", "對還活著的物種來說，這些不是小事。", "靠著它們，我們才知道牠曾經在哪裡，又是何時不再出現。", "護照完成了。", "現在，沿著牠的家族往回走。", "六千六百萬年前，大型恐龍消失。鱟還在。", "兩億零一百萬年前。牠們還在。", "兩億五千兩百萬年前，最嚴重的一次。牠們還在。", "三億七千兩百萬年前。牠們已經在這裡了。", "四億四千五百萬年前，奧陶紀的海裡，牠出現了。", "很小，和今天不太一樣，但已經是鱟。", "五次大滅絕，牠們全都活了過來。", "如今這個物種瀕臨絕種，而這一次，原因是我們。", "我們今天記錄的，也許會決定明天還剩下什麼。", "MCurator，從一件標本開始。"]]
@@ -6607,7 +6868,7 @@ function voiceOpen(k){
 }
 function voiceGo(){
  const p=tourPlan[voice.k];if(voice.done)return voiceOpen(voice.k)
- if(story.on)storyClose()
+ if(story.on)storyClose();if(reel.on)reelClose()
  if(pop.open)pop.close();calm=false;mode();auto=true;manual=null
  if(selected!==p.card||photoPick)selectCard(p.card,false)
  voice.move=null;oldFx=fxOn;demoAction=0
