@@ -7,9 +7,10 @@ const surfWall={plain:'plain',strata:'strata',wood:'wood',stone:'stone',silk:'si
 const LIGHTS=innerWidth<700?8:14
 const surfShare={lp:{value:[]},ld:{value:[]},lc:{value:[]},torch:{value:null},torchC:{value:null},side:{value:null},mirror:{value:null},res:{value:null},time:{value:0}}
 const surfSmall=()=>innerWidth<700||(navigator.deviceMemory||8)<4
-const surfUrl=n=>'tex/hq/'+(surfSmall()?'m/':'')+n+'.webp'
-const surfNeed=names=>Promise.all([...new Set(names)].flatMap(n=>[n,n+'-n']).map(n=>imgOf(surfUrl(n)).then(i=>i&&imgs.set('hq:'+n,i))))
-function surfTex(n,data){return texOf('hq:'+n,()=>{const t=new X3.Texture(imgs.get('hq:'+n));t.colorSpace=data?X3.NoColorSpace:X3.SRGBColorSpace;t.wrapS=t.wrapT=X3.RepeatWrapping;t.anisotropy=Math.min(8,hall.three.r.capabilities.getMaxAnisotropy());t.needsUpdate=true;return t})}
+const surfUrl=n=>'tex/hq/'+(surfSmall()||/leather|walnut/.test(n)?'m/':'')+n+'.webp'
+const surfGets=new Map(),surfGet=n=>{if(!surfGets.has(n))surfGets.set(n,fetch(surfUrl(n)).then(r=>r.ok?r.blob():Promise.reject()).then(b=>createImageBitmap(b,{imageOrientation:'flipY',colorSpaceConversion:'none',premultiplyAlpha:'none'})).catch(()=>imgOf(surfUrl(n))).then(i=>i?imgs.set('hq:'+n,i):surfGets.delete(n)));return surfGets.get(n)}
+const surfNeed=names=>Promise.all([...new Set(names)].flatMap(n=>[n,n+'-n']).map(n=>surfGet(n)))
+function surfTex(n,data){return texOf('hq:'+n,()=>{const t=new X3.Texture(imgs.get('hq:'+n));t.colorSpace=data?X3.NoColorSpace:X3.SRGBColorSpace;t.flipY=!(t.image instanceof ImageBitmap);t.wrapS=t.wrapT=X3.RepeatWrapping;t.anisotropy=Math.min(8,hall.three.r.capabilities.getMaxAnisotropy());t.needsUpdate=true;return t})}
 function surfStart(){const m=X3;if(surfShare.torch.value)return;for(const k of ['lp','ld','lc'])surfShare[k].value=Array.from({length:LIGHTS},()=>k==='lc'?new m.Vector4():new m.Vector3());surfShare.torch.value=new m.Vector3(0,0,-1);surfShare.torchC.value=new m.Color(0,0,0);surfShare.side.value=new m.Vector3();surfShare.res.value=new m.Vector2(1,1)}
 const surfVert=`varying vec3 vW,vN;varying vec2 vU,vL;
 #if defined(LM)||defined(FLOW)
@@ -70,7 +71,7 @@ void main(){
  vec3 w=vW-cameraPosition;float far=length(w);w/=far;float c=smoothstep(.915,.995,dot(w,torch))/(1.+far*.13);if(c>.001){vec3 d=normalize(cameraPosition+side-vW);E+=torchC*c*(max(dot(n,d),0.)*1.25-.12);S+=torchC*c*pow(max(dot(n,normalize(d+V)),0.),sh)*(sh+8.)*.012;}
  vec3 col=A*max(E,0.);float fr=F0+(1.-F0)*pow(1.-max(dot(n,V),0.),5.);col+=S*(F0*6.+fr)*gloss;
 #ifdef MIRROR
- vec2 s=gl_FragCoord.xy/res;s.y=1.-s.y;s+=n.xz*.035;float l=1.2+r*5.;vec3 R=(textureLod(mirror,s,l).rgb*2.+textureLod(mirror,s+vec2(.006,.01),l).rgb+textureLod(mirror,s-vec2(.006,-.014),l).rgb)*.25;col=mix(col,R,clamp((fr*2.6+.13)*gloss*(1.25-r),0.,.8));
+ vec2 s=gl_FragCoord.xy/res;s.y=1.-s.y;s+=n.xz*.035;float l=1.2+r*5.;vec3 R=(textureLod(mirror,s,l).rgb*2.+textureLod(mirror,s+vec2(.006,.01),l).rgb+textureLod(mirror,s-vec2(.006,-.014),l).rgb)*.25;R=pow(max(R,0.),vec3(2.2));col=mix(col,R,clamp((fr*2.6+.13)*gloss*(1.25-r),0.,.8));
 #endif
 #ifdef FADE
  col=mix(col,amb*color*.25,smoothstep(14.,30.,far)*.8);
@@ -92,13 +93,15 @@ function surfTick(dt,cam,at,power=1){if(!surfShare.torch.value)return;const L=ha
 const surfTorch={x:0,y:0,tx:0,ty:0,k:0,on:false}
 for(const id of ['hall','flat']){const b=$(id);b.addEventListener('pointermove',e=>{if(e.pointerType!=='mouse')return;const r=b.getBoundingClientRect();surfTorch.tx=(e.clientX-r.left)/r.width*2-1;surfTorch.ty=1-(e.clientY-r.top)/r.height*2;surfTorch.on=true});b.addEventListener('pointerleave',()=>surfTorch.on=false)}
 // ---- the picture in a polished floor: the room once more from below, small and soft
-function surfMirror(){const H=hall.three;if(surfSmall()||H.noMirror)return null;if(!surfShare.mirror.value){const t=H.mirror=new X3.WebGLRenderTarget(512,512,{type:X3.HalfFloatType,generateMipmaps:true,minFilter:X3.LinearMipmapLinearFilter});surfShare.mirror.value=t.texture;H.under=new X3.PerspectiveCamera();H.under.rotation.order='YXZ'}return true}
-function surfReflect(floorY=0){const H=hall.three,t=H.mirror,c=H.cam,u=H.under;if(!t||!hall.shiny||hall.quality<.75)return;const w=Math.round(H.w*.5),h=Math.round(H.h*.5);if(t.width!==w||t.height!==h)t.setSize(w,h);u.position.set(c.position.x,2*floorY-c.position.y,c.position.z);u.rotation.set(-c.rotation.x,c.rotation.y,0);u.projectionMatrix.copy(c.projectionMatrix);u.projectionMatrix.elements[9]*=-1;u.projectionMatrixInverse.copy(u.projectionMatrix).invert();for(const o of hall.shiny)o.visible=false;H.r.setRenderTarget(t);H.r.render(H.scene,u);H.r.setRenderTarget(null);for(const o of hall.shiny)o.visible=true}
+function surfMirror(){const H=hall.three;if(surfSmall()||H.noMirror)return null;if(!surfShare.mirror.value){const t=H.mirror=new X3.WebGLRenderTarget(512,512,{type:X3.HalfFloatType,generateMipmaps:true,minFilter:X3.LinearMipmapLinearFilter});t.isXRRenderTarget=true;t.texture.colorSpace=X3.SRGBColorSpace;surfShare.mirror.value=t.texture;H.under=new X3.PerspectiveCamera();H.under.rotation.order='YXZ'}return true}
+function surfReflect(floorY=0){const H=hall.three,t=H.mirror,c=H.cam,u=H.under;const shiny=H.scene.userData.shiny;if(!t||!shiny||hall.quality<.75)return;const w=Math.round(H.w*.5),h=Math.round(H.h*.5);if(t.width!==w||t.height!==h)t.setSize(w,h);u.position.set(c.position.x,2*floorY-c.position.y,c.position.z);u.rotation.set(-c.rotation.x,c.rotation.y,0);u.projectionMatrix.copy(c.projectionMatrix);u.projectionMatrix.elements[9]*=-1;u.projectionMatrixInverse.copy(u.projectionMatrix).invert();for(const o of shiny)o.visible=false;H.r.setRenderTarget(t);H.r.render(H.scene,u);H.r.setRenderTarget(null);for(const o of shiny)o.visible=true}
 // ---- keeps the walk smooth: a slow computer gets fewer pixels, then no mirror
 hall.quality=1
 const surfPace={n:0,sum:0}
 function surfSpeed(dt){const p=surfPace;if(dt<=0||dt>.055){p.n=p.sum=0;return}p.n++;p.sum+=dt;if(p.n<50)return;const ms=p.sum/p.n*1000;p.n=p.sum=0;if(ms>23&&hall.quality>.5)hall.quality=Math.max(.5,hall.quality-.15)}
 const surfPixels=(w,h)=>{const pr=Math.min(devicePixelRatio||1,w<700?1.75:2)*hall.quality,most=w<700?1.6e6:4.2e6;return Math.min(pr,Math.sqrt(most/(w*h)))}
+// Everything the first picture needs is made ready beforehand, a little at a time, so the page never stands still.
+async function surfWarm(scene,run){scene.userData.shiny=hall.shiny;const H=hall.three,see=new Set(),T=new Set();scene.traverse(o=>{for(const x of [].concat(o.material||[])){if(see.has(x))continue;see.add(x);for(const t of x.uniforms?[x.uniforms.map.value,x.uniforms.nmap.value,x.uniforms.lm.value]:[x.map])if(t?.image&&!t.isVideoTexture)T.add(t)}});let t0=performance.now();for(const t of T){H.r.initTexture(t);if(performance.now()-t0>14){await new Promise(r=>setTimeout(r));t0=performance.now();if(run!==hall.run)return}}await Promise.race([H.r.compileAsync(scene,H.cam),waitFor(9000)]).catch(()=>{})}
 // ---- plinths, benches and frames in the same light
 const surfBox=(key,tex,color,o)=>texOf('sb:'+key,()=>surfMat(tex,color,{box:true,...o}))
 // a soft dark patch where something touches a wall or the floor

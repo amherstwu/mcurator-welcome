@@ -31,7 +31,7 @@ async function hallBuild(list,stay){
  for(const q of P.props)propBuild(scene,q,P)
  for(const it of list){const s=spots.get(it);if(s)pieceBuild(scene,it,s,pic.get(src(it.still)),P)}
  hall.lamps=[...spots].filter(([,s])=>s).map(([i,s])=>surfLamp(s,i,s.room));titleBuild(scene,W,spots)
- hall.quiet=performance.now()+900;const old=H.scene;H.scene=scene;if(old)hallDrop(old)
+ hall.quiet=performance.now()+900;await surfWarm(scene,run);if(run!==hall.run){hallDrop(scene);return false}const old=H.scene;H.scene=scene;if(old)hallDrop(old)
  if(!stay||!hall.room||!roomOf(hall.room.id)){const r=P.rooms[0];Object.assign(hall.cam,{x:r.x+r.w/2,z:r.z+r.d-1,y:1.6,yaw:0,pitch:0});hall.room=r;hall.move=null;hall.at=-1}else hall.room=roomOf(hall.room.id)
  hall.at=keep?list.indexOf(keep):hall.at>=0&&stay&&!keep?-1:hall.at;if(!stay)hallGo(-1,true);else if(hall.at>=0)hallGo(hall.at,true);mapDraw();hall.ready=true;$('hall').dataset.ready=run;if(picked)markPick()
 }
@@ -137,10 +137,10 @@ function mapMove(){const e=$('map').querySelector('#me');if(!e)return;const c=ha
 {const b=$('hall');let d=null
  const hitAt=(e,all)=>{const H=hall.three;if(!H?.scene)return null;const r=b.getBoundingClientRect();H.ray.setFromCamera(new X3.Vector2((e.clientX-r.left)/r.width*2-1,1-(e.clientY-r.top)/r.height*2),H.cam);const hits=H.ray.intersectObjects(H.scene.children,true);for(const h of hits){const u=h.object.userData;if(u.it&&!all||!u.it&&!all&&u.room||u.floor||u.wall||u.prop)return {...u,p:h.point,h}}return null}
  b.addEventListener('wheel',e=>{e.preventDefault();hallWalk(-e.deltaY*.0042)},{passive:false})
- b.addEventListener('pointerdown',e=>{if(e.button||e.target.closest('button'))return;const h=hitAt(e);d={x:e.clientX,y:e.clientY,h,t:performance.now(),carry:!guest&&h?.it&&h.it===picked};hall.moved=false})
+ b.addEventListener('pointerdown',e=>{if(e.button||e.target.closest('button'))return;const h=hitAt(e);d={x:e.clientX,y:e.clientY,h,t:e.timeStamp,carry:!guest&&h?.it&&h.it===picked};hall.moved=false})
  addEventListener('pointermove',e=>{if(!d||!hall.on)return;const dx=e.clientX-d.x,dy=e.clientY-d.y;if(!hall.moved&&Math.hypot(dx,dy)<7)return;if(d.carry){if(!hall.moved)planKeep();hall.moved=true;carry(d.h.it,hitAt(e,true));return}
   hall.moved=true;gatePass();if(tour.on)tourStop();if(hall.at>=0&&Math.abs(dx)+Math.abs(dy)>0){hallGo(-1)}hall.move=null;const k=fovs()[1]/b.clientWidth*1.15;hall.cam.yaw+=dx*k;hall.cam.pitch=Math.max(-.7,Math.min(.8,hall.cam.pitch+dy*k));d.x=e.clientX;d.y=e.clientY})
- addEventListener('pointerup',e=>{const q=d;d=null;if(!q)return;if(q.carry&&hall.moved){save();hallBuild(hall.list,true);paneDraw();return}if(hall.moved||performance.now()-q.t>600)return;const h=q.h;if(!h)return;gatePass();if(h.it){const i=hall.list.indexOf(h.it);if(guest)hall.at===i&&!hall.move?pieceOpen(h.it):hallGo(i);else{pickPiece(h.it);hallGo(i)}}else if(h.room)roomGo(h.room);else if(h.floor&&canStand(h.p.x,h.p.z)){hallGo(-1);const c=hall.cam;hallTo({x:h.p.x,z:h.p.z,yaw:Math.atan2(c.x-h.p.x,c.z-h.p.z),pitch:0,y:1.6})}else if(h.prop&&!guest)pickProp(h.prop)})
+ addEventListener('pointerup',e=>{const q=d;d=null;if(!q)return;if(q.carry&&hall.moved){save();hallBuild(hall.list,true);paneDraw();return}if(hall.moved||e.timeStamp-q.t>600)return;const h=q.h;if(!h)return;gatePass();if(h.it){const i=hall.list.indexOf(h.it);if(guest)hall.at===i&&!hall.move?pieceOpen(h.it):hallGo(i);else{pickPiece(h.it);hallGo(i)}}else if(h.room)roomGo(h.room);else if(h.floor&&canStand(h.p.x,h.p.z)){hallGo(-1);const c=hall.cam;hallTo({x:h.p.x,z:h.p.z,yaw:Math.atan2(c.x-h.p.x,c.z-h.p.z),pitch:0,y:1.6})}else if(h.prop&&!guest)pickProp(h.prop)})
  addEventListener('pointercancel',()=>d=null)
  addEventListener('keydown',e=>{if(!hall.on||$('form').open||$('viewer').open||/INPUT|TEXTAREA|SELECT/.test(document.activeElement?.tagName||''))return;if(/^(w|a|s|d|ArrowUp|ArrowDown)$/.test(e.key)&&!e.ctrlKey&&!e.metaKey){hall.keys.add(e.key);e.preventDefault()}});addEventListener('keyup',e=>hall.keys.delete(e.key));addEventListener('blur',()=>hall.keys.clear())}
 // The piece follows the pointer over walls and floor; what cannot hang goes to the floor and the other way round.
