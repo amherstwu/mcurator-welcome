@@ -2,14 +2,11 @@
 'use strict'
 const tour={on:false,at:-1,hold:false,sound:true,run:0,skip:null,entered:false},sayWords=o=>(o.type?o.text:o.story)||''
 const waitFor=ms=>new Promise(r=>setTimeout(r,ms))
-// ---- voice: the recording if there is one, else a voice installed on this device, else time to read
+// ---- voice: the member's recording if there is one, else time to read in silence. The device never reads aloud.
 const voicePlay={audio:null}
-function voiceStop(){voicePlay.audio?.pause();voicePlay.audio=null;try{speechSynthesis.cancel()}catch{}voicePlay.end?.();voicePlay.end=null;musicLevel()}
-const localVoice=()=>{try{const a=speechSynthesis.getVoices().filter(v=>v.localService&&/^(zh|cmn)/i.test(v.lang));return a.find(v=>/TW|Hant/i.test(v.lang))||a[0]}catch{return null}}
+function voiceStop(){voicePlay.audio?.pause();voicePlay.audio=null;voicePlay.end?.();voicePlay.end=null;musicLevel()}
 function voiceSay(text,voice){voiceStop();return new Promise(done=>{const read=Math.max(3800,text.length*210);let over=false;const end=()=>{if(over)return;over=true;clearTimeout(t);if(voicePlay.end===end){voicePlay.end=null;voicePlay.audio=null}musicLevel();done()};voicePlay.end=end;let t=0
- if(tour.sound&&voice?.tts&&text){const w=voiceList().find(v=>v.name===voice.tts);if(w){const u=new SpeechSynthesisUtterance(text);u.voice=w;u.lang=w.lang;u.rate=voice.rate||.95;u.onend=end;u.onerror=()=>{if(!over)t=setTimeout(end,read)};musicLevel(true);speechSynthesis.speak(u);t=setTimeout(end,read*2+9000);return}}
  if(tour.sound&&voice?.file){const a=voicePlay.audio=new Audio(src(voice.file));a.onended=end;a.onerror=()=>{t=setTimeout(end,read)};musicLevel(true);a.play().catch(()=>{t=setTimeout(end,read)});return}
- const v=tour.sound&&text&&state.museum.reader!==false&&localVoice();if(v){const u=new SpeechSynthesisUtterance(text);u.voice=v;u.lang=v.lang;u.rate=.95;u.onend=end;u.onerror=()=>{if(!over)t=setTimeout(end,read)};musicLevel(true);speechSynthesis.speak(u);t=setTimeout(end,read*2+9000);return}
  t=setTimeout(end,text?read:1500)})}
 let music=null
 function musicPlay(on){const f=state.museum.music?.file;if(!on||!f||!tour.sound){music?.pause();return}if(!music||music.dataset.f!==f){music?.pause();music=new Audio(src(f));music.dataset.f=f;music.loop=true}musicLevel(!!voicePlay.end);music.play().catch(()=>{})}
@@ -39,4 +36,4 @@ async function tourStart(from=0,quick){
  tourStop();hallGo(-1);tourEnd()
 }
 function tourEnd(){const g=$('gate');g.hidden=false;$('museum').classList.add('gated');g.innerHTML='<h1>謝謝你來看展</h1><p></p><div class="acts"><button class="main" data-more>自己再逛逛</button><button class="ghost" data-again>重新導覽</button></div>';g.querySelector('p').textContent=state.museum.title;g.querySelector('[data-more]').onclick=()=>{g.hidden=true;$('museum').classList.remove('gated')};g.querySelector('[data-again]').onclick=()=>tourStart(0)}
-try{speechSynthesis.getVoices()}catch{}
+
