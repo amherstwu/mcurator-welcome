@@ -1,15 +1,15 @@
 // Display models brought over from WildTrace. All of them were made with AI from a text or a picture: they show a shape, they are no evidence.
-// id, name, scientific name, kind, period, million years, text, how it is shown, height in metres, group. "alive" models carry their own walk and idle.
+// id, name, scientific name, kind, period, million years, text, how it is shown, height in metres, group. "alive" models carry their own walk and idle. "weak" ones stay for exhibitions that already use them, but are no longer offered.
 'use strict'
 const wildList=[
  ['trilobite','三葉蟲','Trilobita','化石','寒武紀至二疊紀',480,'牠們在海底生活了將近三億年。眼睛的水晶體由方解石構成，是已知最早的複眼之一。','case',.42,'fossil'],
  ['ammonite','菊石','Ammonoidea','化石','泥盆紀至白堊紀',160,'殼裡隔成一間間氣室，用來調整浮力。殼面的縫合線是辨認種類的重要線索。','case',.44,'fossil'],
- ['ammonite2','深色菊石','Ammonoidea','化石','泥盆紀至白堊紀',160,'粗壯的肋條繞著殼體一圈圈排開。菊石演化快、分布廣，常用來比對地層年代。','case',.44,'fossil'],
+ ['ammonite2','圍岩裡的菊石','Ammonoidea','化石','泥盆紀至白堊紀',160,'化石常常和岩石一起出土，可以只清出看得見的一面。菊石演化快、分布廣，常用來比對地層年代。','case',.44,'fossil'],
  ['fernrock','蕨類印痕','','化石','石炭紀至今',310,'葉片壓在泥裡，留下羽狀的輪廓。蕨類在石炭紀的沼澤森林裡非常茂盛。','case',.4,'fossil'],
  ['dunkle','鄧氏魚頭甲','Dunkleosteus','化石','泥盆紀晚期',365,'牠沒有真正的牙齒，靠兩對會互相磨利的骨板咬合。身體大多是軟骨，所以留下來的多半是頭甲。','case',.55,'fossil'],
  ['dimetrodonbones','異齒龍骨架','Dimetrodon','化石','二疊紀早期',285,'背帆由延長的脊椎骨撐起。牠不是恐龍，和哺乳類的關係反而比較近。','platform',1.9,'fossil'],
  ['moschops','麝足獸頭骨','Moschops','化石','二疊紀中期',262,'頭頂的骨頭特別厚，可能用來互相頂撞。牠也是哺乳類的遠親。','case',.5,'fossil'],
- ['henodus','無齒龍','Henodus','化石','三疊紀晚期',235,'外形像烏龜，其實是另一支海生爬行動物。寬扁的嘴適合在淺水裡濾食或刮食。','case',.4,'fossil'],
+ ['henodus','無齒龍頭骨','Henodus','化石','三疊紀晚期',235,'外形像烏龜，其實是另一支海生爬行動物。寬扁的嘴適合在淺水裡濾食或刮食。','case',.4,'fossil'],
  ['mastodonsaurus','乳齒螈頭骨','Mastodonsaurus','化石','三疊紀中期',240,'三疊紀的大型兩棲類，扁平的頭骨就超過一公尺長。','case',.42,'fossil'],
  ['ichthyosaur','魚龍頭骨','Ichthyosauria','化石','三疊紀至白堊紀',185,'長長的吻部適合捕魚。有些化石保存了正在分娩的母體，證明牠們直接生下幼體。','case',.45,'fossil'],
  ['rhampho','喙嘴翼龍頭骨','Rhamphorhynchus','化石','侏羅紀晚期',150,'向前伸的尖牙交錯排列，像一把魚叉。','case',.42,'fossil'],
@@ -33,7 +33,7 @@ const wildList=[
  ['smilodon','劍齒虎頭骨','Smilodon','化石','更新世',.1,'長犬齒其實怕側向受力，比較可能在壓制獵物之後才咬向喉部。','case',.55,'fossil'],
  ['mammothskull','猛瑪象頭骨','Mammuthus','化石','更新世至全新世',.02,'最後一群猛瑪象住在北極海的弗蘭格爾島，約四千年前才消失。','platform',1.7,'fossil'],
  ['dodo','渡渡鳥頭骨','Raphus cucullatus','化石','全新世',.0004,'只住在模里西斯島。人類帶著動物登島之後，十七世紀就絕跡了。','case',.45,'fossil'],
- ['raptor','馳龍類恐龍','Dromaeosauridae','化石','白堊紀',110,'和鳥類關係很近，全身有羽毛。第二趾的大彎爪走路時會抬離地面。','platform',2.2,'alive'],
+ ['raptor','馳龍類恐龍','Dromaeosauridae','化石','白堊紀',110,'和鳥類關係很近，全身有羽毛。第二趾的大彎爪走路時會抬離地面。','platform',2.2,'alive','weak'],
  ['tri','三角龍','Triceratops','化石','白堊紀末期',67,'最後的恐龍之一，和暴龍生活在同一片土地。','platform',2,'alive'],
  ['dimetrodon','異齒龍','Dimetrodon','化石','二疊紀早期',285,'比最早的恐龍早了大約四千萬年。','platform',1.6,'alive'],
  ['dunklelive','鄧氏魚','Dunkleosteus','化石','泥盆紀晚期',365,'頭胸披著骨甲，是當時海裡的頂級獵食者。','hang',1.5,'alive'],
@@ -51,6 +51,7 @@ const wildList=[
  ['ankylo','甲龍頭骨','Ankylosaurus','化石','白堊紀晚期',67,'頭骨表面覆著骨質甲片，連眼瞼都有骨板保護。身上還有成排的骨甲和沉重的尾槌。','case',0.45,'bone'],
  ['camara','圓頂龍頭骨','Camarasaurus','化石','侏羅紀晚期',150,'北美洲侏羅紀最常見的蜥腳類之一。湯匙形的牙齒很粗壯，能處理比較硬的植物。','case',0.6,'bone'],
  ['niger','尼日龍頭骨','Nigersaurus','化石','白堊紀早期',112,'嘴巴前緣寬而平直，牙齒排成一整列，連同預備替換的超過五百顆。適合貼近地面吃矮小的植物。','case',0.5,'bone'],
+ ['psitta','鸚鵡嘴龍頭骨','Psittacosaurus','化石','白堊紀早期',123,'嘴前端像鸚鵡，用來剪斷植物。有一件化石連皮膚都留了下來，尾巴上長著一排像鬃毛的構造。','case',.5,'bone'],
  ['cryolo','冰脊龍頭骨','Cryolophosaurus','化石','侏羅紀早期',190,'化石來自南極洲。頭上的薄冠橫向生長，比較可能用來展示，而不是打鬥。','case',0.6,'bone'],
  ['lambeo','賴氏龍頭骨','Lambeosaurus','化石','白堊紀晚期',75,'頭冠裡是中空的鼻腔通道，可能讓叫聲更低沉響亮。','case',0.65,'bone'],
  ['stygi','冥河龍頭骨','Stygimoloch','化石','白堊紀晚期',67,'後腦有長長的骨刺。許多研究者認為牠其實是還沒長大的厚頭龍。','case',0.45,'bone'],
@@ -68,7 +69,7 @@ const wildList=[
  ['glypto','雕齒獸骨架','Glyptodon','化石','更新世',0.1,'犰狳的親戚，體型接近一輛小汽車。背甲由上千片骨板拼成，不能像某些犰狳那樣捲成球。','platform',1.3,'bone'],
  ['shortbear','短面熊頭骨','Arctodus','化石','更新世',0.03,'北美洲冰河時期的大型熊類。臉看起來短，主要是因為頭骨又高又寬。','case',0.5,'bone'],
  ['woollyrhino','披毛犀頭骨','Coelodonta antiquitatis','化石','更新世',0.05,'住在寒冷的草原。前角扁平，常有磨損的痕跡，可能用來撥開積雪找草吃。','case',0.65,'bone'],
-].map(([id,name,sci,kind,age,ma,story,mount,s,of])=>({id,name,sci,kind,age,ma,story,mount,s,of}))
+].map(([id,name,sci,kind,age,ma,story,mount,s,of,weak])=>({id,name,sci,kind,age,ma,story,mount,s,of,weak:!!weak}))
 // Plants and rocks for the rooms: id, name, usual height, group.
 const wildProps=[['treefern','樹蕨',3.2,'plant'],['fern','蕨叢',1.1,'plant'],['nestfern','鳥巢蕨',1,'plant'],['bamboo','竹叢',3.8,'plant'],['banyan','榕樹',4.2,'plant'],['beech','臺灣山毛櫸',4.2,'plant'],['cypress','臺灣紅檜',4.8,'plant'],['mangrove','紅樹林',3,'plant'],['silvergrass','芒草',1.6,'plant'],['reed','蘆葦',1.3,'plant'],
  ['basalt','玄武岩柱',2.2,'rock'],['limestone','石灰岩',1.3,'rock'],['mossrock','苔石',1.1,'rock'],['bedrock','沉積岩露頭',1.2,'rock'],['log','長苔的倒木',.7,'rock'],['strata','地層剖面',2.2,'rock'],['coral','珊瑚礁',.8,'sea'],['seafan','海扇',1.3,'sea'],['reefrock','礁岩',1.6,'sea'],['seagrass','海草',1,'sea']].map(([id,name,h,of])=>({id,name,h,of}))
@@ -79,6 +80,6 @@ const wildSets=[
  {id:'wings',name:'翼龍的臉',text:'同樣會飛，嘴和頭冠卻完全不同。',intro:'翼龍不是恐龍。看牠們的嘴，就能猜到牠們怎麼吃。',pics:['thalasso','dsungari','tupanda'],form:'page:strip',has:['rhampho','dsungari','tupanda','thalasso','geosternbergia']},
  {id:'ice',name:'冰河時期的巨獸',text:'不久以前，牠們還和人類活在同一片土地。',intro:'這些動物大多在最近五萬年內消失。',pics:['woollyrhino','glypto','shortbear'],form:'page:scroll',has:['glypto','woollyrhino','shortbear','smilodon','mammothskull']},
  {id:'extinct',name:'滅絕生命博物館',text:'從三葉蟲到渡渡鳥，十三段消失的生命。',intro:'地球上曾經活過的物種，絕大多數都已經消失。',pics:['trexskull','dodo','trilobite'],form:'page:strata',has:['trilobite','dunklelive','dimetrodon','henodus','ammonite','rhampho','mosa','trexskull','terrorbird','megjaw','smilodon','mammothskull','dodo']},
- {id:'dinos',name:'恐龍大廳',text:'骨架、頭骨，和正在走動的恐龍。',intro:'走進中生代，從骨頭認識恐龍。',pics:['tri','stegobones','trexskull'],form:'deep:dino',has:['raptor','stegobones','brachio','carcharo','spino','parasaur','styraco','tribones','tri','triskull','trexskull','footprint']},
+ {id:'dinos',name:'恐龍大廳',text:'骨架、頭骨，和正在走動的恐龍。',intro:'走進中生代，從骨頭認識恐龍。',pics:['tri','stegobones','trexskull'],form:'deep:dino',has:['stegobones','brachio','carcharo','spino','parasaur','styraco','tribones','tri','triskull','trexskull','footprint']},
  {id:'oceans',name:'史前海洋',text:'古生代到新生代，海裡的獵食者換了好幾輪。',intro:'三億年間，海洋的主角換了又換。',pics:['dunklelive','ichthyosaur','megjaw'],form:'page:strip',has:['trilobite','dunkle','dunklelive','ammonite','henodus','ichthyosaur','mosa','megjaw']},
  {id:'taiwan',name:'臺灣的野生動物',text:'十種住在這座島與鄰近海岸的動物。',intro:'山林、溪流與海岸，牠們和我們住在同一座島。',pics:['bear','pitta','sika'],form:'page:mag',has:['bear','sika','serow','pangolin','otter','pitta','eagle','swinhoe','spoonbill','stag']}]

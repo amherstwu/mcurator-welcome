@@ -68,10 +68,10 @@ function wallsOf(p=planNow()){const doors=doorsOf(p),out=[];for(const r of p.roo
  return out}
 // ---- the pieces
 const ratios={}
-const ratioOf=it=>it.type==='text'?.74:isWild(it)&&isSolid(it)?wildRatio(it):isSolid(it)?.9:ratios[it.still]||(it.type==='era'?4/3:.5625)
+const ratioOf=it=>it.type==='text'?({chap:1.9,mark:.42}[it.sign]||.74):isWild(it)&&isSolid(it)?wildRatio(it):isSolid(it)?.9:ratios[it.still]||(it.type==='era'?4/3:.5625)
 const mountsOf=it=>it.type==='text'?[['wall','掛牆'],['stand','立牌']]:isSolid(it)?[['case','玻璃櫃'],['plinth','展台'],['platform','大型平台'],['hang','懸吊']].sort((a,b)=>isWild(it)?(b[0]===wildOf(it.model.wild)?.mount)-(a[0]===wildOf(it.model.wild)?.mount):0):[['wall','掛牆'],['stand','立牌'],['case','玻璃櫃'],['hang','懸吊']]
 const mountOf=(it,q)=>{const a=mountsOf(it).map(m=>m[0]);return a.includes(q?.mount)?q.mount:a[0]}
-const usual=(it,m)=>it.type==='text'?1.5:it.type==='era'?2.7:isWild(it)&&isSolid(it)?wildOf(it.model.wild)?.s||.6:isSolid(it)?m==='platform'?2.4:m==='hang'?1.8:.75:m==='case'?.72:1.75
+const usual=(it,m)=>it.type==='text'?({chap:2.9,mark:2.2}[it.sign]||1.5):it.type==='era'?2.7:isWild(it)&&isSolid(it)?wildOf(it.model.wild)?.s||.6:isSolid(it)?m==='platform'?2.4:m==='hang'?1.8:.75:m==='case'?.72:1.75
 function sizeOf(it,q){const m=mountOf(it,q),s=(q?.s||usual(it,m)),r=ratioOf(it);return r>1?[s,s/r]:[s*r,s]}
 const footOf=(it,q)=>sizeOf(it,q)[0]+(it.type?0:.5)
 const freeOf=w=>{let at=-w.len/2+.45,out=[];for(const h of w.holes){if(h.u-h.w/2-.35-at>.9)out.push([at,h.u-h.w/2-.35]);at=h.u+h.w/2+.35}if(w.len/2-.45-at>.9)out.push([at,w.len/2-.45]);return out}
@@ -79,6 +79,8 @@ const onWall=(it,q)=>mountOf(it,q)==='wall'
 // Lay the pieces out in the order of the visit: along the walls clockwise, objects down the middle of each room.
 function arrange(list,only){
  // A building may say which room a piece belongs to; what it does not name goes where there is space.
+ // The permanent hall was laid out by hand; tidying up brings that back.
+ {const p=planNow(),h=p.home;if(!only&&h&&list.every(i=>h[i.id])){for(const i of list)p.put[i.id]={...h[i.id],frame:p.put[i.id]?.frame,label:p.put[i.id]?.label};return}}
  if(!only&&planNow().zones){const p=planNow(),z=i=>p.rooms.some(r=>r.id===p.zones[i.id])?p.zones[i.id]:'';for(const it of list){const o=p.put[it.id];p.put[it.id]={mount:o?.mount,s:o?.s,frame:o?.frame,label:o?.label}}
   for(const r of p.rooms){const mine=list.filter(i=>z(i)===r.id);if(mine.length)arrange(mine,r.id)}for(const it of list)if(!z(it))placeNew(it,list);return}
  const p=planNow(),rooms=only?[roomOf(only)]:p.rooms,walls=wallsOf(p),space=r=>walls.filter(w=>w.room===r&&(w.side!=='p')).flatMap(w=>freeOf(w).map(s=>({w,a:s[0],b:s[1],len:s[1]-s[0]}))),segs=new Map(rooms.map(r=>[r,space(r)])),long=r=>segs.get(r).reduce((s,x)=>s+x.len,0),all=rooms.reduce((s,r)=>s+long(r),0)||1

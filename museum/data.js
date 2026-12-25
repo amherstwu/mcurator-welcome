@@ -39,7 +39,7 @@ const labelled=[
 ].map(([n,name,story,more])=>({...structuredClone(blank),id:'i'+n,name,story,kind:'化石',own:'hold',open:true,...filmOf(n),...more}))
 const wildOf=id=>wildList.find(w=>w.id===id)
 const wildItem=(id,set,key)=>{const w=wildOf(id);return {...structuredClone(blank),id:key||'g'+Date.now().toString(36)+Math.random().toString(36).slice(2,5),name:w.name,sci:w.sci,kind:w.kind,age:w.age,...(w.ma!=null?{ma:w.ma}:{}),story:w.story,open:true,own:'model',still:'wild/'+id+'.webp',face:'model',model:{wild:id,how:'ai',name:w.name,scale:1,known:false,marks:[]},...(set?{set}:{})}}
-const officialModels=()=>[['dimetrodonbones','g1'],['ammonite','g2'],['spino','g3'],['megjaw','g4'],['raptor','g5']].map(([id,key])=>wildItem(id,'',key))
+const officialModels=()=>[['dimetrodonbones','g1'],['ammonite','g2'],['spino','g3'],['megjaw','g4'],['psitta','g5']].map(([id,key])=>wildItem(id,'',key))
 const demoSolid={...structuredClone(blank),id:'i3d',name:'3D 牙齒示範',story:'拖曳它，從每個角度看。這是由公式產生的形體，用來示範 3D 展台，不是真實標本的掃描。',kind:'其他',own:'photo',open:true,still:'tex/demo3d.jpg',hang:false,face:'model',model:{how:'demo',name:'示範形體',scale:1,known:true,marks:[]}},demoWall={id:'w1',type:'text',name:'從海底回到手上',text:'鯊魚一生不斷換牙。沉到海底、被沉積物蓋住的，才有機會變成化石。這裡的每一顆，都是有人彎下腰撿起來的。'}
 const demoEra={id:'e1',type:'era',name:'中新世',text:'巨齒鯊的時代。那時陸地上，疏林與草原正在擴張。',scene:'era-miocene',ma:14,film:'/welcome/assets/era/era-miocene.mp4',still:'/welcome/assets/era/era-miocene.jpg'}
 // North Africa has a film of its own: the general one of this age shows Triceratops and Tyrannosaurus, animals of North America.
@@ -47,6 +47,9 @@ const riverFilm={scene:'spinosaurus',film:'/welcome/assets/films/spinosaurus.mp4
 const riverWall=()=>({id:'e5',type:'era',name:'白堊紀晚期',text:riverText+'影片是示意復原，高聳的頭冠不是埃及棘龍確定的樣貌。',ma:95,...riverFilm})
 // An exhibition already kept on a device gets the right film too.
 function riverMend(o){if(!o||typeof o!=='object')return;if(o.type==='era'&&o.scene==='era-cretaceous-late'&&o.text===riverText)Object.assign(o,riverFilm,{text:riverWall().text});for(const k in o)riverMend(o[k])}
+// The walking dinosaur by the East Asian lake was one of North America, and had no feathers: a skull of Psittacosaurus, which did live there, takes its place unless its label was rewritten.
+function lakeMend(s){const g=s.items?.find(i=>i.id==='g5'&&i.model?.wild==='raptor'&&i.name===wildOf('raptor').name);if(g)Object.assign(g,wildItem('psitta','','g5'),{hang:g.hang});for(const m of [s.museum,...(s.shows||[])])for(const w of m?.walls||[])if(w.id==='t1'&&w.text==='水裡有魚和螯蝦，岸上有長羽毛的恐龍。')w.text=lakeText}
+const lakeText='水裡有魚和螯蝦，鸚鵡嘴龍在岸邊吃植物。'
 const eraWall=(id,name,scene,ma,text)=>({id,type:'era',name,text,scene,ma,film:'/welcome/assets/era/'+scene+'.mp4',still:'/welcome/assets/era/'+scene+'.jpg'}),textWall=(id,name,text)=>({id,type:'text',name,text})
 const officialBones=()=>['cryolo','torvo','camara','niger','carno','citipati','ankylo','lambeo','stygi','diplo','secodonto','estemmeno','dicyno','inostran','moschops','trexskull'].map(id=>({...wildItem(id,'','b'+id),hang:false}))
 // The official exhibition: room by room, in the order of the visit.
@@ -88,5 +91,5 @@ function reseed(){if(untouched()){state=freshState();return save()}const was={i1
  state.seed=6;save()}
 // index.html?official shows the official exhibition as published and leaves what is kept on this device alone.
 const officialOnly=new URLSearchParams(location.search).has('official')
-async function load(){if(officialOnly)return;try{const s=await kv('readonly',s=>s.get('state'));if(s?.v===1){state=s;riverMend(s.museum);riverMend(s.shows);if(s.seed!==6)reseed()}
+async function load(){if(officialOnly)return;try{const s=await kv('readonly',s=>s.get('state'));if(s?.v===1){state=s;lakeMend(s);riverMend(s.museum);riverMend(s.shows);if(s.seed!==6)reseed()}
  const need=new Set();JSON.stringify(state,(k,v)=>{if(typeof v==='string'&&v.startsWith('kv:'))need.add(v);return v});for(const u of need){const b=await kv('readonly',s=>s.get(u.slice(3)));if(b)blobURL[u]=URL.createObjectURL(b)}}catch{}}

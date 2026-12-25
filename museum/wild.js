@@ -1,6 +1,6 @@
 // The WildTrace models in this museum: loading, moving, the picker, whole exhibitions, and plants and rocks for the rooms.
 'use strict'
-const wildBy='WildTrace 展示模型，AI 生成，不是真實標本'
+const wildBy='用 Tripo 製作的展示模型，AI 生成，不是真實標本'
 let wildWait=null
 const wildLib=()=>wildWait||=Promise.all([import('./lib/three.module.min.js'),import('./lib/three-gltf.js'),import('./lib/three-skeleton.js')]).then(([T,G,S])=>({T,loader:new G.GLTFLoader(),copy:S.clone})).catch(e=>{wildWait=null;throw e})
 const wildFiles=new Map(),wildFile=id=>{if(!wildFiles.has(id))wildFiles.set(id,wildLib().then(L=>L.loader.loadAsync('wild/'+id+'.glb')).catch(e=>{wildFiles.delete(id);throw e}));return wildFiles.get(id)}
@@ -20,7 +20,9 @@ function wildShot(T,M,w,h,yaw,pitch=.16,zoom=1){
  const t=performance.now(),dt=Math.min(.1,(t-(E.last.get(M)||t))/1000);E.last.set(M,t);M.tick(dt);const v=13*Math.PI/180,hf=Math.atan(Math.tan(v)*w/h),wide=Math.hypot(M.w,M.d)/2*(M.mixer?.92:1),D=Math.max((M.h/2+wide*Math.sin(Math.abs(pitch)))/Math.tan(v),wide/Math.tan(hf))*1.06+wide*.55
  M.o.rotation.y=yaw;E.s.add(M.o);E.c.position.set(0,Math.sin(pitch)*D/zoom,Math.cos(pitch)*D/zoom);E.c.lookAt(0,0,0);E.c.near=D/zoom*.05;E.c.far=D*4;E.c.updateProjectionMatrix();E.r.render(E.s,E.c);E.s.remove(M.o);return E.r.domElement}
 // Animals turn a little to and fro, still pieces go round.
-const wildSide=M=>M.w>=M.d?.42:1.15,wildYaw=(M,t)=>M.mixer?wildSide(M)+Math.sin(t*.55)*.42:t
+// Slabs and shells show the side with the fossil.
+const wildTurn={trilobite:-1.2,footprint:-1.25,fernrock:-1.25,ammonite2:-1.2}
+const wildSide=M=>wildTurn[M.wild]??(M.w>=M.d?.42:1.15),wildYaw=(M,t)=>M.mixer?wildSide(M)+Math.sin(t*.55)*.42:t
 // A square picture of any solid piece; false until its model is there.
 function solidPaint(cv,it,t){const r=show3dGet(it);if(!r.M)return false;show3d.square=true;show3dDraw(r.M,t);show3d.square=false;const c=cv.getContext('2d'),o=show3d.out;c.clearRect(0,0,cv.width,cv.height);r.M.wild?c.drawImage(o,0,0,cv.width,cv.height):c.drawImage(o,0,123,594,594,0,0,cv.width,cv.height);return true}
 // ---- in the hand: turn it, come nearer, let it walk
@@ -45,7 +47,7 @@ let wildTab='set'
 const wildPic=(id,n)=>'<img alt="" loading="lazy" src="wild/'+id+'.webp"><b>'+esc(n)+'</b>'
 function wildPick(){
  openForm('WildTrace 模型庫','<p class="small">全部是展示模型，多數由 AI 生成，用來呈現外形，不是真實標本，也不能量測。</p><div class="chips formTabs">'+wildGroups.map(([k,n])=>'<button type="button" data-k="'+k+'">'+n+'</button>').join('')+'</div><div data-of="set" class="wSets">'+wildSets.map(s=>'<button type="button" data-set="'+s.id+'"><span class="wTrio">'+s.pics.map(p=>'<img alt="" loading="lazy" src="wild/'+p+'.webp">').join('')+'</span><b>'+s.name+'</b><span>'+s.text+'</span></button>').join('')+'</div>'
-  +wildGroups.slice(1).map(([g])=>'<div data-of="'+g+'" class="choose wChoose">'+wildList.filter(w=>w.of===g).map(w=>'<label><input type="checkbox" name="w" value="'+w.id+'">'+wildPic(w.id,w.name)+'<small>'+esc(w.age)+'</small></label>').join('')+'</div>').join(''),'放進展廳',d=>{const ids=[].concat(d.w||[]);if(ids.length)wildAdd(ids)},'wide wildForm')
+  +wildGroups.slice(1).map(([g])=>'<div data-of="'+g+'" class="choose wChoose">'+wildList.filter(w=>w.of===g&&!w.weak).map(w=>'<label><input type="checkbox" name="w" value="'+w.id+'">'+wildPic(w.id,w.name)+'<small>'+esc(w.age)+'</small></label>').join('')+'</div>').join(''),'放進展廳',d=>{const ids=[].concat(d.w||[]);if(ids.length)wildAdd(ids)},'wide wildForm')
  const f=$('form'),tabs=()=>{f.querySelectorAll('[data-k]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.k===wildTab)));f.querySelectorAll('[data-of]').forEach(e=>e.hidden=e.dataset.of!==wildTab);f.querySelector('.acts').hidden=wildTab==='set'},n=()=>f.querySelector('.main').textContent='放進展廳'+(f.querySelectorAll(':checked').length?'（'+f.querySelectorAll(':checked').length+'）':'');tabs()
  f.querySelectorAll('[data-k]').forEach(b=>b.onclick=()=>{wildTab=b.dataset.k;tabs()});f.querySelectorAll('[type=checkbox]').forEach(c=>c.onchange=n);f.querySelectorAll('[data-set]').forEach(b=>b.onclick=()=>wildSetOpen(wildSets.find(s=>s.id===b.dataset.set)))}
 function wildAdd(ids,set){const a=allPieces(),add=ids.map(id=>wildItem(id,set));state.items.push(...add);keepOrder([...a,...add]);save();museumDraw();say('已加入 '+add.length+' 件模型');return add}

@@ -29,7 +29,7 @@ async function tourStart(from=0,quick){
  tour.entered=true;tour.on=true;tour.hold=false;const id=++tour.run,ok=()=>id===tour.run;voiceStop();hall.slow=calm?0:1;gateDraw();musicPlay(true);barDraw();const held=async()=>{while(ok()&&tour.hold)await waitFor(200)}
  await hall.wait;if(!ok())return;if(!from&&!quick){hallGo(-1,true);const m=state.museum;$('plate2').hidden=false;$('plate2').textContent=m.intro;await Promise.all([voiceSay(m.intro,m.voice),waitFor(1200)]);await held();if(!ok())return;$('plate2').hidden=true}
  for(let i=from;i<hall.list.length;i++){
-  const it=hall.list[i],q=hallPart.get(it);if(!q)return tourStop()
+  const it=hall.list[i],q=hallPart.get(it);if(tour.short!==false&&state.museum.stars?.length&&!state.museum.stars.includes(it.id))continue;if(!q)return tourStop()
   const there=hallGo(i,true);barDraw();await Promise.race([there,waitFor(14000)]);await waitFor(calm?200:300);await held();if(!ok())return
   const film=q.film&&!calm;if(film){q.m.play().catch(()=>{})}
   await Promise.all([voiceSay(sayWords(it),it.voice),film?filmOnce(q.m,id):0]);await held();if(!ok())return;if(it.back==='auto'&&backOn(it)){await backGo(it,true);if(!ok())return}await waitFor(500);if(!ok())return}
