@@ -1840,8 +1840,8 @@ body.touring #rewind .head{opacity:0}
  #tourFilm[data-at="8"]{--w:min(54vw,calc((100dvh - var(--tourH))*.26*var(--ar,1.5)));left:50%;top:calc((100dvh - var(--tourH))*.72)}
  #tourFilm[data-at=era]{--w:58%;left:8px;top:8px}#tourFilm figcaption{padding:6px 10px 8px;gap:0 8px}
 }
-@media(max-height:520px){#tourFilm[data-at="8"]{--w:min(22vw,calc((100dvh - var(--tourH) - 130px)*var(--ar,1.5)));left:49.5%;top:54%}#tourFilm{--w:min(36vw,calc((100dvh - var(--tourH) - 130px)*var(--ar,1.5)));left:63%;top:56%;font-size:13px}#tourFilm[data-at="5"]{left:66%}#tourFilm[data-at="3"]{--w:min(24vw,calc((100dvh - var(--tourH) - 130px)*var(--ar,1.5)));left:75%;top:52%}#tourFilm figcaption{padding:4px 10px 6px}#tourFilm figcaption span{display:none}
- #tourFilm a{font-size:12px}#tourFilm[data-at=era]{--w:34%;left:auto;right:8px;top:auto;bottom:8px}#tourFilm button{width:34px;height:34px}}
+@media(max-height:520px){#tourFilm[data-at="8"]{--w:min(22vw,calc((100dvh - var(--tourH) - 160px)*var(--ar,1.5)));left:49.5%;top:54%}#tourFilm{--w:min(36vw,calc((100dvh - var(--tourH) - 160px)*var(--ar,1.5)));left:63%;top:56%;font-size:12px;line-height:1.3}#tourFilm[data-at="5"]{left:66%}#tourFilm[data-at="3"]{--w:min(24vw,calc((100dvh - var(--tourH) - 160px)*var(--ar,1.5)));left:75%;top:52%}#tourFilm figcaption{padding:4px 10px 6px}
+ #tourFilm a{font-size:11.5px}#tourFilm[data-at=era]{--w:calc(100% - 12px);left:6px;top:6px;bottom:auto;display:flex;align-items:center}#tourFilm[data-at=era]>div{flex:0 0 40%}#tourFilm[data-at=era] figcaption{flex:1;min-width:0;padding-right:34px}#tourFilm button{width:34px;height:34px}}
 
 #tour .tNow b{overflow-wrap:anywhere;hyphens:auto}</style>
 </head>
@@ -5674,7 +5674,7 @@ function cladeLayout(){
  if(key===cladeKey)return;cladeKey=key
  const svg=box.firstChild,ranks=[...box.querySelectorAll('.rank')],tips=[...box.querySelectorAll('.tip')],set=(e,d)=>e.setAttribute('d',d),at=(e,x,y)=>{e.setAttribute('cx',x);e.setAttribute('cy',y)}
  const yJoin=document.querySelector('#front .fields').getBoundingClientRect().top,jr=$('journal').getBoundingClientRect(),dial=$('dial').getBoundingClientRect()
- svg.setAttribute('viewBox','0 0 '+W+' '+H)
+ // No viewBox: branches and names share page pixels, also when the tour bar makes H shorter than the window.
  const [trunk,across,out]=svg.querySelectorAll('.trunk:not(.out),.across,.out'),twigs=[...svg.querySelectorAll('.own:not(circle),.kin')],joints=[...svg.querySelectorAll('.joint')],buds=[...svg.querySelectorAll('.bud')]
  // Left: the ranks sit on the trunk, which bends down and into the passport.
  const x0=card.left-46,top=card.top+20,over=x0-Math.max(0,...ranks.map(r=>r.offsetWidth))-22<jr.right,gap=Math.min(46,(yJoin-top-60)/Math.max(1,ranks.length),over?(jr.top-top-30)/Math.max(1,ranks.length-.65):99),yOf=i=>top+gap*(i+.35),xOf=y=>x0+7*Math.sin((y-top)/62)
@@ -7380,24 +7380,48 @@ const tourFilms={
  3:[['horseshoe-shore',6.6,13,14,"A relative: the American horseshoe crab","Fire Island National Seashore, USA","US National Park Service",'https://archive.org/details/nps-video-fiis-horseshoe-crabs-and-citizen-science-on-fire-island-82488a'],
   ['horseshoe-turn',9.3,27,29,"A relative: the American horseshoe crab","Turning one the right way up","US Fish and Wildlife Service",'https://commons.wikimedia.org/wiki/File:Flipping_Horseshoe_Crabs_(43194752962).webm']],
  4:[['horseshoe-turn',9.3,8,10,"A living arthropod: Atlantic horseshoe crab","Turning one the right way up","US Fish and Wildlife Service",'https://commons.wikimedia.org/wiki/File:Flipping_Horseshoe_Crabs_(43194752962).webm']],
+ 5:[['kootenay',12,12,14,"The Canadian Rockies region today: Kootenay Lake","Photo from the ISS, 2024; not the Burgess Shale",'NASA','https://images.nasa.gov/details/iss071e007896']],
  6:[['thresher',13,10,12,"A living shark: pelagic thresher","Cebu, Philippines, 2012",'Bo Mancao','https://commons.wikimedia.org/wiki/File:Pelagic_thresher_shark_(Alopias_pelagicus).webm',1]],
+ 7:[['peru-coast',12,11,14,"The southern coast of Peru today","Photo from the ISS, 2026; not the find site",'NASA','https://images.nasa.gov/details/iss074e0315662']],
  8:[['deep-crab',12.8,11,14,"Another deep-sea animal: a king crab","Off the southeastern United States, 2018",'NOAA','https://commons.wikimedia.org/wiki/File:King_crab_eating_a_brittle_star.webm']],
  9:[['glacier',8.6,21,23,"A glacier meets the sea today","Alaska, United States, not Norway","US National Park Service",'https://archive.org/details/nps-video-wrst-crown-of-the-continent---wrangell-st-elias']],
  10:[['monarch',13,8,10,"Same family, another species: monarch","Ontario, Canada, 2013",'Truem','https://commons.wikimedia.org/wiki/File:Monarch_butterfly_1.webm',1]],
  11:[['majunga-tooth',8.8,4,6,"This tooth and its label","The specimen in its case",'MCurator','',2],
   ['bombetoka-bay',12.6,11,14,"Near the locality today: Bombetoka Bay","Photograph from the Space Station, 2024, south at the top",'NASA','https://images.nasa.gov/details/iss071e218069']],
  12:[['stag-fight',12.9,11,13,"Another species of the family: European stag beetle","Two males wrestling, 2019",'Nicolai Urbaniak','https://commons.wikimedia.org/wiki/File:Lucanus_Cervus_fighting.webm',1]],
+ 13:[['taiwan-south',12,12,14,"Southern Taiwan","Photo from Gemini 10, 1966; not the find site",'NASA','https://images.nasa.gov/details/s66-45868']],
  14:[['thresher',13,10,12,"A living shark: pelagic thresher","Cebu, Philippines, 2012",'Bo Mancao','https://commons.wikimedia.org/wiki/File:Pelagic_thresher_shark_(Alopias_pelagicus).webm',1],
   ['cape-lookout',14,12,14,"The North Carolina coast today: Cape Lookout","Photo from the Space Station, 2019, not the find spot",'NASA','https://images.nasa.gov/details/iss059e038323'],
   ['certificate',9,14,15,"This tooth's certificate","Found while diving, no restoration",'MCurator','',2]],
- 15:[['own-8693',6.8,4,6,...tourOwnFilm],['own-8693-back',6.2,15,17,"The label on the back","Filmed by the holder",'MCurator','',2]],
- 16:[['own-8978',8.8,4,7,...tourOwnFilm]],
- 17:[['own-8977',12,4,7,...tourOwnFilm]],
+ 15:[['own-8693',6.8,4,6,...tourOwnFilm],['squid',8,9,11,"A living cephalopod: a squid","Off Puerto Rico, 800 metres down, 2015",'NOAA','https://archive.org/details/noaa-oe-video-video-shorts-ex1502-squid-d2'],
+  ['own-8693-back',6.2,15,17,"The label on the back","Filmed by the holder",'MCurator','',2]],
+ 16:[['own-8978',8.8,4,7,...tourOwnFilm],
+  ['cricket',3.6,9,11,"A living member of the same order: a cricket","One that has lost a hind leg, 2017",'Packer1028','https://commons.wikimedia.org/wiki/File:Cricket_missing_a_hind_leg.webm',1],
+  ['erenhot',12,11,13,"Inner Mongolia today: Erenhot in winter","Photo from the ISS, 2025; not the find site",'NASA','https://images.nasa.gov/details/iss074e0000788']],
+ 17:[['own-8977',12,4,7,...tourOwnFilm],
+  ['crayfish',13,8,11,"A living relative: Australian red claw crayfish","Eating potato in an aquarium, 2018",'5snake5','https://commons.wikimedia.org/wiki/File:Cherax_quadricarinatus_%26_potato.ogv',1]],
  18:[['own-8688',6.7,4,7,...tourOwnFilm],['morocco',9,12,14,"Morocco today: mountains at the edge of the Sahara","Photograph from the Space Station, 2020, not the find spot",'NASA','https://images.nasa.gov/details/iss063e002389']],
- 19:[['own-8687',7.4,4,6,...tourOwnFilm]],
+ 19:[['own-8687',7.4,4,6,...tourOwnFilm],
+  ['alligator',7,9,11,"A living crocodilian: American alligator","Everglades National Park, USA, 2021","US National Park Service",'https://archive.org/details/nps-video-ever-a-mother-alligator-helps-hatchlings-emerge-from-their-nest'],
+  ['morocco',9,11,13,"Morocco today: mountains at the edge of the Sahara","Photograph from the Space Station, 2020, not the find spot",'NASA','https://images.nasa.gov/details/iss063e002389']],
  20:[['own-8686',5.6,4,6,...tourOwnFilm],['badlands',6,13,14,"Where the White River Group is exposed: Badlands National Park","South Dakota, USA, not necessarily where this one was found","US National Park Service",'https://archive.org/details/nps-video-badl-part-one-how-did-the-badlands-form']],
- 21:[['own-1784',10.7,4,7,...tourOwnFilm]],
- 22:[['own-8976',11,4,6,...tourOwnFilm]]}
+ 21:[['own-1784',10.7,4,7,...tourOwnFilm],
+  ['alligator-nest',7,22,24,"The nest of a living animal: American alligator","Everglades, USA, 2021; not the animal that laid this egg","US National Park Service",'https://archive.org/details/nps-video-ever-a-mother-alligator-helps-hatchlings-emerge-from-their-nest']],
+ 22:[['own-8976',11,4,6,...tourOwnFilm],
+  ['field-data',12,15,17,"How another fossil quarry keeps records","Fossil Butte National Monument, USA; measuring a fossil fish","US National Park Service",'https://archive.org/details/nps-video-fobu-collection-and-preparation-of-a-fossil-fish']],
+ 23:[['simpson',12,11,13,"Dunes of inland Australia: the Simpson Desert region","Photo from the Space Shuttle, 1991; not the find site",'NASA','https://images.nasa.gov/details/s44-81-055']],
+ 24:[['malacca',12,11,13,"Southern Thailand and Malaysia at night","Photo from the ISS, 2024; the Malacca Strait is at the top",'NASA','https://images.nasa.gov/details/iss071e604388']],
+ 25:[['box-turtle',14.3,8,10,"Another turtle with a hinged shell: eastern box turtle","USA, 2014","US Fish and Wildlife Service",'https://commons.wikimedia.org/wiki/File:Eastern_Box_Turtle_(Terrapene_carolina_carolina).webm'],
+  ['okinawa',12,11,13,"Okinawa Island in the Ryukyus","Photo from the Space Shuttle, 1991; not the find site",'NASA','https://images.nasa.gov/details/s43-608-045']],
+ 26:[['makran',12,10,12,"Pakistan today: the Makran mountains and coast","Photo from the Space Shuttle, 1984; not the find site",'NASA','https://images.nasa.gov/details/41g-120-040'],
+  ['leopard-gecko',12.5,22,24,"A captive leopard gecko shedding its skin","2009; not the animal in this record",'Unibrow1994','https://commons.wikimedia.org/wiki/File:Leopard_Gecko_Shedding_Skin.ogv']],
+ 27:[['belted-kingfisher',8.3,8,9,"Another species of the same genus: belted kingfisher","USA, a female, 2014","US Fish and Wildlife Service",'https://commons.wikimedia.org/wiki/File:Belted_Kingfisher_(female)_(Ceryle_alcyon).webm'],
+  ['hokkaido',12,9,11,"The north coast of Hokkaido and sea ice in winter","Satellite image, 2009; not the find site",'NASA','https://images.nasa.gov/details/PIA12056']],
+ 28:[['sunshine-coast',12,10,12,"Eastern Australia today: the Sunshine Coast","Photo from the ISS, 2023; not the find site",'NASA','https://images.nasa.gov/details/iss069e031173']],
+ 29:[['angkor',12,10,12,"Angkor Wat a hundred years ago","1921",'Léon Busy','https://commons.wikimedia.org/wiki/File:Le_temple_d%27Angkor_Vat_-_AI12961.webm',1],
+  ['chorus-frog',14,22,24,"A different frog calling: chorus frog","Yellowstone National Park, USA","US National Park Service",'https://archive.org/details/nps-video-yell-chorus-frog']],
+ 30:[['new-caledonia',12,9,11,"The northern tip of New Caledonia and its lagoon","Satellite image, 2001; not the find site",'NASA','https://images.nasa.gov/details/GSFC_20171208_Archive_e001883']],
+ 31:[['morocco-coast',12,11,13,"Morocco's Atlantic coast today: clouds over the sea","Photograph from the Space Station, 2024, not the find spot",'NASA','https://images.nasa.gov/details/iss071e414090']]}
 const voice={on:false,k:-1,line:-1,sound:true,done:false,move:null,seen:null}
 const voiceNext=()=>{let k=-1;try{k=+(localStorage.getItem('MC_TOUR')??-1)}catch{}return((Number.isInteger(k)?k:-1)+1)%tourPlan.length}
 function voiceBuild(){
