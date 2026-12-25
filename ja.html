@@ -1770,6 +1770,7 @@ header{pointer-events:none}header>*{pointer-events:auto}
 #story .sSay p{font:500 clamp(18px,2.6cqw,30px)/1.32 Georgia,serif;text-wrap:balance}#story .sSay p+p{margin-top:8px;font:400 clamp(14px,1.55cqw,18px)/1.6 "Segoe UI","Microsoft JhengHei","PingFang TC",sans-serif;color:#e8e4da}
 #story .sBar{position:absolute;left:clamp(10px,2.4cqw,28px);right:clamp(10px,2.4cqw,28px);bottom:clamp(4px,1cqw,12px);display:flex;align-items:center;gap:14px}
 #story .sBar>button{flex:none;width:48px;height:48px;border-radius:50%;background:#ffffff1f;display:grid;place-items:center}#story .sBar>button:hover{background:#ffffff3a}
+#story .sBar>[data-a=voice]{width:auto;min-width:48px;padding:0 12px;border-radius:24px;font-size:13.5px;font-weight:600;white-space:nowrap}#story .sSay p:lang(ja){font-family:"Yu Mincho","Hiragino Mincho ProN","Noto Serif JP",Georgia,serif;font-size:clamp(17px,2.35cqw,27px)}#story .sSay p+p:lang(ja){font-family:inherit}#story .sSay p:empty{display:none}
 #story .sBar svg{width:23px;fill:none;stroke:#fff;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
 #story .sBar ol{flex:1;display:flex;gap:6px;min-width:0}#story .sBar li{flex:1;min-width:0}#story .sBar li button{display:block;width:100%;padding:15px 0 6px;text-align:left}
 #story .sBar li i{display:block;height:4px;border-radius:2px;background:#ffffff40;overflow:hidden}#story .sBar li i:after{content:'';display:block;height:100%;background:#ffdc98;transform:scaleX(var(--p,0));transform-origin:0 0;transition:transform .8s}
@@ -5185,7 +5186,9 @@ let tunnelAt=0,tunnelTo=0,tunnelLean=0,tunnelLeanTo=0
 const filmMore={'era-cretaceous-late':[['era-cretaceous-late-2']],
  'era-triassic-early':[['era-triassic-early-2',"大量絶滅のあと、アンモノイドが再び海を満たす"]],
  'era-triassic-late':[['era-triassic-late-2',"約2億3300万年前の多雨の時代、恐竜が広がり始める"]],
- 'era-cretaceous-late-sea':[['era-cretaceous-late-sea-2',"車輪ほどもある巨大なアンモナイト"]]}
+ 'era-cretaceous-late-sea':[['era-cretaceous-late-sea-2',"車輪ほどもある巨大なアンモナイト"]],
+ 'era-pleistocene':[['era-pleistocene-2',"氷河時代、寒冷な大草原で草を食べるマンモス"]],
+ 'era-holocene':[['era-holocene-2',"約4,000年前、最後のマンモスはまだウランゲリ島にいた"]]}
 const deepFrames=(()=>{
  const span=.003;let list=eraFrames.map((f,k)=>({a:f[0],b:eraFrames[k+1]?.[0]??0,name:f[1],note:f[2],file:f[3],from:f[0],more:filmMore[f[3]]}))
  // The one scene before the Cambrian; the main globe's own era list starts at the Cambrian.
@@ -6531,7 +6534,7 @@ const storyOwn=[
 "一本の歯。およそ9700万年前のもの。",
 "縁をよく見てみよう。",
 "ステーキナイフのような刃はない。",
-"円錐形で、細かい稜があり、鋸歯はほとんどない。",
+"円錐形で、細かい筋があり、ギザギザはほとんどない。",
 "切るための歯ではない。",
 "くわえて離さないための歯だ。",
 "では、何をくわえていたのか。",
@@ -6542,7 +6545,7 @@ const storyOwn=[
 "水を呼び戻そう。",
 "かつてこの地には、広大な河川系が広がっていた。",
 "巨大な魚が泳いでいた。",
-"吻にのこぎりを持つ魚もいた。",
+"口先にのこぎりを持つ魚もいた。",
 "ワニの仲間が岸辺で待ち構えていた。",
 "空を飛ぶ爬虫類が横切っていった。",
 "陸を歩いていたのはカルカロドントサウルス。全長8メートルを超える捕食者だ。",
@@ -6591,7 +6594,7 @@ const storyOwn=[
 "男は彼らを砂漠へ、骨が埋まっていた場所へと案内した。",
 "スピノサウルスは、再び見つかった。",
 "だが、見つかっても謎は終わらなかった。",
-"2020年、チームは尾を発表した。高く平たく、まるで櫂のようだった。",
+"2020年、チームは尾を発表した。高く平たく、まるでオールのようだった。",
 "泳ぐ恐竜だったのだろうか。",
 "そうだと言う科学者もいる。",
 "骨は、水に潜る動物のように緻密だった。",
@@ -6727,7 +6730,7 @@ own:[
 "モササウルス類は、今のトカゲやヘビと同じ大きなグループに属します。",
 "その祖先は、陸を歩いていました。",
 "脚は、ひれになりました。",
-"体は、10メートルを超えるまでに伸びました。",
+"体は、10メートルを超えるほどになりました。",
 "その後、ヨルダンの化石に、尾の輪郭が残っていました。",
 "先端にはひれがあり、サメの尾を逆さにしたような形でした。",
 "最初に有名になった頭骨は、18世紀、マーストリヒト近くの採石場から出てきました。",
@@ -6741,15 +6744,15 @@ own:[
 "突き刺すための歯。",
 "そしてグロビデンスの歯は、貝殻を石のようにかみ砕くためのもの。",
 "ひとつの仲間が、海全体を分け合っていました。",
-"でも、巨大な生き物は彼らだけだったのでしょうか。",
+"でも、巨大なのは彼らだけでしょうか。",
 "2026年、同じ時代の巨大なタコが発表されました。化石は日本とカナダのものです。",
 "残っていたのは、顎だけ。",
 "欠けてすり減っていました。殻を、おそらく骨までも、かみ砕いていたからです。",
 "最大の種は、ナナイモテウティス・ハガルティ。",
 "ある推定では、19メートルに達しました。",
-"ただし、すべての科学者が同意しているわけではありません。",
-"モササウルス類を、その腕に抱えたことはあったのでしょうか。",
-"それを示す化石は、ひとつもありません。",
+"異論を唱える科学者もいます。",
+"その腕は、モササウルス類を捕らえたでしょうか。",
+"それを示す化石は、ありません。",
 "想像するしかないのです。",
 "そして6600万年前、小惑星が衝突しました。",
 "恐竜は、陸から姿を消しました。",
@@ -6860,7 +6863,7 @@ own:[
 "だが琥珀は、やわらかいものを覚えている。",
 "2015年、ひとりの科学者がミャンマーの琥珀市場を歩いていた。",
 "植物として売られていた一粒を見つけた。",
-"それは植物ではなかった。",
+"植物ではなかった。",
 "中には、羽毛に覆われた八つの小さな骨があった。",
 "若い恐竜の尾だった。",
 "羽毛は、上側が褐色で、下側は淡い色だった。",
@@ -6890,7 +6893,7 @@ own:[
 "一本の線。",
 "一本の枝。",
 "髪の毛ほど細い、ひとすじ。",
-"それが誰のものだったのか、はっきりとは分からないままかもしれない。",
+"誰のものだったのか、分からないままかもしれない。",
 "だが、もう存在しない森で、ほんの一瞬、何かがここを通り過ぎた。",
 "そして木は、覚えていた。"],
 notes:[
@@ -7044,7 +7047,7 @@ own:[
 "両者が出会うことはありませんでした。間には2億年以上の隔たりがあります。",
 "このふたつの仲間は、動物の歴史に起きた大災害のほとんどすべてに遭遇しました。",
 "何度も何度も、乗り越えてきました。",
-"乗り越えられなくなる、その時まで。",
+"最後の、その時まで。",
 "これは、世界が終わりかけた日々の物語。",
 "そして、残されたものの物語です。",
 "どちらもまだいなかった時代から始めましょう。",
@@ -7077,14 +7080,14 @@ own:[
 "深い水は酸素を失い、取り戻し、また失いました。",
 "陸では森が広がっていました。その根も、海を息苦しくさせた一因かもしれません。",
 "大きな礁は崩壊し、最後の一撃で、鎧の魚も姿を消しました。",
-"三葉虫のうち、残ったのはたったひとつの目だけ。",
-"この小さな三葉虫は、その目に属していました。",
+"残った三葉虫は、ひとつの大きなグループだけ。",
+"この小さな三葉虫も、その一員でした。",
 "アンモナイトの仲間も、わずかな系統だけが続きました。",
 "生命は陸に上がり、そこにとどまりました。",
 "大森林が興っては衰え、その跡を奇妙な巨獣が歩きました。",
 "そして約2億6000万年前、今の中国の一部を溶岩が覆いました。",
 "礁は死に、陸では巨獣のひとつのグループが丸ごと消えました。",
-"どれほどの規模だったのか、科学者の議論は続いています。",
+"その規模は、今も議論されています。",
 "振り返れば、それは警告のようにも見えます。",
 "2億5200万年前、シベリアが裂けました。",
 "ひとつの火山ではありません。火の国でした。",
@@ -7113,13 +7116,13 @@ own:[
 "いつか大西洋になる場所で、大地が火を噴きました。",
 "すべての種の約4分の3が失われました。",
 "ワニの大きな親戚たちは倒れました。恐竜は倒れませんでした。",
-"彼らの時代は、ほかの誰かの終わりから始まったのです。",
+"彼らの時代は、誰かの終わりから始まったのです。",
 "そしてまたしても、少数のアンモナイトの仲間がすり抜けました。",
 "1億3500万年の間、恐竜は大地を揺らしました。",
 "海では、アンモナイトが車輪ほどの大きさに、さらにそれ以上に育ちました。",
 "この標本には、今も殻の色が残っています。",
-"ほかにも危機はありました。彼らはそのすべてを乗り越えました。",
-"そして、いつもと変わらない朝が来ました。",
+"ほかの危機も、彼らは乗り越えました。",
+"そして、いつもと同じ朝が来ました。",
 "6600万年前、直径約10キロの岩がメキシコの海岸に衝突しました。",
 "空は燃え、海はせり上がり、そして光が消えました。",
 "塵とすすが太陽を覆いました。数か月、あるいは2年近く、植物は育つことができませんでした。",
@@ -7132,12 +7135,12 @@ own:[
 "なぜなのか、科学者の議論は続いています。",
 "小さなものが、闇の中から出てきました。毛に覆われていました。",
 "哺乳類は、世界の空いた部屋を埋めていきました。",
-"彼らもまた、安全ではありませんでした。",
+"でも、安全ではありません。",
 "3400万年前、氷が南極を覆い、ヨーロッパとアフリカの多くの哺乳類が失われました。",
 "そして、ほんの昨日のような時に、巨獣たちが去りました。",
-"これはケナガマンモスの歯です。",
+"これは、マンモスの歯です。",
 "最後の群れは、孤島で死に絶えました。わずか4000年前のことです。",
-"そのとき、ピラミッドはすでに建っていました。",
+"ピラミッドは、もう建っていました。",
 "気候の変化も一因でした。多くの場所では、私たちもそうでした。",
 "これはフクロオオカミ。1935年に撮影されました。",
 "知られている最後の一頭は、翌年に死にました。",
@@ -7145,7 +7148,7 @@ own:[
 "これを、第六の絶滅と呼ぶ人もいます。",
 "一般的な基準では、五大絶滅はそれぞれ、すべての種の約4分の3以上を奪いました。私たちはまだ、そこまで失っていません。まだ。",
 "この物語のほかの災害はすべて、終わってからずっと後に、石に記されました。",
-"この一度は、今も書かれている途中です。",
+"今回は、まだ書かれている途中です。",
 "そして初めて、地球上の誰かが、それまでの記録を読むことができます。",
 "小さな石がふたつ。",
 "ひとつの系統は火の中で終わり、ひとつは闇の中で終わりました。",
@@ -7239,6 +7242,118 @@ caps:[
 [552.8,555.6,19,"現在","left:3%;right:auto;text-align:left;color:#ffe8be;font-size:max(13px,1.75cqw)"],
 [604.44,616.83,47,["標本　MCurator 収蔵、実写。四放サンゴは標本写真から立体的な陰影を作成","溶岩　USGS。溶岩・雨・洪水・波　米国国立公園局（パブリックドメイン）","サンゴの白化　NOAA Fisheries","フクロオオカミ　1935年、オーストラリア国立フィルム＆サウンドアーカイブ（パブリックドメイン）","朝霧と鳥　Jeffrey Beach ／ Beachfront B-Roll、Internet Archive（CC BY 3.0）","復元映像はAIで制作","主な参考文献　Evans 2022、Myrow 2024、Dal Corso 2020、Senel 2023、Barnosky 2011"],"left:4%;right:4%;font-size:max(9px,1.5cqw);line-height:1.45"]]}
 
+// Made by tools/story-films/homepage.py. Times are seconds of assets/films/mammoth-story.mp4.
+const storyMammoth={file:"mammoth-story",length:237.0,chapters:[["One Tooth","一本の歯",0],["The Millstone","石臼",36.43],["Six Sets","六組の歯",54.66],["The Great Grassland","大草原",96.99],["The Island","あの島",144.26],["The Last Set","最後の一組",201.63]],
+/*as-is*/en:[
+[2.71,5.69,"This is not a stone. It is a tooth."],
+[5.89,9.72,"One single tooth, from the jaw of a mammoth."],
+[10.08,14.23,"It was found in Heilongjiang, in the northeast of China."],
+[14.67,21.97,"Look at the ridges. Each one is a plate of enamel, one of the hardest things a body can make."],
+[22.38,29.53,"Between the plates, the tooth is softer. So it wore away unevenly, and it stayed rough."],
+[29.88,33.04,"It was a millstone that sharpened itself."],
+[36.83,46.22,"It had to be. Grass is hard on teeth. It carries tiny grains of silica, and the dust of the open plain."],
+[46.56,50.5,"And a mammoth had to eat for most of its waking day."],
+[50.77,53.78,"So nature gave it a strange gift."],
+[55.06,60.79,"Our second teeth come up from below. An elephant's teeth come from behind."],
+[61.19,68.89,"Each new tooth forms at the back of the jaw, and slowly moves forward, pushing the old one out."],
+[69.14,74.23,"One set. Then another. Six, in a whole lifetime."],
+[74.6,79.36,"The first are tiny. The last are the largest of all."],
+[79.58,82.57,"And after the sixth, nothing comes."],
+[82.86,90.61,"When the last teeth of an old elephant wear smooth, it can stand in a field of grass, and starve."],
+[90.99,95.91,"It was the same for the mammoth. Its life was measured in teeth."],
+[97.39,100.84,"Once, there was grass enough for all of them."],
+[101.03,110.42,"In the ice age, a cold, dry plain ran from Spain, across Asia, and all the way to northwestern Canada."],
+[110.88,114.03,"Scientists call it the mammoth steppe."],
+[114.56,122.0,"Then the world grew warmer, and wetter. Snow and rain fell where the air had been dry."],
+[122.3,125.89,"Marsh and forest spread over the grass."],
+[126.06,129.72,"And there were people, with spears, and with fire."],
+[130.12,135.63,"How much was the climate, and how much was us, is still argued today."],
+[136.09,142.82,"In China, the best dates we have say the mammoths were gone before the ice age ended."],
+[144.66,147.08,"But the story did not end there."],
+[147.21,156.41,"Ten thousand years ago, the rising sea cut off a piece of Siberia, and made it an island. Wrangel Island."],
+[156.77,162.7,"A few mammoths were left on it. Their genes suggest eight, or even fewer."],
+[163.0,167.1,"Eight became two hundred. Perhaps three hundred."],
+[167.4,170.71,"They lived there for six thousand years."],
+[170.79,178.66,"In Egypt, the great pyramids were built. And in the far north, mammoths were still walking through the snow."],
+[180.24,185.93,"Then, about four thousand years ago, quite suddenly, they were gone."],
+[186.34,190.66,"No one knows why. A sickness. A storm. One bad winter."],
+[190.8,200.12,"The oldest signs of people on the island come later, about four hundred years too late to meet them."],
+[202.03,204.35,"So we come back to this tooth."],
+[204.68,210.66,"We cannot say which of the six it was. We do not know if it was the last."],
+[211.02,218.18,"But something chewed with it, day after day, on a plain that is no longer there."],
+[218.27,221.55,"The grass is gone. The herd is gone."],
+[221.9,224.79,"The marks of the meal are still here."]]/*end*/,
+own:[
+"これは石ではありません。歯です。",
+"マンモスのあごにあった、たった一本の歯。",
+"中国東北部、黒竜江省で見つかりました。",
+"この畝をご覧ください。一枚一枚がエナメル質の板。体が作るもののなかで、とりわけ硬い素材です。",
+"板と板のあいだは、少しやわらかい。だから均等には減らず、いつもざらざらしていました。",
+"みずから刃を立てる、石臼でした。",
+"そうでなければならなかったのです。草は歯を傷めます。細かなシリカの粒と、平原の砂ぼこりを含んでいるからです。",
+"しかもマンモスは、起きている時間のほとんどを、食べることに使いました。",
+"そこで自然は、不思議な贈り物をしました。",
+"私たちの永久歯は、下から生えてきます。ゾウの歯は、後ろから来ます。",
+"新しい歯はあごの奥で作られ、ゆっくり前へ進み、古い歯を押し出します。",
+"一組。そしてまた一組。一生に、六組。",
+"最初の歯は、ごく小さなもの。最後の歯が、いちばん大きい。",
+"六組目のあとには、何も来ません。",
+"老いたゾウの最後の歯がすり減ると、草原のまん中に立ったまま、飢えることがあります。",
+"マンモスも同じでした。その一生は、歯で数えられていたのです。",
+"かつて、草はすべての群れに足りていました。",
+"氷河時代、寒く乾いた平原が、スペインからアジアを越え、カナダの北西部まで続いていました。",
+"科学者はそれを、マンモス・ステップと呼びます。",
+"やがて世界は暖かく、湿っていきました。乾いていた土地に、雪と雨が降りました。",
+"湿地と森が、草原をのみ込んでいきました。",
+"そして人間がいました。槍と、火を持って。",
+"どこまでが気候で、どこまでが私たちなのか。今も議論が続いています。",
+"中国では、信頼できる年代を見るかぎり、氷河時代が終わる前に姿を消したようです。",
+"けれど、物語はそこで終わりませんでした。",
+"一万年前、海面が上がり、シベリアの一角を切り離して島にしました。ウランゲリ島です。",
+"そこに、わずかなマンモスが残されました。遺伝子が示すのは、八頭か、それ以下。",
+"八頭は、二百頭になりました。三百頭だったかもしれません。",
+"彼らはそこで、六千年を生きました。",
+"エジプトでは大ピラミッドが築かれました。そのとき北の果てでは、マンモスがまだ雪の中を歩いていたのです。",
+"そしておよそ四千年前、突然、姿を消しました。",
+"理由は分かりません。病か。嵐か。たった一度の厳しい冬か。",
+"島に人間が来た最古の跡は、それより約四百年あと。出会うには、遅すぎました。",
+"もう一度、この歯に戻りましょう。",
+"六組のうちのどれなのか、言うことはできません。最後の歯だったのかも、分かりません。",
+"それでも、何かがこの歯で噛んでいました。来る日も来る日も、もう存在しない平原で。",
+"草は消えました。群れも消えました。",
+"食べた跡だけが、今もここにあります。"],
+notes:[
+[0.0,10.0,"マンモスの臼歯　中国・黒竜江省　MCurator 収蔵"],
+[10.0,14.6,"イメージ地図"],
+[14.6,32.9,"マンモスの臼歯　中国・黒竜江省　MCurator 収蔵"],
+[36.6,50.5,"再現イメージ"],
+[50.5,54.8,"マンモスの臼歯　中国・黒竜江省　MCurator 収蔵"],
+[54.8,82.6,"イメージアニメーション"],
+[82.6,90.8,"再現イメージ"],
+[90.8,97.15,"マンモスの臼歯　中国・黒竜江省　MCurator 収蔵"],
+[97.15,100.8,"再現イメージ"],
+[100.8,114.3,"イメージ地図"],
+[114.3,135.9,"再現イメージ"],
+[135.9,144.4,"マンモスの臼歯　中国・黒竜江省　MCurator 収蔵"],
+[144.4,147.1,"再現イメージ"],
+[147.1,167.3,"イメージ地図"],
+[167.3,170.6,"再現イメージ"],
+[170.6,176.1,"イメージ地図"],
+[176.1,201.85,"再現イメージ"],
+[201.85,218.1,"マンモスの臼歯　中国・黒竜江省　MCurator 収蔵"],
+[218.1,221.6,"再現イメージ"],
+[221.6,225.5,"マンモスの臼歯　中国・黒竜江省　MCurator 収蔵"]],
+caps:[
+[32.94,36.56,46,["最後の歯"],"font:600 4.6cqw/1.2 Georgia,\"Songti TC\",\"Noto Serif TC\",serif"],
+[69.3,82.2,71,["一生に六組"],"left:4%;right:auto;font-size:max(13px,1.9cqw)"],
+[108.9,113.7,16,"マンモス・ステップ","left:4%;right:auto;color:#ffe8be;font-size:max(14px,2.3cqw)"],
+[152.8,155.6,16,"ウランゲリ島","color:#ffe8be;font-size:max(13px,1.9cqw)"],
+[159.4,162.9,14,"わずか8頭か","color:#ffe8be;font-size:max(13px,1.9cqw)"],
+[164.4,167.0,14,"200～300頭","color:#ffe8be;font-size:max(13px,1.9cqw)"],
+[171.2,175.7,22,"エジプト　大ピラミッド","left:4%;right:auto;color:#ffe8be;font-size:max(13px,1.9cqw)"],
+[174.4,175.7,14,"ウランゲリ島","left:4%;right:auto;color:#ffe8be;font-size:max(13px,1.9cqw)"],
+[226.7,237.0,43,["マンモスの臼歯　MCurator所蔵、実物撮影","ウランゲリ島のマンモス　Dehasqueほか、Cell、2024年","草原と歯の生え替わり　イメージ地図とアニメーション","復元映像はAIで制作"],"left:14%;right:14%;font-size:max(9.5px,1.5cqw);line-height:1.6"]]}
+
 // The first specimen a new visitor meets: a Spinosaurus tooth, recommended on the globe, and its film of nearly five minutes.
 //  * The film holds picture, voice and music, and no words: src/story-film.js has every line with its time, so subtitles, captions
 //    and notes follow the language of the page. Both are made by tools/spino-film (clean/run.sh, timeline.py, film.py).
@@ -7248,27 +7363,29 @@ const storyFilms=[
  {file:'spinosaurus-story',length:storyLength,chapters:storyChapters,en:storyEn,own:storyOwn,notes:storyNotes,caps:storyCaps,find:storyFind,aria:"スピノサウルスの歯の物語",pic:'welcome/assets/story/tooth.webp',end:"一本の歯に、ひとつの物語",card:"この歯のパスポートを見る",next:"次の作品：モササウルス類の二本の歯"},
  {...storyMosa,find:finds.findIndex(f=>picks[f.i][1]==='MC - F10585'),aria:"モササウルス類の二本の歯の物語",pic:'welcome/assets/story/two-teeth.webp',end:"二本の歯、ひとつの海",card:"モササウルス類の化石のパスポートを見る",next:"次の作品：琥珀の中の羽毛",row:['mosasaur',"モササウルス類の歯"]},
  {...storyAmber,find:finds.findIndex(f=>picks[f.i][1]==='MC - F10584'),aria:"琥珀の中の羽毛の物語",pic:'welcome/assets/story/amber.webp',end:"木は覚えていた",card:"ミャンマー産琥珀のパスポートを見る",next:"次の作品：大量絶滅",row:['amber',"琥珀の中の羽毛","約9900万年前 · ミャンマー"]},
- {...storyLost,find:finds.findIndex(f=>picks[f.i][1]==='MC - F10579'),aria:"大量絶滅の物語",pic:'welcome/assets/story/two-stones.webp',end:"ふたつの石、途切れない一本の線",card:"三葉虫のパスポートを見る",next:"次の作品：スピノサウルスの歯",long:true,row:['extinction',"大量絶滅の歴史","地球上の10か所"]}]
+ {...storyLost,find:finds.findIndex(f=>picks[f.i][1]==='MC - F10579'),aria:"大量絶滅の物語",pic:'welcome/assets/story/two-stones.webp',end:"ふたつの石、途切れない一本の線",card:"三葉虫のパスポートを見る",next:"次の作品：マンモスの最後の歯",time:"物語を見る · 10分",row:['extinction',"大量絶滅の歴史","地球上の10か所"]},
+ {...storyMammoth,find:finds.findIndex(f=>picks[f.i][1]==='MC - F10593'),aria:"マンモスの最後の歯の物語",pic:'welcome/assets/story/molar.webp',end:"一生に、六組の歯",card:"マンモスの臼歯のパスポートを見る",next:"次の作品：スピノサウルスの歯",time:"物語を見る · 4分",row:['mammoth',"マンモスの最後の歯","後期更新世 · 黒竜江省"]}]
 // Where each extinction of the film left its mark, in the order of storyLost.caps[1...]: today's latitude and longitude, what is there,
 // and whether the place is a cause (lava, impact) or a record (rock, ice). Sources: docs/story-extinction/SITES.md.
 const lostSites=[[-26.5,17,"ナミビアのエディアカラ紀の地層",0],[-17,131,"オーストラリア北部の溶岩、関連の可能性",1],[25.5,8.5,"アルジェリアの古い氷河の擦痕",0],[51.8,10.4,"ドイツ、ハルツ山地のケルワッサー層",0],[26.5,102.5,"中国の峨眉山溶岩",1],[66,100,"ロシアのシベリア溶岩",1],[61.8,-143,"アラスカのランゲリア溶岩、関連の可能性",1],[40.9,-73.9,"大西洋が開いたときの溶岩、ニューヨーク",1],[21.3,-89.5,"メキシコのチクシュルーブ・クレーター",1],[-68,76,"南極プリッツ湾の氷床の記録",0]]
 const lost={film:3,pins:[],hot:-1,all:false,at:-1}
-const story={on:false,sound:true,film:storyFilms[0]}
+// voice: 'en' is the sound of the film itself, 'ja' the file beside it (docs/story-ja: Japanese voice and the same music), kept in step with the silent picture.
+const story={on:false,sound:true,film:storyFilms[0],voice:pageLang==='ja'?'ja':'en',ja:null}
 const storyLang=pageLang==='zh'?'zh-Hant':pageLang
 const storyIcon=p=>'<svg viewBox="0 0 24 24" aria-hidden="true">'+p+'</svg>'
 const storyPlay=storyIcon('<path d="M8 5l11 7-11 7z"/>'),storyHold=storyIcon('<path d="M8 5v14M16 5v14"/>')
 // ---- the recommendation on the globe ----
 // storyMore: every other film. A film whose place is elsewhere on the globe (row[2]) gets a card of its own there, the rest a row under the first card.
-let storyCard=null,storyMore=[],storyRows=[],storyFar=null
+let storyCard=null,storyMore=[],storyRows=[],storyFar=null,storyIce=null
 function storySetup(){
  if(!realDom||storyFind<0)return
  storyCard=document.createElement('button');storyCard.id='storyCard';storyCard.className='glass'
  storyCard.innerHTML='<span class="scPic"><img alt="" src="welcome/assets/films/spinosaurus.jpg"><video muted loop playsinline preload="none"></video><i>'+storyPlay+"</i></span><span class=\"scText\"><small>おすすめの標本</small><b>スピノサウルスの歯</b><em>約9700万年前 · モロッコ</em><u>物語を見る · 6分</u></span><img class=\"scTooth\" alt=\"\" src=\"welcome/assets/story/tooth-up.webp\">"
  storyCard.onclick=()=>storyOpen();$('originUI').append(storyCard)
- storyMore=storyFilms.slice(1).map((f,i)=>{const b=document.createElement('button');b.id=!f.row[2]?'storyMore'+(i||''):f.file===storyLost.file?'storyLost':'storyFar';b.className='glass '+(f.row[2]?'storyFar':'storyRow')
-  b.innerHTML='<span class="scPic"><img alt="" src="welcome/assets/films/'+f.row[0]+'.jpg"><i>'+storyPlay+'</i></span><span class="scText"><b>'+f.row[1]+'</b>'+(f.row[2]?'<em>'+f.row[2]+'</em>':'')+'<u>'+(f.long?"物語を見る · 10分":"物語を見る · 3分")+'</u></span>'
+ storyMore=storyFilms.slice(1).map((f,i)=>{const b=document.createElement('button');b.id=!f.row[2]?'storyMore'+(i||''):f.file===storyLost.file?'storyLost':f.file===storyMammoth.file?'storyIce':'storyFar';b.className='glass '+(f.row[2]?'storyFar':'storyRow')
+  b.innerHTML='<span class="scPic"><img alt="" src="welcome/assets/films/'+f.row[0]+'.jpg"><i>'+storyPlay+'</i></span><span class="scText"><b>'+f.row[1]+'</b>'+(f.row[2]?'<em>'+f.row[2]+'</em>':'')+'<u>'+(f.time||"物語を見る · 3分")+'</u></span>'
   b.onclick=()=>storyOpen(i+1);$('originUI').append(b);return b})
- storyFar=storyMore.find(b=>b.id==='storyFar');lost.card=storyMore.find(b=>b.id==='storyLost');storyRows=storyMore.filter(b=>b!==storyFar&&b!==lost.card)
+ storyFar=storyMore.find(b=>b.id==='storyFar');lost.card=storyMore.find(b=>b.id==='storyLost');storyIce=storyMore.find(b=>b.id==='storyIce');storyRows=storyMore.filter(b=>!b.classList.contains('storyFar'))
  // Pointing at the extinction card names every place on the globe.
  for(const [k,on] of [['pointerenter',true],['focus',true],['pointerleave',false],['blur',false]])lost.card.addEventListener(k,()=>{lost.all=on;request()})
  // The tooth is the specimen on show when the page opens. The globe turns from the Atlantic to a view that holds both Morocco and Myanmar.
@@ -7291,10 +7408,10 @@ function storyLeader(c,cam,alpha,roomy,boxW,boxH){
  // On a small landscape screen the three points stand right below: no label there either.
  const foot=y+all+(W<1200?H*.14:0),out=far;for(let q=y;q<=foot+boxH;q+=boxH)out.push({x:x+w/2,y:Math.min(q,foot)});return out
 }
-// Two films have a place of their own on the globe: the amber at Myanmar, the extinctions at the ten places of lostSites.
+// Three films have a place of their own on the globe: the amber at Myanmar, the mammoth in Heilongjiang, the extinctions at the ten places of lostSites.
 // Right of the globe with a line to the place, one above the other; where there is no room, on the map itself while the place is in sight.
 function storyFarPlace(c,cam,alpha,roomy,boxW,boxH){
- const today=deepAge<.5&&alpha>.01,f=finds[storyFilms[storyMore.indexOf(storyFar)+1].find],p=project(f.la,f.lo,cam),walls=labelWalls(),out=[]
+ const today=deepAge<.5&&alpha>.01,spot0=b=>{const f=finds[storyFilms[storyMore.indexOf(b)+1].find];return project(f.la,f.lo,cam)},p=spot0(storyFar),ice=spot0(storyIce),walls=labelWalls(),out=[]
  lost.pins=!today?[]:lostSites.map((q,i)=>({...project(q[0],q[1],cam),i})).filter(q=>q.z>.05&&q.x>4&&q.x<W-4&&q.y>head&&q.y<H&&!walls.some(b=>q.x>b.left-4&&q.x<b.right+4&&q.y>b.top-8&&q.y<b.bottom+8))
  const put=(b,x,y)=>{b.style.left=Math.round(x)+'px';b.style.top=Math.round(y)+'px'}
  const line=(ink,from,to)=>{c.save();c.globalAlpha=alpha*.9;c.strokeStyle=c.fillStyle=ink;c.lineWidth=1.3;c.beginPath();c.moveTo(from.x,from.y);for(const q of to)c.lineTo(q[0],q[1]);c.stroke();c.restore()}
@@ -7302,20 +7419,25 @@ function storyFarPlace(c,cam,alpha,roomy,boxW,boxH){
  // The line of the extinctions keeps its place while that is in sight, so it does not jump as the globe turns.
  const pick=score=>{let q=lost.pins.find(a=>a.i===lost.at&&a.z>.12&&a.x>cam.x);if(!q){q=[...lost.pins].sort((a,b)=>score(b)-score(a))[0];lost.at=q?q.i:-1}return q}
  if(roomy){
-  // Between the locality menu and the three points. Too low for two pictures: both cards become slim rows.
-  const full=clamp(W*.15,180,226),place=w=>Math.min(W-w-Math.max(126,W*.055),Math.max(cam.x+rad+58,W*.945-w-52)),over=place(full),reach=walls.filter(b=>b.right>over&&b.left<over+full),low=reach.filter(b=>b.top<H*.3).reduce((m,b)=>Math.max(m,b.bottom+12),head+(W<1200?64:96)),floor=reach.filter(b=>b.top>H*.5).reduce((m,b)=>Math.min(m,b.top-12),H-24),slim=2*(full*.5625+(pageLang==='zh'?90:112))+14>floor-low
-  storyFar.classList.toggle('slim',slim);lost.card.classList.toggle('slim',slim)
-  const w=storyFar.offsetWidth,h=storyFar.offsetHeight,lh=lost.card.offsetHeight,all=lh+14+h,x=place(w),y=clamp(centerY-all/2+10,low,Math.max(low,floor-all)),y2=y+lh+14
-  put(lost.card,x,y);put(storyFar,x,y2)
-  const q=pick(a=>(a.i===5?1:0)+(a.y<cam.y?.4:0)+(a.x-cam.x)/rad*3);if(q)line('#ff7a59',q,[[x-18,y+lh*.5],[x,y+lh*.5]])
-  if(today&&p.z>.05){line('#ffb84d',p,[[x-18,y2+h*.5],[x,y2+h*.5]]);ring(p)}
+  // Between the locality menu and the three points. Too low for two pictures: all cards become slim rows.
+  const full=clamp(W*.15,180,226),place=w=>Math.min(W-w-Math.max(126,W*.055),Math.max(cam.x+rad+58,W*.945-w-52)),over=place(full),reach=walls.filter(b=>b.right>over&&b.left<over+full),low=reach.filter(b=>b.top<H*.3).reduce((m,b)=>Math.max(m,b.bottom+12),head+(W<1200?64:96)),floor=reach.filter(b=>b.top>H*.5).reduce((m,b)=>Math.min(m,b.top-12),H-24),slim=3*(full*.5625+(pageLang==='zh'?90:112))+28>floor-low
+  for(const b of [lost.card,storyIce,storyFar])b.classList.toggle('slim',slim)
+  const w=storyFar.offsetWidth,h=storyFar.offsetHeight,lh=lost.card.offsetHeight,ih=storyIce.offsetHeight,all=lh+ih+28+h,x=place(w),y=clamp(centerY-all/2+10,low,Math.max(low,floor-all)),y1=y+ih+14,y2=y1+lh+14
+  // From north to south, so that the lines do not cross.
+  put(storyIce,x,y);put(lost.card,x,y1);put(storyFar,x,y2)
+  const q=pick(a=>(a.i===5?1:0)+(a.y<cam.y?.4:0)+(a.x-cam.x)/rad*3);if(q)line('#ff7a59',q,[[x-18,y1+lh*.5],[x,y1+lh*.5]])
+  for(const [q,m] of [[ice,y+ih*.5],[p,y2+h*.5]])if(today&&q.z>.05){line('#ffb84d',q,[[x-18,m],[x,m]]);ring(q)}
   for(let k=y;k<=y+all+boxH;k+=boxH)out.push({x:x+w/2,y:Math.min(k,y+all)});return out
  }
- storyFar.classList.remove('slim');lost.card.classList.remove('slim')
+ for(const b of [lost.card,storyIce,storyFar])b.classList.remove('slim')
  const w=storyFar.offsetWidth,h=storyFar.offsetHeight,lw=lost.card.offsetWidth,lh=lost.card.offsetHeight,seen=today&&p.z>.05&&p.x>4&&p.x<W-4,left=(aside?W*.485:0)+10,top=Math.max(head,eraBottom+6)+4,floor=aside?Math.min(H-52,...walls.filter(b=>b.top>H*.5&&b.right>W*.5).map(b=>b.top))-8:homeTop()-6,foot=floor-lh,boxes=[]
  storyFar.classList.toggle('away',!seen)
  if(seen){const x=clamp(p.x-w*.62,left,W-w-10),y=p.y-h-16<top?p.y+16:p.y-h-16;put(storyFar,x,y);line('#ffb84d',p,[[clamp(p.x,x+14,x+w-14),y>p.y?y:y+h]]);ring(p);boxes.push([x,y,w,h])}
- // The second card looks for a free spot: above or below its own place, or that of another extinction.
+ // The mammoth stands above or below its place, where the amber leaves room.
+ const iw=storyIce.offsetWidth,ih=storyIce.offsetHeight,iceSeen=today&&ice.z>.05&&ice.x>4&&ice.x<W-4,ix=clamp(ice.x-iw*.62,left,W-iw-10),iy=iceSeen?[ice.y-ih-16,ice.y+16,ice.y-ih-60,ice.y+60].find(y=>y>=top&&y<=floor-ih&&!boxes.some(b=>ix<b[0]+b[2]+8&&ix+iw+8>b[0]&&y<b[1]+b[3]+8&&y+ih+8>b[1])):undefined
+ storyIce.classList.toggle('away',iy===undefined)
+ if(iy!==undefined){put(storyIce,ix,iy);line('#ffb84d',ice,[[clamp(ice.x,ix+14,ix+iw-14),iy>ice.y?iy:iy+ih]]);ring(ice);boxes.push([ix,iy,iw,ih])}
+ // The last card looks for a free spot: above or below its own place, or that of another extinction.
  const free=(x,y)=>y>=top&&y<=foot&&!boxes.some(b=>x<b[0]+b[2]+8&&x+lw+8>b[0]&&y<b[1]+b[3]+8&&y+lh+8>b[1])
  const spot=q=>{const x=clamp(q.x-lw*.5,left,W-lw-(aside?70:58));for(const y of [q.y-lh-18,q.y+18,q.y-lh-54,q.y+54])if(free(x,y))return [x,y]}
  let q=lost.pins.find(a=>a.i===lost.at&&a.z>.12&&a.y<floor-12),at=q&&spot(q);if(!at){q=[...lost.pins].sort((a,b)=>Math.hypot(b.x-p.x,b.y-p.y)-Math.hypot(a.x-p.x,a.y-p.y)).find(a=>a.z>.15&&a.y<floor-12&&(at=spot(a)));lost.at=q?q.i:-1}
@@ -7348,19 +7470,29 @@ function lostOpen(i){tip.hidden=true;lost.hot=-1;storyOpen(lost.film);storyTo(Ma
 // ---- the film ----
 // Full HD everywhere, except on small phones and where the visitor saves data.
 const storyFile=f=>f.file+(Math.min(screen.width,screen.height)<500||navigator.connection?.saveData?'-720.mp4':'.mp4')
+// The Japanese voice: loaded when it is first wanted. If it does not come, the film goes on with its own English voice.
+function storyDub(jump){
+ const v=story.v,ja=story.voice==='ja';v.muted=!story.sound||ja
+ if(!ja){story.dub?.pause();return}
+ if(!story.ja)story.ja=fetch('welcome/assets/story/ja.json').then(r=>r.json()).then(j=>{story.lines=j;if(story.el)storyLine()}).catch(()=>{story.ja=null})
+ let a=story.dub;if(!a){a=story.dub=new Audio('welcome/assets/films/'+story.film.file+'-ja.mp3');a.preload='auto';a.onplaying=()=>{if(a===story.dub&&Math.abs(a.currentTime-v.currentTime)>.12)a.currentTime=v.currentTime+.04};a.onerror=()=>{if(a!==story.dub)return;story.dub=null;story.voice='en';storyDub();storyMarks();storyLine()}}
+ a.muted=!story.sound;if(jump)a.currentTime=v.currentTime
+ // Started inside the click even when the picture is not ready (iPhones allow sound only then), and stopped again until it is.
+ if(v.paused||!story.on)a.pause();else if(a.paused)a.play().then(()=>{if(v.readyState<3)a.pause()}).catch(()=>{})
+}
 function storyBuild(){
  const f=story.film,el=document.createElement('div');el.id='story';el.hidden=true;el.setAttribute('role','dialog');el.setAttribute('aria-modal','true');el.setAttribute('aria-label',f.aria)
  el.innerHTML='<div class="sWin"><div class="sFrame"><video playsinline preload="auto" src="welcome/assets/films/'+storyFile(f)+'"></video><div class="sCaps"></div><i class="sWait" aria-hidden="true"></i></div>'
  +"<i class=\"sShade\" aria-hidden=\"true\"></i><p class=\"sNote\"></p><div class=\"sHead\"><small></small><h2></h2></div><button class=\"sClose\" aria-label=\"物語を閉じる\">×</button>"
- +'<div class="sSay" aria-live="off"><p lang="en"></p>'+(pageLang==='en'?'':'<p lang="'+storyLang+'"></p>')+'</div>'
- +'<div class="sBar"><button data-a="play"></button><ol>'+f.chapters.map((c,i)=>'<li style="flex-grow:'+Math.round(storyEnd(i)-c[2])+'"><button data-c="'+i+'" aria-label="'+esc(c[0])+'"><i></i><span>'+esc(pageLang==='en'?c[0]:c[1])+'</span></button></li>').join('')+'</ol><time></time><button data-a="sound"></button></div>'
+ +'<div class="sSay" aria-live="off"><p lang="en"></p>'+'<p lang="'+storyLang+'"></p>'+'</div>'
+ +'<div class="sBar"><button data-a="play"></button><ol>'+f.chapters.map((c,i)=>'<li style="flex-grow:'+Math.round(storyEnd(i)-c[2])+'"><button data-c="'+i+'" aria-label="'+esc(c[0])+'"><i></i><span>'+esc(pageLang==='en'?c[0]:c[1])+'</span></button></li>').join('')+'</ol><time></time><button data-a="voice"></button><button data-a="sound"></button></div>'
  +'<button class="sNext" data-e="next">'+f.next+' ›</button><div class="sEnd" hidden><img alt="" src="'+f.pic+'"><h2>'+f.end+"</h2><p>あなたのコレクションも、こんなふうに見せられます。</p><div><button class=\"primary\" data-e=\"start\">標本パスポートを作り始める</button><button data-e=\"card\">"+f.card+'</button><button data-e="next">'+f.next+"</button><button data-e=\"again\">もう一度見る</button></div></div></div>"
  document.body.append(el);story.el=el;story.q=s=>el.querySelector(s);const v=story.v=story.q('video')
- v.onplay=v.onpause=()=>{storyMarks();storyWake()};v.ontimeupdate=v.onseeked=storyLine;v.onended=storyDone
- v.onwaiting=()=>el.classList.add('wait');v.onplaying=v.oncanplay=()=>el.classList.remove('wait')
+ story.dub=null;v.onplay=v.onpause=()=>{storyMarks();storyWake();storyDub()};v.onseeking=()=>storyDub(true);v.ontimeupdate=storyLine;v.onseeked=()=>{storyDub(true);storyLine()};v.onended=storyDone
+ v.onwaiting=()=>{el.classList.add('wait');story.dub?.pause()};v.onplaying=()=>{el.classList.remove('wait');storyDub(true)};v.oncanplay=()=>el.classList.remove('wait')
  v.onerror=()=>{el.classList.remove('wait');story.q('.sNote').textContent="映像を読み込めませんでした。閉じてからもう一度お試しください。"}
  el.querySelector('.sClose').onclick=()=>storyClose()
- el.querySelector('[data-a=play]').onclick=()=>storyToggle();el.querySelector('[data-a=sound]').onclick=()=>{story.sound=!story.sound;v.muted=!story.sound;storyMarks()}
+ el.querySelector('[data-a=play]').onclick=()=>storyToggle();el.querySelector('[data-a=sound]').onclick=()=>{story.sound=!story.sound;storyDub();storyMarks()};el.querySelector('[data-a=voice]').onclick=()=>{story.voice=story.voice==='ja'?'en':'ja';storyDub(true);storyMarks();storyLine()}
  el.querySelectorAll('[data-c]').forEach(b=>b.onclick=()=>storyTo(f.chapters[b.dataset.c][2]+.05))
  el.querySelectorAll('[data-e]').forEach(b=>b.onclick=()=>{const k=b.dataset.e;if(k==='again')return storyTo(0);storyClose();if(k==='next')return storyOpen((storyFilms.indexOf(f)+1)%storyFilms.length);if(k==='card')jump(3);else $('heroStart').click()})
  // A click beside the window closes it. Only when the press began there too, so a drag out of the window does not.
@@ -7383,7 +7515,7 @@ function storyKey(e){
 function storyWake(){const el=story.el;el.classList.remove('idle');clearTimeout(story.idle);story.idle=setTimeout(()=>{if(story.on&&!story.v.paused)el.classList.add('idle')},3200)}
 function storyOpen(n=0){
  if(story.on)return
- if(story.film!==storyFilms[n]&&story.el){clearTimeout(story.idle);story.v.onerror=null;story.v.removeAttribute('src');story.v.load();story.el.remove();story.el=null}
+ if(story.film!==storyFilms[n]&&story.el){clearTimeout(story.idle);story.dub?.pause();story.dub=null;story.v.onerror=null;story.v.removeAttribute('src');story.v.load();story.el.remove();story.el=null}
  story.film=storyFilms[n];if(!story.el)storyBuild()
  stopTour();if(pop.open)pop.close();closeFindPop();if(typeof rockOn!=='undefined'&&rockOn)rockOpen(false)
  story.back=document.activeElement;story.on=true;story.el.hidden=false;document.body.classList.add('storying');story.outside=[...document.body.children].filter(n=>n!==story.el&&n.tagName!=='SCRIPT'&&!n.inert);story.outside.forEach(n=>{n.inert=true})
@@ -7392,22 +7524,26 @@ function storyOpen(n=0){
 }
 const storyView=()=>{latGoal=35;lonGoal=46}
 function storyClose(){
- if(!story.on)return;story.on=false;story.v.pause();story.el.hidden=true;document.body.classList.remove('storying');story.outside.forEach(n=>{n.inert=false})
+ if(!story.on)return;story.on=false;story.v.pause();story.dub?.pause();story.el.hidden=true;document.body.classList.remove('storying');story.outside.forEach(n=>{n.inert=false})
  showFind(story.film.find,true);storyView();[storyCard,...storyMore][storyFilms.indexOf(story.film)]?.focus({preventScroll:true});request()
 }
-function storyTo(t){story.q('.sEnd').hidden=true;story.el.classList.remove('ended');story.v.currentTime=t;story.v.play().catch(()=>{});storyLine()}
+function storyTo(t){story.q('.sEnd').hidden=true;story.el.classList.remove('ended');story.v.currentTime=t;story.v.play().catch(()=>{});storyDub(true);storyLine()}
 function storyToggle(){if(!story.q('.sEnd').hidden)return storyTo(0);story.v.paused?story.v.play().catch(()=>{}):story.v.pause()}
 function storyDone(){if(!story.on)return;story.el.classList.remove('idle');story.el.classList.add('ended');story.q('.sEnd').hidden=false;story.q('.sEnd .primary').focus({preventScroll:true})}
 function storyMarks(){
  const p=story.q('[data-a=play]'),s=story.q('[data-a=sound]'),go=!story.v.paused;p.innerHTML=go?storyHold:storyPlay;p.setAttribute('aria-label',go?"一時停止":"再生")
  s.innerHTML=storyIcon(story.sound?'<path d="M4 9v6h4l5 4V5L8 9zM16.500 8.500a5 5 0 010 7M19 6a9 9 0 010 12"/>':'<path d="M4 9v6h4l5 4V5L8 9zM17 9l5 6M22 9l-5 6"/>');s.setAttribute('aria-label',story.sound?"音声をオフ":"音声をオン");s.setAttribute('aria-pressed',String(story.sound))
+ const d=story.q('[data-a=voice]'),ja=story.voice==='ja';d.textContent=ja?/*as-is*/'日本語'/*end*/:'EN';d.setAttribute('aria-label',ja?"音声：日本語。英語に切り替える":"音声：英語。日本語に切り替える");d.title=d.getAttribute('aria-label')
 }
 const storyEnd=i=>story.film.chapters[i+1]?.[2]??story.film.length
 const storyClock=t=>Math.floor(t/60)+':'+String(Math.floor(t%60)).padStart(2,'0')
 // Subtitle, caption, note and chapter that belong to this moment. Read on every picture while the film runs.
 function storyLine(){
- const f=story.film,t=story.v.currentTime,now=c=>t>=c[0]&&t<c[1],say=f.en.findIndex(now),put=(s,x)=>{const n=story.q(s);if(n&&n.textContent!==x)n.textContent=x}
- put('.sSay p',f.en[say]?.[2]??'');put('.sSay p:nth-child(2)',f.own[say]??'');put('.sNote',f.notes.find(now)?.[2]??'')
+ const f=story.film,t=story.v.currentTime,now=c=>t>=c[0]&&t<c[1],ja=story.voice==='ja'&&story.lines?.[f.file],say=(ja||f.en).findIndex(now),put=(s,x)=>{const n=story.q(s);if(n&&n.textContent!==x)n.textContent=x}
+ const own=pageLang==='en'?f.en[say]?.[2]:f.own[say];put('.sSay p',(ja?ja[say]:f.en[say])?.[2]??'');put('.sSay p:nth-child(2)',pageLang===(ja?'ja':'en')?'':own??'');story.q('.sSay p').lang=ja?'ja':'en'
+ // Keep voice and picture together.
+ const a=story.dub,ms=performance.now();if(ja&&a&&!a.paused&&story.v.readyState<3)a.pause();else if(ja&&a?.paused&&!story.v.paused&&story.v.readyState>2&&!(ms-story.set<1500)){story.set=ms;storyDub(true)}
+ if(ja&&a&&!a.paused&&!a.seeking&&a.readyState>2&&Math.abs(a.currentTime-t)>.18&&!(performance.now()-story.set<1500)){story.set=performance.now();a.currentTime=t+.04};put('.sNote',f.notes.find(now)?.[2]??'')
  // The words in the picture: several may stand at once, each with its place and, if it needs one, its own style.
  const caps=f.caps.filter(now),key=caps.map(c=>c[0]).join();if(story.caps!==key||!caps.length!==!story.q('.sCaps').firstChild){story.caps=key;story.q('.sCaps').innerHTML=caps.map(c=>"<p class='sCap' style='top:"+c[2]+'%;'+(c[4]||'')+"'>"+[].concat(c[3]).map(esc).join('<br>')+'</p>').join('')}
  const ch=f.chapters.findLastIndex(c=>t>=c[2]);put('.sHead small',ch?ch+' / '+(f.chapters.length-1):'');put('.sHead h2',ch?f.chapters[ch][0]:'');put('time',storyClock(t)+' / '+storyClock(f.length))
