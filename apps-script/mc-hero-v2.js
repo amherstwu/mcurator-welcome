@@ -372,7 +372,7 @@
   var INSECT_SHOWCASE = [
     mcInsectHeroEntry_({
       slug: 'allotopus-moellenkampi-babai',
-      sci: 'Allotopus moellenkampi babai',
+      sci: 'Allotopus moellenkampi moseri',
       common: 'Golden stag beetle',
       taxon: 'ALLOTOPUS',
       mcId: 'MC-64101',

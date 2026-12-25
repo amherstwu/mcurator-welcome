@@ -946,7 +946,7 @@
   function entomologyCommonName(specimen) {
     var sci = specimen && specimen.scientificName;
     var zh = {
-      'Allotopus moellenkampi babai': '\u5df4\u62dc\u5de8\u6241\u936c\u5f62\u87f2',
+      'Allotopus moellenkampi moseri': '\u9ec3\u91d1\u9b3c\u936c\u5f62\u87f2',
       'Ampedus sp.': '\u53e9\u982d\u87f2',
       'Cheirotonus jansoni': '\u9577\u81c2\u91d1\u9f9c',
       'Cyclommatus metallifer': '\u7d30\u8eab\u8d64\u936c\u5f62\u87f2',
@@ -1465,7 +1465,7 @@
   }
 
   var entomologySpecimens = [
-    insectSpecimen({ slug: 'allotopus-moellenkampi-babai', mc: 'MC - 64101', sci: 'Allotopus moellenkampi babai', common: 'Golden stag beetle', locality: '\u99ac\u4f86\u897f\u4e9e \u00b7 \u9739\u9742', date: '2018/09/12', collector: 'MCurator Studio', taxonomy: 'Animalia \u2192 Arthropoda \u2192 Insecta \u2192 Coleoptera \u2192 Lucanidae \u2192 Allotopus moellenkampi babai' }),
+    insectSpecimen({ slug: 'allotopus-moellenkampi-babai', mc: 'MC - 64101', sci: 'Allotopus moellenkampi moseri', common: 'Golden stag beetle', locality: '\u99ac\u4f86\u897f\u4e9e \u00b7 \u9739\u9742', date: '2018/09/12', collector: 'MCurator Studio', taxonomy: 'Animalia \u2192 Arthropoda \u2192 Insecta \u2192 Coleoptera \u2192 Lucanidae \u2192 Allotopus moellenkampi moseri' }),
     insectSpecimen({ slug: 'ampedus-sp', mc: 'MC - 64102', sci: 'Ampedus sp.', common: 'Click beetle', locality: '\u81fa\u7063 \u00b7 \u5357\u6295', date: '2021/06/18', collector: 'Chen Yu', imageLocal: true, taxonomy: 'Animalia \u2192 Arthropoda \u2192 Insecta \u2192 Coleoptera \u2192 Elateridae \u2192 Ampedus sp.' }),
     insectSpecimen({ slug: 'cheirotonus-jansoni', mc: 'MC - 64103', sci: 'Cheirotonus jansoni', common: "Janson's long-armed scarab", locality: '\u6cf0\u570b \u00b7 \u6e05\u9081', date: '2019/05/22', collector: 'Field collection team', taxonomy: 'Animalia \u2192 Arthropoda \u2192 Insecta \u2192 Coleoptera \u2192 Scarabaeidae \u2192 Cheirotonus jansoni' }),
     insectSpecimen({ slug: 'cyclommatus-metallifer', mc: 'MC - 64104', sci: 'Cyclommatus metallifer', common: 'Metallic stag beetle', locality: '\u5370\u5c3c \u00b7 \u8607\u62c9\u5a01\u897f', date: '2020/08/03', collector: 'MCurator Studio', taxonomy: 'Animalia \u2192 Arthropoda \u2192 Insecta \u2192 Coleoptera \u2192 Lucanidae \u2192 Cyclommatus metallifer' }),
