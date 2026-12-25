@@ -1821,7 +1821,12 @@ body.touring :is(#storyCard,.storyRow,.storyFar){display:none!important}
 /* The specimen's picture over the era scene, moving slowly from framing to framing. No rounded corners of its own: a second rounded clip under a playing film halves the frame rate. */
 #tourPic{position:absolute;inset:0;z-index:120;overflow:hidden;opacity:0;visibility:hidden;transition:opacity 1.1s,visibility 0s 1.1s;background:#05090b;pointer-events:none}
 #tourPic.on{opacity:1;visibility:visible;transition:opacity 1.1s}
-#tourPic img{width:100%;height:100%;object-fit:cover;transition:transform 7s cubic-bezier(.3,.1,.3,1)}#tourPic.whole{background:#fff}#tourPic.whole img{object-fit:contain;padding:3%}
+#tourPic img{width:100%;height:100%;object-fit:cover;transition:transform 7s cubic-bezier(.3,.1,.3,1)}
+/* The specimen alone, lit on a dark ground, wherever the tour shows it */
+#tourPic.cut,#tour :is(.tNow,.tPick) img[src*="/cut-"],#screen #photoBox:has(img[src*="/cut-"]),.mini .mp:has(img[src*="/cut-"]){background:radial-gradient(ellipse 70% 62% at 50% 46%,#3d5a58 0,#1d3334 48%,#0a1618 100%)}
+#tourPic.cut img{object-fit:contain;padding:4.5% 6%;filter:drop-shadow(0 18px 22px #000a)}#tourPic.cut.small img{padding:11% 14%}
+#tour :is(.tNow,.tPick) img[src*="/cut-"]{object-fit:contain;padding:4px}
+#screen #photoBox:has(img[src*="/cut-"]) #picture,.mini .mp:has(img[src*="/cut-"]) img{object-fit:contain;padding:3.5%;filter:drop-shadow(0 5px 7px #0009)}
 #tourPic span:not(:empty){position:absolute;left:12px;bottom:12px;padding:3px 10px;border-radius:6px;background:#0009;color:#fff;font-size:13px}
 @media(max-width:1180px){#tour{gap:14px}#tour .tNow{max-width:190px}#tour .tNow img{width:50px;height:50px}}
 @media(max-width:760px){
@@ -5282,6 +5287,8 @@ function deepCard(){
  deepItem=o;focusFor=selected
  if(o.key!==deepFor){deepFor=o.key
   $('eraFocus').innerHTML=deepMini(o)
+  // The story's own specimen, in the clean picture of the tour.
+  if(voice.on){const p=tourPlan[voice.k],i=tourPick(p);if(tourCut(p)&&(i<0?o.key==='c'+p.card:o.p===i||o.j!==undefined&&finds[o.j].i===i))$('eraFocus').querySelector('.mp img').src=tourCut(p)}
   const b=$('eraFocus').firstElementChild
   b.classList.add('arrive');b.setAttribute('aria-label',deepName(o)+'，看這張標本護照')
   b.onclick=()=>{stopTour();stopPlay();if(o.p!==undefined)showPick(o.p);else if(o.j===undefined)selectCard(o.i);else showFind(o.j);jump(3)}
@@ -7456,8 +7463,15 @@ const tourPlan=[
  {pick:141,voice:32,name:'大頭樹蛙',ask:'長得一樣就是同一種嗎？',at:[[3,1],[4,3],[6,4],[7,5],[10,6],[13,7],[14,8],[15,9],[17,{age:0}],[18,{age:66}],[19,{age:250}],[22,{age:0,pic:[50,50,1.02]}],[23,{age:0,pic:[20,60,1.35]}],[24,{age:0,pic:[50,50,1.02]}]]},
  {pick:142,voice:33,name:'新喀里多尼亞巨守宮',ask:'島嶼怎麼養出巨人？',at:[[3,1],[4,3],[6,4],[7,5],[9,6],[11,7],[12,8],[13,9],[15,{age:20}],[16,{age:40}],[17,{age:80}],[19,{age:0,pic:[50,50,1.02]}],[21,{age:0,pic:[85,50,1.35]}],[22,{age:0,pic:[50,50,1.02]}]]},
  {pick:143,voice:34,name:'盔頭壁虎',ask:'黑暗裡看得見顏色嗎？',at:[[3,1],[4,3],[6,4],[7,5],[11,6],[14,7],[15,8],[16,9],[18,{age:.008}],[20,{age:.02}],[22,{age:0,pic:[50,50,1.02]}],[23,{age:0,pic:[85,50,1.45]}],[24,{age:0,pic:[50,50,1.02]}]]}]
+// The specimen alone, without the white of the photo or the hand that holds it (tools/tour-cut.py). Reconstructions are scenes and stay as they are.
+const tourCuts=new Set('c0 c2 c3 c6 c7 c10 c18 p133 p134 p136 p137 p139 p140 p141 p142 p143 p499 p500 p501 p502 p503 p504 p505 p506 p507 p508'.split(' '))
+const tourCutOf=k=>tourCuts.has(k)?'welcome/assets/tour/cut-'+k+'.webp':'',tourCut=p=>tourCutOf(tourPick(p)<0?'c'+p.card:'p'+tourPick(p))
+// These are still frames of a film and too small to fill the screen.
+const tourSmall=new Set(['p499','p504','p505'])
+// During its story the passport carries the clean picture too. Choosing another specimen sets its own picture again.
+function tourFace(p,on=true){const src=on&&tourCut(p)||(tourPick(p)<0?photo(p.card):pickSrc(tourPick(p)));if(tourCut(p)&&tourShown(p))for(const k of ['picture','focusImg','lensImg'])$(k).src=src}
 // A tour's specimen: one of the twenty cards, or one of the library.
-const tourPick=p=>p.pick??(p.find?finds[finds.findIndex(f=>picks[f.i][3]===p.find)].i:-1),tourPhoto=p=>tourPick(p)<0?photo(p.card):pickSrc(tourPick(p))
+const tourPick=p=>p.pick??(p.find?finds[finds.findIndex(f=>picks[f.i][3]===p.find)].i:-1),tourPhoto=p=>tourCut(p)||(tourPick(p)<0?photo(p.card):pickSrc(tourPick(p)))
 const tourShow=p=>tourPick(p)<0?selectCard(p.card,false):showPick(tourPick(p)),tourShown=p=>tourPick(p)<0?selected===p.card&&!photoPick:ownPick()&&photoPick.i===tourPick(p)
 // tour: [file, seconds, first line, line it leaves at, what it shows, when and where, source, page, 1 if CC0, 2 if the museum's own film]
 const tourOwnFilm=['這件標本的實物','持有人拍攝','MCurator','',2]
@@ -7553,15 +7567,15 @@ function voiceOpen(k){
  voice.q('ol').querySelectorAll('button').forEach(b=>b.onclick=()=>{v.currentTime=+b.dataset.t+.02;voice.line=-1;voiceGo()})
  voice.el.querySelectorAll('.tPick button').forEach((b,i)=>b.setAttribute('aria-pressed',String(i===k)))
  const now=voice.q('.tNow');now.querySelector('img').src=tourPhoto(p);now.querySelector('b').textContent=p.name;now.querySelector('small').textContent=(k+1)+' / '+tourPlan.length;now.setAttribute('aria-label','選一件標本的故事')
- const im=voice.pic.querySelector('img');im.src=tourPhoto(p);voice.pic.classList.toggle('whole',tourPick(p)<0?cards[p.card].fit!=='cover':pickWhole(tourPick(p)));voice.pic.classList.remove('on');voice.pic.querySelector('span').textContent=tourPick(p)<0&&cards[p.card].remade?'復原圖':''
- setZoom(1);hideTuning();tourShow(p);issuedFor=-1;stopPlay();setDeep(0);window.scrollTo({top:0,behavior:'instant'});snapStage=0;snapTarget=-1
+ const im=voice.pic.querySelector('img');im.src=tourPhoto(p);voice.pic.classList.toggle('cut',!!tourCut(p));voice.pic.classList.toggle('small',tourSmall.has('p'+tourPick(p)));voice.pic.classList.remove('on');voice.pic.querySelector('span').textContent=tourPick(p)<0&&cards[p.card].remade?'復原圖':''
+ setZoom(1);hideTuning();deepFor='';tourShow(p);tourFace(p);issuedFor=-1;stopPlay();setDeep(0);window.scrollTo({top:0,behavior:'instant'});snapStage=0;snapTarget=-1
  voiceFilms(k);v.src='welcome/assets/voice/tour-'+(p.voice||k+1)+'.mp3';v.currentTime=0;v.muted=!voice.sound;voiceGo()
 }
 function voiceGo(){
  const p=tourPlan[voice.k];if(voice.done)return voiceOpen(voice.k)
  if(story.on)storyClose()
  if(pop.open)pop.close();calm=false;mode();auto=true;manual=null
- if(!tourShown(p))tourShow(p)
+ if(!tourShown(p)){tourShow(p);tourFace(p)}
  voice.move=null;oldFx=fxOn;demoAction=0
  voice.v.play().catch(e=>{if(voice.on&&e.name==='NotAllowedError')stopTour()})
  tourLabel();voiceMarks();cancelAnimationFrame(voice.raf);voice.raf=requestAnimationFrame(voiceFrame)
@@ -7595,7 +7609,7 @@ function voiceFilm(){
 function voiceHold(){voice.v.pause();voiceFilm();cancelAnimationFrame(voice.raf);if(demoAction){showFx(oldFx);demoAction=0;scrubGoal=0}voiceMarks()}
 function voiceClose(){
  if(!voice.on)return
- voicePick(false);voice.on=false;voice.v.pause();cancelAnimationFrame(voice.raf);if(demoAction){showFx(oldFx);demoAction=0;scrubGoal=0}
+ voicePick(false);tourFace(tourPlan[voice.k],false);deepFor='';voice.on=false;voice.v.pause();cancelAnimationFrame(voice.raf);if(demoAction){showFx(oldFx);demoAction=0;scrubGoal=0}
  voiceFilms(-1);voice.el.hidden=true;voice.pic.classList.remove('on');document.body.classList.remove('touring');measure();stopTour();if(voice.calm){calm=true;mode()}
 }
 function voiceDone(){
