@@ -1707,156 +1707,83 @@ header{pointer-events:none}header>*{pointer-events:auto}
 #storyCard .scText{display:grid;gap:1px;padding:10px 13px 12px;line-height:1.4}
 #storyCard small{font-size:12px;color:#ffdc98}#storyCard b{font-size:17px;font-weight:600}#storyCard em{font-style:normal;font-size:12.5px;color:#cfdedb}
 #storyCard u{text-decoration:none;font-size:13.5px;font-weight:600;color:#a8f5db;margin-top:4px}
-#storyCard .scTooth{position:absolute;right:8px;width:62px;filter:drop-shadow(0 3px 8px #000)}
+#storyCard .scTooth{position:absolute;right:14px;bottom:12px;height:88px;filter:drop-shadow(0 4px 8px #000)}
 #storyCard[data-at=side]{width:clamp(196px,16.5vw,250px)}
-#storyCard[data-at=side] .scPic{aspect-ratio:16/9}#storyCard[data-at=side] .scTooth{top:calc(min(16.500vw,250px)*.5625 - 22px)}
+#storyCard[data-at=side] .scPic{aspect-ratio:16/9}#storyCard[data-at=side] .scText{padding-right:68px;min-height:112px;align-content:center}
 #storyCard[data-at=line]{position:relative;grid-template-columns:96px 1fr;align-items:center;width:min(330px,calc(100vw - 40px));margin:2px 0 4px;background:#071b24e8;text-shadow:none}
 #storyCard[data-at=line] .scPic{height:100%;min-height:62px}#storyCard[data-at=line] .scPic i{width:32px;height:32px;margin:-16px}
 #storyCard[data-at=line] .scText{padding:6px 10px}#storyCard[data-at=line] em{display:none}#storyCard[data-at=line] b{font-size:15.5px}#storyCard[data-at=line] u{margin:0;font-size:13px}
-#storyCard[data-at=line] .scTooth{width:58px;top:8px}
+#storyCard[data-at=line] .scTooth{height:50px;right:10px;bottom:calc(50% - 25px)}#storyCard[data-at=line] .scText{padding-right:42px}
 #home:has(#storyCard) #direct{display:none!important}
-.drilling :is(#storyCard,#storyMore){visibility:hidden}
+.drilling :is(#storyCard,.storyRow){visibility:hidden}
 /* The second film, one slim row under the first. */
-#storyMore{position:absolute;z-index:5;display:grid;grid-template-columns:84px 1fr;align-items:center;text-align:left;padding:0;overflow:hidden;color:#f7f3ea;border-radius:14px;border-color:#ffffff33;pointer-events:auto;cursor:pointer;min-height:56px;width:clamp(196px,16.5vw,250px);transition:border-color .2s}
-#storyMore:hover,#storyMore:focus-visible{border-color:#ffdc98}
-#storyMore .scPic{position:relative;height:100%;min-height:54px;background:#111}#storyMore .scPic img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-#storyMore .scPic i{position:absolute;left:50%;top:50%;width:28px;height:28px;margin:-14px;border-radius:50%;background:#071b24c9;display:grid;place-items:center}#storyMore .scPic svg{width:14px;height:14px;fill:#ffdc98;stroke:none}
-#storyMore .scText{display:grid;gap:1px;padding:6px 10px;line-height:1.35}#storyMore b{font-size:14.5px;font-weight:600}html[lang=de] #storyMore[data-at=side]{grid-template-columns:62px 1fr}html[lang=de] #storyMore[data-at=side] b{font-size:13px}html[lang=de] #storyMore[data-at=side] .scText{padding:6px 8px}#storyMore u{text-decoration:none;font-size:13px;color:#a8f5db}
-#storyMore[data-at=line]{position:relative;width:min(330px,calc(100vw - 40px));grid-template-columns:96px 1fr;min-height:46px;margin:2px 0 4px;background:#071b24e8;text-shadow:none}#storyMore[data-at=line] .scPic{min-height:44px}#storyMore[data-at=line] :is(b,u){white-space:nowrap}#storyMore[data-at=line] .scText{display:flex;flex-wrap:wrap;justify-content:space-between;gap:0 8px;align-items:baseline}
+:is(#originUI,#home) .storyRow{position:absolute;z-index:5;display:grid;grid-template-columns:84px 1fr;align-items:center;text-align:left;padding:0;overflow:hidden;color:#f7f3ea;border-radius:14px;border-color:#ffffff33;pointer-events:auto;cursor:pointer;min-height:56px;width:clamp(196px,16.5vw,250px);transition:border-color .2s}
+:is(#originUI,#home) .storyRow:hover,:is(#originUI,#home) .storyRow:focus-visible{border-color:#ffdc98}
+:is(#originUI,#home) .storyRow .scPic{position:relative;height:100%;min-height:54px;background:#111}:is(#originUI,#home) .storyRow .scPic img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+:is(#originUI,#home) .storyRow .scPic i{position:absolute;left:50%;top:50%;width:28px;height:28px;margin:-14px;border-radius:50%;background:#071b24c9;display:grid;place-items:center}:is(#originUI,#home) .storyRow .scPic svg{width:14px;height:14px;fill:#ffdc98;stroke:none}
+:is(#originUI,#home) .storyRow .scText{display:grid;gap:1px;padding:6px 10px;line-height:1.35}:is(#originUI,#home) .storyRow b{font-size:14.5px;font-weight:600}html[lang=de] :is(#originUI,#home) .storyRow[data-at=side]{grid-template-columns:62px 1fr}html[lang=de] :is(#originUI,#home) .storyRow[data-at=side] b{font-size:13px}html[lang=de] :is(#originUI,#home) .storyRow[data-at=side] .scText{padding:6px 8px}:is(#originUI,#home) .storyRow u{text-decoration:none;font-size:13px;color:#a8f5db}
+:is(#originUI,#home) .storyRow[data-at=line]{position:relative;width:min(330px,calc(100vw - 40px));grid-template-columns:96px 1fr;min-height:46px;margin:2px 0 4px;background:#071b24e8;text-shadow:none}:is(#originUI,#home) .storyRow[data-at=line] .scPic{min-height:44px}:is(#originUI,#home) .storyRow[data-at=line] :is(b,u){white-space:nowrap}:is(#originUI,#home) .storyRow[data-at=line] .scText{display:flex;flex-wrap:wrap;justify-content:space-between;gap:0 8px;align-items:baseline}
 /* Most phones have no room for it; there the way to it is at the foot of the window of the first film (.sNext). */
-@media(max-height:890px){#storyMore[data-at=line]{display:none}}
+/* A small landscape screen: names on one line, so card and rows end above the three points. */
+@media(max-width:1199px){#originUI .storyRow[data-at=side]{grid-template-columns:56px 1fr;min-height:50px}#originUI .storyRow[data-at=side] .scPic{min-height:50px}#originUI .storyRow[data-at=side] b{font-size:13px;white-space:nowrap}#originUI .storyRow[data-at=side] .scText{padding:5px 8px}}
+@media(max-width:1099px){#storyCard[data-at=side] .scPic{aspect-ratio:2.4}#storyCard[data-at=side] em{display:none}#storyCard[data-at=side] .scText{min-height:92px;padding:7px 62px 8px 12px}#storyCard[data-at=side] .scTooth{height:70px}}
+@media(max-height:950px){#home #storyMore1[data-at=line]{display:none}}
+@media(max-height:890px){:is(#originUI,#home) .storyRow[data-at=line]{display:none}}
 @media(max-height:520px){#home #storyCard[data-at=line] .scPic{min-height:46px}#home #storyCard[data-at=line] small{display:none}}
 
-#story{position:fixed;inset:0;z-index:400;color:#fff;overflow:hidden;touch-action:none;background:#050607;font-size:16px}
+#story{position:fixed;inset:0;z-index:400;color:#fff;overflow:hidden;touch-action:none;background:#02070bb8;font-size:16px;cursor:pointer;animation:sFade .25s both}
+/* The window in the middle. Everything inside is sized from its width (cqw). */
+#story .sWin{position:absolute;left:50%;top:50%;width:min(1180px,88vw,calc((100vh - 110px)*16/9));width:min(1180px,88vw,calc((100dvh - 110px)*16/9));aspect-ratio:16/9;transform:translate(-50%,-50%);container-type:inline-size;overflow:hidden;border-radius:18px;background:#050607;box-shadow:0 0 0 1px #ffffff26,0 30px 90px #000c;cursor:default}
+@keyframes sFade{from{opacity:0}}
+#story .sNext{display:none}
 #story[hidden],#story [hidden]{display:none}#story *{box-sizing:border-box}
 #story p,#story h2,#story ol,#story figure{margin:0;padding:0;list-style:none}
 #story button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 #story button:focus-visible{outline:2px solid #ffdc98;outline-offset:3px;border-radius:6px}
-#story[data-scene=globe]{background:none}
-.storyGlobe #originUI,.storyGlobe #sky,.storyGlobe #home,.storyGlobe #quickStart,.storyGlobe #ruler,.storyGlobe header{visibility:hidden!important}
-#story .sL{position:absolute;inset:0;opacity:0;visibility:hidden;transition:opacity .9s,visibility 0s .9s}
-#story .sL.on{opacity:1;visibility:visible;transition:opacity .9s}
-#story .sShade{position:absolute;inset:0;pointer-events:none;background:linear-gradient(#0009,#0000 22%,#0000 48%,#000c 82%,#000e)}
-#story [data-l=film] video{width:100%;height:100%;object-fit:cover}
-#story [data-l=tooth]{background:radial-gradient(ellipse at 50% 42%,#4a3524,#15100c 55%,#050607 85%)}
-#story .sTooth{position:absolute;left:50%;top:41%;width:min(62vw,96vh);transform:translate(-50%,-50%) rotate(-3deg);transition:transform 7s cubic-bezier(.3,.1,.3,1)}
-#story .sTooth img{display:block;width:100%;filter:drop-shadow(0 40px 50px #000c)}
-#story [data-v=near] .sTooth{transform:translate(-44%,-48%) rotate(2deg) scale(1.3)}#story [data-v=ridge] .sTooth{transform:translate(-50%,-48%) rotate(0) scale(1.18)}
-#story .sTooth span{position:absolute;padding-left:44px;font-size:clamp(14px,1.5vw,19px);white-space:nowrap;text-shadow:0 1px 8px #000,0 0 3px #000;opacity:0;transition:opacity .7s 1.2s}
-#story .sTooth span i{position:absolute;left:0;top:50%;width:36px;height:1px;background:#fff}#story .sTooth span i:before{content:'';position:absolute;left:-4px;top:-4px;width:9px;height:9px;border-radius:50%;background:#ffdc98}
-#story [data-v=ridge] .sTooth span{opacity:1}
-#story [data-l=size]{display:grid;place-items:center;background:radial-gradient(ellipse at 50% 40%,#1c2d2b,#050607 75%)}
-#story .sSize{width:min(980px,84vw);display:grid;gap:34px;margin-bottom:16vh}
-#story .sSize b{display:block;height:clamp(22px,5vh,46px);width:0;border-radius:4px;background:#ffb35c}#story .sSize p+p b{background:#7fa8a0}
-#story .sL.on .sSize b{width:var(--w);transition:width 2.2s cubic-bezier(.2,.7,.2,1) .3s}
-#story .sSize span{display:block;margin-top:8px;font-size:clamp(16px,2vw,24px)}
-#story [data-l=skull],#story [data-l=lost]{background:radial-gradient(ellipse at 50% 42%,#2b2620,#050607 72%)}
-#story [data-l=skull] img,#story [data-l=lost] canvas{position:absolute;left:50%;top:42%;width:min(92vw,112vh);transform:translate(-50%,-50%);transition:transform 9s cubic-bezier(.3,.1,.3,1)}
-#story [data-l=skull][data-v=whole].on img{transform:translate(-50%,-50%) scale(1.08)}#story [data-l=skull][data-v=teeth].on img{transform:translate(-74%,-58%) scale(1.9)}
-#story [data-l=lost]{background:radial-gradient(ellipse at 50% 42%,#1c1a18,#030303 70%)}#story [data-l=lost] canvas{filter:brightness(.62) saturate(.6)}
-#story .sYear{position:absolute;left:0;right:0;top:30%;text-align:center;text-shadow:0 2px 26px #000,0 0 6px #000}
-#story .sYear b{display:block;font:600 clamp(72px,15vw,190px)/1 Georgia,"Songti TC","Noto Serif TC",serif}#story .sYear span{font-size:clamp(17px,2vw,26px)}
-#story .sYear.in{animation:sIn 1.4s both}@keyframes sIn{from{opacity:0;transform:translateY(14px)}}
-#story [data-l=tail]{background:radial-gradient(ellipse at 50% 42%,#12343c,#04090b 75%)}
-#story .sTail{position:absolute;left:50%;top:40%;width:min(94vw,130vh);transform:translate(-50%,-50%);fill:none;stroke:#f0dcb4;stroke-width:4;stroke-linecap:round}
-#story .sTail ellipse{fill:#f0dcb4;stroke:none}#story .sTail .skin{fill:#5fb0a82b;stroke:#8fe0d4;stroke-width:1.5}
-#story .sL.on .sTail g{animation:sIn .7s both;animation-delay:calc(var(--i)*45ms)}
-#story [data-l=split] figure{position:absolute;top:0;bottom:0;width:50%;overflow:hidden;transition:opacity 1s,filter 1s}#story [data-l=split] .b{right:0}
-#story [data-l=split] video{width:100%;height:100%;object-fit:cover}#story [data-l=split] .a video{filter:hue-rotate(150deg) saturate(.7) brightness(.75)}#story [data-l=split] .b video{object-position:22% 50%}
-#story [data-l=split] figcaption{position:absolute;left:0;right:0;top:44%;text-align:center;font:600 clamp(20px,3vw,40px)/1.3 Georgia,"Songti TC","Noto Serif TC",serif;text-shadow:0 2px 18px #000,0 0 5px #000}
-#story [data-l=split][data-v=a] .b,#story [data-l=split][data-v=b] .a{opacity:.22}
-#story [data-l=many]{background:radial-gradient(ellipse at 50% 30%,#3a2a1d,#070504 75%)}
-#story .sRain img{position:absolute;left:var(--x);top:-20vh;width:var(--s);opacity:.8;transform:rotate(var(--r))}#story .sL.on .sRain img{animation:sFall 6.5s cubic-bezier(.3,.2,.6,1) var(--d) both}
-@keyframes sFall{to{top:92vh;transform:rotate(calc(var(--r) + 130deg))}}
-#story [data-l=many] video{position:absolute;left:50%;top:44%;height:66vh;aspect-ratio:9/14;object-fit:cover;object-position:45% 46%;transform:translate(-50%,-50%);border-radius:10px;box-shadow:0 30px 80px #000}
-#story .sPin{position:absolute;left:0;top:0;width:0;height:0;transition:opacity .4s}#story .sPin:before,#story .sPin:after{content:'';position:absolute;border-radius:50%;left:-7px;top:-7px;width:14px;height:14px;background:#ffb35c;box-shadow:0 0 0 3px #0009}#story .sPin:after{background:none;border:2px solid #ffdc98;box-shadow:none;animation:sPing 2.2s infinite}
-@keyframes sPing{to{transform:scale(4.5);opacity:0}}
-#story .sWhen{position:absolute;left:clamp(20px,5vw,80px);top:32%;text-shadow:0 2px 16px #000,0 0 5px #000}#story .sWhen b{display:block;font:600 clamp(28px,4vw,56px)/1.2 Georgia,"Songti TC","Noto Serif TC",serif;color:#ffdc98}#story .sWhen span{font-size:clamp(15px,1.6vw,21px)}
-#story .sHead{position:absolute;left:clamp(20px,5vw,80px);top:clamp(18px,4.5vh,44px);text-shadow:0 1px 10px #000}
-#story .sHead small{font-size:14px;color:#ffdc98}#story .sHead h2{font:600 clamp(21px,2.4vw,32px)/1.25 Georgia,serif}
-#story .sNote{position:absolute;right:clamp(84px,8vw,130px);top:clamp(24px,5vh,50px);max-width:min(46vw,420px);text-align:right;font-size:13px;line-height:1.5;color:#e6e6e0;text-shadow:0 1px 6px #000}
-#story .sClose{position:absolute;right:clamp(14px,3vw,46px);top:clamp(12px,3.4vh,34px);width:48px;height:48px;border-radius:50%;background:#0009;font-size:27px;line-height:1}
-#story .sSay{position:absolute;left:50%;bottom:clamp(96px,14vh,132px);transform:translateX(-50%);width:min(1000px,calc(100vw - 40px));text-align:center;text-shadow:0 2px 14px #000,0 0 4px #000}
-#story .sSay p{font:500 clamp(21px,2.7vw,36px)/1.32 Georgia,serif;text-wrap:balance}#story .sSay p+p{margin-top:8px;font:400 clamp(16px,1.5vw,20px)/1.6 "Segoe UI","Microsoft JhengHei","PingFang TC",sans-serif;color:#e8e4da}
-#story .sBar{position:absolute;left:clamp(14px,5vw,80px);right:clamp(14px,5vw,80px);bottom:max(14px,env(safe-area-inset-bottom));display:flex;align-items:center;gap:14px}
+#story .sFrame{position:absolute;inset:0;container-type:inline-size;cursor:pointer}
+#story .sFrame video{display:block;width:100%;height:100%;background:#000}
+#story .sCap{position:absolute;left:0;right:0;transform:translateY(-50%);text-align:center;font:400 max(14px,1.7cqw)/1.4 "Segoe UI","Microsoft JhengHei","PingFang TC",sans-serif;color:#f5eee1;text-shadow:0 1px 8px #000,0 0 3px #000}
+#story .sWait{display:none;position:absolute;left:50%;top:50%;width:46px;height:46px;margin:-23px;border-radius:50%;border:3px solid #ffffff38;border-top-color:#ffdc98;animation:sSpin 1s linear infinite}#story.wait .sWait{display:block}@keyframes sSpin{to{transform:rotate(1turn)}}
+#story .sShade{position:absolute;inset:0;pointer-events:none;background:linear-gradient(#0009,#0000 20%,#0000 60%,#0009 86%,#000c);transition:opacity .6s}
+#story .sHead,#story .sBar,#story .sClose{transition:opacity .5s}#story.idle .sFrame{cursor:none}#story.idle :is(.sHead,.sBar,.sShade){opacity:0}#story.idle .sClose{opacity:.55}#story.idle .sBar{pointer-events:none}
+@keyframes sIn{from{opacity:0;transform:translateY(14px)}}
+#story .sHead{position:absolute;left:clamp(16px,3cqw,36px);top:clamp(12px,2.4cqw,28px);text-shadow:0 1px 10px #000}
+#story .sHead small{font-size:14px;color:#ffdc98}#story .sHead h2{font:600 clamp(17px,2.3cqw,27px)/1.25 Georgia,serif}
+#story .sNote{position:absolute;right:clamp(70px,7.4cqw,86px);top:clamp(16px,2.4cqw,28px);max-width:min(46cqw,420px);text-align:right;font-size:13px;line-height:1.5;color:#e6e6e0;text-shadow:0 1px 6px #000}
+#story .sClose{position:absolute;z-index:2;right:clamp(8px,1.5cqw,18px);top:clamp(8px,1.4cqw,16px);width:48px;height:48px;border-radius:50%;background:#0009;font-size:27px;line-height:1}
+#story .sSay{position:absolute;left:50%;bottom:clamp(66px,8.6cqw,100px);transform:translateX(-50%);width:min(900px,calc(100cqw - 32px));text-align:center;text-shadow:0 2px 14px #000,0 0 4px #000}
+#story .sSay p{font:500 clamp(18px,2.6cqw,30px)/1.32 Georgia,serif;text-wrap:balance}#story .sSay p+p{margin-top:8px;font:400 clamp(14px,1.55cqw,18px)/1.6 "Segoe UI","Microsoft JhengHei","PingFang TC",sans-serif;color:#e8e4da}
+#story .sBar{position:absolute;left:clamp(10px,2.4cqw,28px);right:clamp(10px,2.4cqw,28px);bottom:clamp(4px,1cqw,12px);display:flex;align-items:center;gap:14px}
 #story .sBar>button{flex:none;width:48px;height:48px;border-radius:50%;background:#ffffff1f;display:grid;place-items:center}#story .sBar>button:hover{background:#ffffff3a}
 #story .sBar svg{width:23px;fill:none;stroke:#fff;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
 #story .sBar ol{flex:1;display:flex;gap:6px;min-width:0}#story .sBar li{flex:1;min-width:0}#story .sBar li button{display:block;width:100%;padding:15px 0 6px;text-align:left}
 #story .sBar li i{display:block;height:4px;border-radius:2px;background:#ffffff40;overflow:hidden}#story .sBar li i:after{content:'';display:block;height:100%;background:#ffdc98;transform:scaleX(var(--p,0));transform-origin:0 0;transition:transform .8s}
 #story .sBar li span{display:block;margin-top:5px;font-size:13px;color:#d5d5cf;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}#story .sBar [aria-current] span{color:#fff;font-weight:600}
 
-#story .sEnd{position:absolute;inset:0;display:grid;place-content:center;justify-items:center;gap:12px;text-align:center;background:#050607e6;padding:20px 20px 90px;animation:sIn .8s both}
-#story .sEnd img{width:min(300px,56vw);margin-bottom:10px}#story .sEnd h2{font:600 clamp(27px,3.8vw,46px)/1.25 Georgia,"Songti TC","Noto Serif TC",serif}#story .sEnd p{font-size:18px;color:#dcd8ce}
+#story .sEnd{position:absolute;inset:0;display:grid;place-content:center;justify-items:center;gap:12px;text-align:center;background:#050607e6;padding:16px 16px 76px;animation:sIn .8s both}
+#story .sEnd img{width:min(240px,24cqw);margin-bottom:6px}#story .sEnd h2{font:600 clamp(22px,3.6cqw,40px)/1.25 Georgia,"Songti TC","Noto Serif TC",serif}#story .sEnd p{font-size:18px;color:#dcd8ce}
 #story .sEnd div{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin-top:14px}#story .sEnd button{min-height:48px;padding:0 22px;border-radius:26px;border:1px solid #ffffff5c}#story .sEnd button:hover{background:#ffffff1f}#story .sEnd button.primary{background:#a8f5db;border-color:#a8f5db;color:#04211a;font-weight:600}
 #story.ended .sSay,#story.ended .sHead,#story.ended .sNote{visibility:hidden}
 .wikiStory{display:inline-block;margin-top:10px;min-height:44px;padding:0 20px;border-radius:24px;border:0;background:#ffdc98;color:#241704;font-weight:600;cursor:pointer}
-@media(max-aspect-ratio:1/1){
- #story [data-l=film] video{position:absolute;top:15%;height:46%}
- #story .sTooth{width:94vw;top:38%}#story [data-v=near] .sTooth,#story [data-v=ridge] .sTooth{transform:translate(-50%,-50%) scale(1.06)}
- #story [data-l=skull] img,#story [data-l=lost] canvas{width:128vw;top:38%}#story .sTail{width:112vw}
- #story [data-l=split] figure{width:100%;height:28%;top:10%;bottom:auto}#story [data-l=split] .b{top:39%;right:auto}#story [data-l=split] figcaption{top:auto;bottom:12px}
- #story .sWhen{top:16%}#story .sNote{top:auto;bottom:80px;left:20px;right:20px;max-width:none;text-align:center;font-size:12px}
- #story .sSay{bottom:118px}#story .sBar{gap:9px}#story .sBar li span{display:none}
- #story .sBar li button{padding:22px 0}
-}
-@media(max-height:520px){#story .sSay{bottom:68px}#story .sSay p{font-size:19px}#story .sSay p+p{font-size:14px;margin-top:2px}#story .sBar li span{display:none}#story .sEnd img{display:none}#story .sEnd{padding-bottom:64px}#story .sBar{bottom:6px}}
-.reduced #story .sTooth,.reduced #story .sL img,.reduced #story .sL canvas{transition:none}.reduced #story .sPin:after,.reduced #story .sRain img{animation:none}.reduced #story .sRain img{top:var(--x)}
-
-#story .sNext{display:none}
-@media(max-height:890px) and (max-aspect-ratio:1/1){#story .sNext{display:block;position:absolute;left:12px;top:84px;min-height:44px;padding:0 4px;font-size:14.5px;color:#a8f5db;text-shadow:0 1px 6px #000}#story.ended .sNext{display:none}}
-/* The film window (src/story-reel.js). */
-#reel{position:fixed;inset:0;z-index:400;color:#fff;overflow:hidden;touch-action:none;background:#02070bb8;font-size:16px;cursor:pointer;animation:sFade .25s both}
-/* The window in the middle. Everything inside is sized from its width (cqw). */
-#reel .sWin{position:absolute;left:50%;top:50%;width:min(1180px,88vw,calc((100vh - 110px)*16/9));width:min(1180px,88vw,calc((100dvh - 110px)*16/9));aspect-ratio:16/9;transform:translate(-50%,-50%);container-type:inline-size;overflow:hidden;border-radius:18px;background:#050607;box-shadow:0 0 0 1px #ffffff26,0 30px 90px #000c;cursor:default}
-@keyframes sFade{from{opacity:0}}
-#reel .sNext{display:none}
-#reel[hidden],#reel [hidden]{display:none}#reel *{box-sizing:border-box}
-#reel p,#reel h2,#reel ol,#reel figure{margin:0;padding:0;list-style:none}
-#reel button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
-#reel button:focus-visible{outline:2px solid #ffdc98;outline-offset:3px;border-radius:6px}
-#reel .sFrame{position:absolute;inset:0;container-type:inline-size;cursor:pointer}
-#reel .sFrame video{display:block;width:100%;height:100%;background:#000}
-#reel .sCap{position:absolute;left:0;right:0;transform:translateY(-50%);text-align:center;font:400 max(14px,1.7cqw)/1.4 "Segoe UI","Microsoft JhengHei","PingFang TC",sans-serif;color:#f5eee1;text-shadow:0 1px 8px #000,0 0 3px #000}
-#reel .sWait{display:none;position:absolute;left:50%;top:50%;width:46px;height:46px;margin:-23px;border-radius:50%;border:3px solid #ffffff38;border-top-color:#ffdc98;animation:sSpin 1s linear infinite}#reel.wait .sWait{display:block}@keyframes sSpin{to{transform:rotate(1turn)}}
-#reel .sShade{position:absolute;inset:0;pointer-events:none;background:linear-gradient(#0009,#0000 20%,#0000 60%,#0009 86%,#000c);transition:opacity .6s}
-#reel .sHead,#reel .sBar,#reel .sClose{transition:opacity .5s}#reel.idle .sFrame{cursor:none}#reel.idle :is(.sHead,.sBar,.sShade){opacity:0}#reel.idle .sClose{opacity:.55}#reel.idle .sBar{pointer-events:none}
-@keyframes sIn{from{opacity:0;transform:translateY(14px)}}
-#reel .sHead{position:absolute;left:clamp(16px,3cqw,36px);top:clamp(12px,2.4cqw,28px);text-shadow:0 1px 10px #000}
-#reel .sHead small{font-size:14px;color:#ffdc98}#reel .sHead h2{font:600 clamp(17px,2.3cqw,27px)/1.25 Georgia,serif}
-#reel .sNote{position:absolute;right:clamp(70px,7.4cqw,86px);top:clamp(16px,2.4cqw,28px);max-width:min(46cqw,420px);text-align:right;font-size:13px;line-height:1.5;color:#e6e6e0;text-shadow:0 1px 6px #000}
-#reel .sClose{position:absolute;z-index:2;right:clamp(8px,1.5cqw,18px);top:clamp(8px,1.4cqw,16px);width:48px;height:48px;border-radius:50%;background:#0009;font-size:27px;line-height:1}
-#reel .sSay{position:absolute;left:50%;bottom:clamp(66px,8.6cqw,100px);transform:translateX(-50%);width:min(900px,calc(100cqw - 32px));text-align:center;text-shadow:0 2px 14px #000,0 0 4px #000}
-#reel .sSay p{font:500 clamp(18px,2.6cqw,30px)/1.32 Georgia,serif;text-wrap:balance}#reel .sSay p+p{margin-top:8px;font:400 clamp(14px,1.55cqw,18px)/1.6 "Segoe UI","Microsoft JhengHei","PingFang TC",sans-serif;color:#e8e4da}
-#reel .sBar{position:absolute;left:clamp(10px,2.4cqw,28px);right:clamp(10px,2.4cqw,28px);bottom:clamp(4px,1cqw,12px);display:flex;align-items:center;gap:14px}
-#reel .sBar>button{flex:none;width:48px;height:48px;border-radius:50%;background:#ffffff1f;display:grid;place-items:center}#reel .sBar>button:hover{background:#ffffff3a}
-#reel .sBar svg{width:23px;fill:none;stroke:#fff;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
-#reel .sBar ol{flex:1;display:flex;gap:6px;min-width:0}#reel .sBar li{flex:1;min-width:0}#reel .sBar li button{display:block;width:100%;padding:15px 0 6px;text-align:left}
-#reel .sBar li i{display:block;height:4px;border-radius:2px;background:#ffffff40;overflow:hidden}#reel .sBar li i:after{content:'';display:block;height:100%;background:#ffdc98;transform:scaleX(var(--p,0));transform-origin:0 0;transition:transform .8s}
-#reel .sBar li span{display:block;margin-top:5px;font-size:13px;color:#d5d5cf;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}#reel .sBar [aria-current] span{color:#fff;font-weight:600}
-
-#reel .sEnd{position:absolute;inset:0;display:grid;place-content:center;justify-items:center;gap:12px;text-align:center;background:#050607e6;padding:16px 16px 76px;animation:sIn .8s both}
-#reel .sEnd img{width:min(240px,24cqw);margin-bottom:6px}#reel .sEnd h2{font:600 clamp(22px,3.6cqw,40px)/1.25 Georgia,"Songti TC","Noto Serif TC",serif}#reel .sEnd p{font-size:18px;color:#dcd8ce}
-#reel .sEnd div{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin-top:14px}#reel .sEnd button{min-height:48px;padding:0 22px;border-radius:26px;border:1px solid #ffffff5c}#reel .sEnd button:hover{background:#ffffff1f}#reel .sEnd button.primary{background:#a8f5db;border-color:#a8f5db;color:#04211a;font-weight:600}
-#reel.ended .sSay,#reel.ended .sHead,#reel.ended .sNote{visibility:hidden}
-#reel .sBar time{flex:none;font-size:14px;color:#e6e6e0;font-variant-numeric:tabular-nums}
+#story .sBar time{flex:none;font-size:14px;color:#e6e6e0;font-variant-numeric:tabular-nums}
 /* Upright phones: the picture on top of the window, words and controls under it. */
 @media(max-aspect-ratio:1/1){
- #reel .sWin{width:min(94vw,640px);aspect-ratio:auto;height:calc(min(94vw,640px)*9/16 + 306px)}
- #reel .sNext{display:block;position:absolute;left:14px;right:14px;bottom:2px;min-height:44px;font-size:14.5px;color:#a8f5db;border-top:1px solid #ffffff1f}#reel.ended :is(.sNext,.sBar){visibility:hidden}
- #reel .sFrame{inset:0 0 auto;height:auto;aspect-ratio:16/9}#reel .sShade,#reel .sHead small{display:none}
- #reel .sHead{top:calc(56.25cqw + 10px);left:16px;right:16px;text-align:center}#reel .sHead h2{font-size:15px;color:#ffdc98}
- #reel .sSay{bottom:auto;top:calc(56.25cqw + 36px)}#reel .sSay p{font-size:19px}#reel .sSay p+p{font-size:15px;margin-top:5px}
- #reel .sNote{top:auto;bottom:108px;left:14px;right:14px;max-width:none;text-align:center;font-size:11.5px;line-height:1.35}
- #reel .sBar{gap:9px;bottom:52px}#reel.idle :is(.sHead,.sBar){opacity:1}#reel.idle .sBar{pointer-events:auto}
- #reel .sBar li span{display:none}#reel .sBar li button{padding:22px 0}#reel .sEnd{padding:20px 16px;gap:9px}#reel .sEnd h2{font-size:22px}#reel .sEnd p{font-size:16px}#reel .sEnd div{gap:8px;margin-top:6px}#reel .sEnd button{min-height:44px;padding:0 16px;font-size:15px}
+ #story .sWin{width:min(94vw,640px);aspect-ratio:auto;height:calc(min(94vw,640px)*9/16 + 306px)}
+ #story .sNext{display:block;position:absolute;left:14px;right:14px;bottom:2px;min-height:44px;font-size:14.5px;color:#a8f5db;border-top:1px solid #ffffff1f}#story.ended :is(.sNext,.sBar){visibility:hidden}
+ #story .sFrame{inset:0 0 auto;height:auto;aspect-ratio:16/9}#story .sShade,#story .sHead small{display:none}
+ #story .sHead{top:calc(56.25cqw + 10px);left:16px;right:16px;text-align:center}#story .sHead h2{font-size:15px;color:#ffdc98}
+ #story .sSay{bottom:auto;top:calc(56.25cqw + 36px)}#story .sSay p{font-size:19px}#story .sSay p+p{font-size:15px;margin-top:5px}
+ #story .sNote{top:auto;bottom:108px;left:14px;right:14px;max-width:none;text-align:center;font-size:11.5px;line-height:1.35}
+ #story .sBar{gap:9px;bottom:52px}#story.idle :is(.sHead,.sBar){opacity:1}#story.idle .sBar{pointer-events:auto}
+ #story .sBar li span{display:none}#story .sBar li button{padding:22px 0}#story .sEnd{padding:20px 16px;gap:9px}#story .sEnd h2{font-size:22px}#story .sEnd p{font-size:16px}#story .sEnd div{gap:8px;margin-top:6px}#story .sEnd button{min-height:44px;padding:0 16px;font-size:15px}
 }
 /* Phones held sideways. */
-@media(max-height:520px) and (min-aspect-ratio:1/1){#reel .sWin{width:min(92vw,calc((100vh - 24px)*16/9));width:min(92vw,calc((100dvh - 24px)*16/9));border-radius:12px}#reel .sSay{bottom:58px}#reel .sSay p{font-size:17px}#reel .sSay p+p{font-size:13px;margin-top:2px}#reel .sBar li span,#reel .sEnd img{display:none}#reel .sEnd{padding-bottom:58px;gap:6px}#reel .sBar{bottom:2px}}
-@media(prefers-reduced-motion:reduce){#reel{animation:none}}
+@media(max-height:520px) and (min-aspect-ratio:1/1){#story .sWin{width:min(92vw,calc((100vh - 24px)*16/9));width:min(92vw,calc((100dvh - 24px)*16/9));border-radius:12px}#story .sSay{bottom:58px}#story .sSay p{font-size:17px}#story .sSay p+p{font-size:13px;margin-top:2px}#story .sBar li span,#story .sEnd img{display:none}#story .sEnd{padding-bottom:58px;gap:6px}#story .sBar{bottom:2px}}
+@media(prefers-reduced-motion:reduce){#story{animation:none}}
 /* The bar of the narrated tours (src/voice.js). The page gives up --tourH at the bottom, so nothing is covered. */
 body.touring{--tourH:138px}
 body.touring #screen{height:calc(100dvh - var(--tourH));--unit:calc(100dvh - var(--tourH) - var(--head) - var(--foot))}body.touring #workspace{height:calc(100dvh - var(--tourH) - var(--head) - var(--foot))}
-body.touring :is(#storyCard,#storyMore){display:none!important}
+body.touring :is(#storyCard,.storyRow){display:none!important}
 #tour{position:fixed;z-index:300;left:0;right:0;bottom:0;height:var(--tourH);display:grid;grid-template-columns:auto minmax(0,1fr) auto auto;align-items:center;gap:20px;padding:10px clamp(14px,2.2vw,34px);background:#04131af2;border-top:1px solid #ffdc984d;color:#f7f3ea;font-size:15px}
 #tour[hidden],#tour [hidden]{display:none!important}#tour *{box-sizing:border-box}#tour p,#tour ol{margin:0;padding:0;list-style:none}
 #tour button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}#tour button:focus-visible{outline:2px solid #ffdc98;outline-offset:2px}
@@ -2071,7 +1998,6 @@ const picks=[["Mineralogy","MC - M74103","CALCITE","Calcite","Calcit","Elmwood-M
 const eraFrames=[[538.8,"Terreneuvium","Die erste Serie des Kambriums","era-terreneuvian"],[521,"2. Serie","Das Kambrium, in dem sich Trilobiten bereits in den Schelfmeeren ausbreiten","era-cambrian-2"],[506.5,"Miaolingium","Meeresboden im mittleren Kambrium","era-miaolingian"],[497,"Furongium","Die letzte Serie des Kambriums","era-furongian"],[486.9,"Unterordovizium","Meeresboden im Unterordovizium","era-ordovician-early"],[471.3,"Mittelordovizium","Meeresboden im Mittelordovizium","era-ordovician-middle"],[458.2,"Oberordovizium","Meeresboden im Oberordovizium","era-ordovician-late"],[443.1,"Llandovery","Das früheste Flachmeer des Silurs","era-llandovery"],[432.9,"Wenlock","Silurische Küste, über und unter Wasser","era-wenlock"],[426.7,"Ludlow","Küstennähe im späteren Silur","era-ludlow"],[419.6,"Unterdevon","Land im Unterdevon, die Pflanzen sind noch niedrig","era-devonian-early"],[393.5,"Mitteldevon","Meer und Feuchtgebiete im Mitteldevon","era-devonian-middle"],[382.3,"Oberdevon","Küste im Oberdevon","era-devonian-late"],[358.9,"Unteres Mississippium","Die erste Serie des Karbons","era-miss-early"],[346.7,"Mittleres Mississippium","Flachmeer im Mittleren Mississippium","era-miss-middle"],[330.3,"Oberes Mississippium","Ufer im Oberen Mississippium","era-miss-late"],[323.4,"Unteres Pennsylvanium","Frühe Kohlesümpfe","era-penn-early"],[315.2,"Mittleres Pennsylvanium","Feuchtgebiet im Mittleren Pennsylvanium","era-penn-middle"],[307,"Oberes Pennsylvanium","Flussaue im Oberen Pennsylvanium","era-penn-late"],[298.9,"Cisuralium","Die erste Serie des Perms","era-cisuralian"],[274.4,"Guadalupium","Flussaue im mittleren Perm","era-guadalupian"],[259.5,"Lopingium","Die letzte Serie des Perms","era-lopingian"],[251.9,"Untertrias","Flussebene in der Untertrias","era-triassic-early"],[246.7,"Mitteltrias","Flussebene in der Mitteltrias","era-triassic-middle"],[237,"Obertrias","Flussebene in der Obertrias","era-triassic-late"],[201.4,"Unterjura","Flusstal im Unterjura","era-jurassic-early"],[174.7,"Mitteljura","Flusstal im Mitteljura","era-jurassic-middle"],[161.5,"Oberjura","Flusstal im Oberjura","era-jurassic-late"],[143.1,"Unterkreide","Feuchtes Waldland in der Unterkreide","era-cretaceous-early"],[100.5,"Oberkreide","Seeufer in der Oberkreide","era-cretaceous-late"],[86,"Meere der Oberkreide","Riesiger Flossenkrake und Mosasaurier; der Kampf ist erdacht","era-cretaceous-late-sea"],[66,"Paläozän","Die ersten Wälder des Känozoikums","era-paleocene"],[56,"Eozän","Warme Wälder des Eozäns","era-eocene"],[33.9,"Oligozän","Kühlere Wälder im Oligozän","era-oligocene"],[23.04,"Miozän","Lichte Wälder und Grasland im Miozän","era-miocene"],[5.33,"Pliozän","Baumsavanne im Pliozän","era-pliocene"],[2.58,"Pleistozän","Eisrandebene im Pleistozän","era-pleistocene"],[0.0117,"Holozän","Die Zeit nach der letzten Eiszeit","era-holocene"],[0,"Heute","Hier beginnt die Reise. Jeder Schritt der Zeitreise führt eine Epoche zurück.","era-today"]],paleoData={"ages":[0,5,10,15,20,25,30,35,40,45,50,55,60,65,70,75,80,90,100,110,120,130,140,150,160,170,180,190,200,210,220,230,240,250,260,270,280,290,300,310,320,330,340,350,360,370,380,390.5,400,410,420,430,440,445,450,460,470,480,490,500,510,520,530,540],"tracks":[[[4.6,101.1],[4,101.53],[3.54,101.69],[3.14,103.01],[2.82,104.36],[2.89,105.43],[3.06,106.43],[3.57,105.58],[3.93,104.91],[3.73,106.2],[3.6,107.08],[4.14,107.89],[3.88,107.24],[3.28,106.2],[2.27,106.84],[0.72,108.91],[2.65,109.55],[5.59,110.61],[8.19,112.75],[5.96,116.55],[5.44,119.79],[4.08,116.04],[3.96,114.62],[3.89,113.78],[4.49,114.12],[6.58,115],[8.57,115.27],[11.31,113.38],[15.45,108.23],[13.04,101.03],[7.19,95.54],[0.97,96.18],[-5.17,99.93],[-16.76,102.2],[-25.45,105.74],[-30.76,110.74],[-31.9,115.54],[-30.49,120.04],[-29.43,125.17],[-27.28,127.69],[-22.69,125.25],[-18.12,122.86],[-13.57,120.49],[-6.15,118.68],[2,117.05],[4.84,121.2],[5.96,127.76],[7.81,134.52],[10.03,140.49],[13.66,141.32],[17.58,138.11],[21.05,134.3],[23.97,129.91],[25.37,129.42],[26.96,131.81],[30.05,136.76],[32.99,141.98],[35.75,147.52],[38.29,153.4],[40.57,159.65],[42.54,166.27],[44.07,170.6],[45.35,172.5],[46.51,174.59]],[[47,-101],[47.2,-99.87],[47.38,-98.72],[47.58,-97.6],[47.76,-96.46],[47.77,-95.12],[47.75,-93.77],[48.11,-92.12],[48.55,-90.3],[49.33,-87.48],[50.33,-84.3],[51.18,-81.04],[51.65,-78.51],[52.08,-76.17],[52.84,-72.66],[54.04,-67.68],[51.69,-64.79],[48.04,-63.14],[44.51,-59.14],[45.9,-53.91],[45.38,-49.21],[44.23,-48.86],[43.24,-48.49],[42.36,-47.74],[40.43,-44.64],[36.65,-40.49],[33.73,-38.28],[31,-39.73],[26.45,-41.98],[23.15,-41.76],[21.05,-39.51],[16.35,-34.41],[10,-28.86],[13.82,-25.86],[15.99,-23.54],[16.68,-22.16],[14.01,-23.08],[9.97,-25.06],[7.24,-26.18],[5.24,-27.49],[2.41,-30.45],[-0.36,-33.45],[-3.06,-36.51],[-9.07,-38.45],[-15.96,-39.94],[-20.47,-40.36],[-23.94,-40.37],[-27.59,-40.42],[-30.89,-40.49],[-27.07,-44.96],[-17.99,-51.29],[-12.51,-55.82],[-10.98,-59.28],[-10.83,-61.04],[-11.49,-62.84],[-12.52,-66.55],[-13.14,-70.37],[-13.35,-74.24],[-13.13,-78.12],[-12.51,-81.93],[-11.48,-85.64],[-14.58,-88.69],[-22.05,-91.39],[-29.45,-94.48]],[[23.6,120.1],[23.74,119.65],[23.95,118.96],[24.36,119.18],[24.81,119.39],[25.55,119.37],[26.34,119.28],[26.63,118.44],[26.83,117.79],[26.84,117.48],[26.76,116.77],[27.05,117.06],[26.97,115.91],[26.57,114.25],[25.71,114.35],[24.31,115.86],[26.34,116.19],[29.18,117.69],[31.86,119.69],[29.62,123.43],[28.97,127.11],[26.73,125.88],[26.32,125.15],[25.92,125.03],[26.44,125.56],[28.35,126.95],[29.97,128.08],[32.09,127.54],[34.2,124.6],[32.56,117.27],[28.28,110.56],[24.77,108.18],[22.09,107.58],[13.38,108.93],[5.57,109.79],[-1.71,109.66],[-4.44,107.44],[-2.87,106.23],[-1.31,104.97],[-1.62,102.43],[-2.9,99.34],[-3.53,95.21],[-4.55,91.01],[-3.15,89.47],[-0.67,89.92],[-1.1,95.34],[-2.49,102.6],[-3.17,110.34],[-3.1,117.37],[-2.14,119.85],[-1.01,118.93],[-0.03,117.85],[0.79,116.64],[1.68,117.09],[3.38,119.15],[6.74,123.34],[10.03,127.6],[13.23,131.98],[16.32,136.5],[19.28,141.18],[22.08,146.06],[24.65,148.44],[27.15,148.27],[29.65,148.24]],[[59,15],[59.1,14.68],[59.32,13.9],[59.25,13.35],[59.18,12.79],[58.94,11.84],[58.7,10.77],[57.96,10.07],[57.21,9.74],[56.08,10.46],[54.92,10.91],[54.31,11.3],[53.24,11.24],[51.98,11.23],[50.99,13.29],[49.97,17.33],[48.92,15.8],[49.22,13.37],[48.12,12.8],[48.68,19.01],[49.09,22.91],[49.9,22.08],[50.43,21.17],[51.17,20.76],[50.41,20.97],[49.14,20.54],[48.66,19.67],[48.99,15.62],[48.65,8.78],[46.09,6.41],[41.74,8.11],[34.31,11.68],[25.52,15.66],[24.85,20.5],[23.57,23.69],[22,25.26],[19.15,23.58],[15.67,20.69],[12.39,19.13],[9.51,17.6],[6.78,14.39],[3.99,11.26],[1.14,8.2],[-2.36,6.2],[-6.17,4.8],[-9.25,4.79],[-11.97,5.35],[-14.81,6.06],[-17.34,6.82],[-16.97,2.51],[-13.59,-4.75],[-16.18,-6.82],[-25.93,-6.23],[-29.51,-6.22],[-31.12,-6.49],[-34.21,-7.72],[-36.96,-9.87],[-39.17,-12.9],[-40.68,-16.66],[-41.35,-20.88],[-41.13,-25.2],[-42.63,-26.9],[-46.49,-25.72],[-50.25,-23.88]],[[25.04,121.55],[25.22,121.05],[25.47,120.31],[25.93,120.47],[26.42,120.61],[27.21,120.53],[28.03,120.38],[28.36,119.47],[28.59,118.77],[28.63,118.36],[28.58,117.56],[28.88,117.83],[28.81,116.64],[28.43,114.92],[27.58,114.96],[26.2,116.41],[28.23,116.72],[31.07,118.27],[33.75,120.27],[31.51,124],[30.85,127.72],[28.54,126.71],[28.11,126.04],[27.68,125.99],[28.19,126.54],[30.08,127.99],[31.66,129.21],[33.72,128.82],[35.7,126.12],[33.96,118.9],[29.78,112],[26.52,109.14],[24.01,107.98],[15.33,109.06],[7.52,109.88],[0.23,109.91],[-2.49,107.62],[-0.95,105.88],[0.44,104.1],[-0.17,101.12],[-1.84,97.69],[-3.06,93.31],[-4.79,89.06],[-4.1,87.76],[-2.2,88.7],[-2.83,94.42],[-4.29,101.85],[-5.05,109.78],[-5.02,116.99],[-4.09,119.71],[-2.96,119.07],[-1.94,118.28],[-1.04,117.34],[-0.12,117.86],[1.58,119.92],[4.93,124.08],[8.2,128.31],[11.39,132.65],[14.46,137.13],[17.4,141.76],[20.18,146.57],[22.74,148.86],[25.21,148.59],[27.7,148.46]],[[-18.5,-44.2],[-18.41,-43.49],[-18.35,-41.82],[-18.35,-40.6],[-18.35,-39.37],[-18.7,-38.37],[-19.1,-37.23],[-19.52,-36.32],[-19.99,-35.68],[-20.5,-34.62],[-21.06,-33.47],[-21.5,-32.28],[-21.93,-31.6],[-22.31,-31.11],[-22.3,-29.52],[-21.89,-26.56],[-23.73,-24.24],[-24.64,-20.67],[-25.75,-17.55],[-22.06,-14.27],[-18.87,-11.41],[-17.33,-10.99],[-16.3,-10.2],[-15.16,-10.17],[-13.97,-10.61],[-14.31,-10.11],[-14.64,-9.61],[-15.99,-9.16],[-18.35,-8.63],[-21.51,-8.55],[-25.47,-9.29],[-32.41,-8.17],[-40.73,-6.71],[-38.65,-9.92],[-37.37,-12.36],[-37.07,-14.4],[-39.78,-17.02],[-43.77,-20.17],[-46.48,-23.84],[-48.95,-26.44],[-53.14,-26.65],[-57.33,-26.47],[-61.5,-25.77],[-67.32,-17.85],[-72.38,-1.84],[-77.24,5.01],[-82.59,1.15],[-87.45,-38.03],[-85.43,-125.25],[-78.69,-144.53],[-70.49,-151.2],[-62.21,-154.23],[-53.89,-156.13],[-51.46,-156.63],[-51.63,-156.74],[-51.96,-157],[-52.27,-157.32],[-52.55,-157.68],[-52.82,-158.09],[-53.06,-158.54],[-53.27,-159.04],[-53.57,-162.42],[-53.7,-168.72],[-53.44,-175]],[[-42.2,144.6],[-45.7,144.08],[-49.12,143.6],[-51.35,143.42],[-53.57,143.35],[-56.12,143.36],[-58.67,143.57],[-61.02,144.65],[-62.93,145.76],[-64.15,149.14],[-64.28,151.2],[-64.41,151.88],[-64.37,152.12],[-64.5,152.36],[-65.57,155.89],[-67.18,159.83],[-66.64,157.56],[-71.19,142.15],[-72.41,129.48],[-76.03,121.55],[-80.87,98.54],[-82.38,65.02],[-79.12,46.57],[-74.3,47.59],[-69.43,47.92],[-66.15,50.91],[-65.06,51.29],[-62.95,54.53],[-59.62,59.49],[-59.88,63.98],[-63.77,70.39],[-67.66,88.73],[-68.37,115.63],[-74.72,124.97],[-78.71,140.17],[-80.08,158.73],[-77.4,167.06],[-73.29,168.27],[-70.11,172.63],[-67.36,172.69],[-63.78,163.78],[-59.85,156.81],[-55.68,151.21],[-49.15,144.79],[-41.72,139.75],[-37.5,146.22],[-33.99,156.51],[-29.54,166.41],[-25,174.64],[-18.4,178],[-10.78,177.72],[-3.18,176.99],[4.35,175.8],[6.85,176.25],[7.45,178.51],[8.46,-176.92],[9.2,-172.28],[9.66,-167.6],[9.84,-162.9],[9.74,-158.19],[9.35,-153.5],[8.55,-151.62],[7.58,-152.55],[6.68,-153.54]],[[60.39,5.32],[60.47,4.96],[60.64,4.1],[60.55,3.56],[60.45,3.01],[60.15,2.12],[59.86,1.09],[59.11,0.59],[58.35,0.46],[57.28,1.48],[56.19,2.22],[55.57,2.74],[54.56,2.92],[53.42,3.2],[52.59,5.5],[51.79,9.82],[50.51,8.34],[50.41,5.73],[48.99,5.25],[49.83,11.44],[50.26,15.27],[50.98,14.29],[51.45,13.27],[52.12,12.73],[51.24,13.04],[49.59,12.78],[48.75,11.98],[48.61,7.93],[47.56,1.36],[44.75,-0.56],[40.56,1.56],[33.23,5.71],[24.46,10.19],[24.37,14.94],[23.5,18.16],[22.17,19.79],[19.24,18.21],[15.57,15.42],[12.24,13.94],[9.38,12.46],[6.55,9.29],[3.67,6.19],[0.75,3.14],[-3.18,1.18],[-7.49,-0.13],[-10.85,-0.11],[-13.75,0.47],[-16.77,1.2],[-19.47,1.97],[-18.68,-2.5],[-14.5,-9.9],[-16.45,-12.1],[-25.84,-11.87],[-29.07,-12.02],[-30.09,-12.26],[-32.02,-13.18],[-33.71,-14.65],[-35.04,-16.6],[-35.93,-18.92],[-36.3,-21.46],[-36.13,-24.04],[-37.74,-25.13],[-41.5,-24.49],[-45.19,-23.32]],[[41.79,120.85],[41.64,119.99],[41.56,118.96],[41.66,118.6],[41.77,118.24],[42.17,117.74],[42.6,117.19],[42.95,116.1],[43.2,115.18],[43.22,114.39],[43.14,113.19],[43.39,113.23],[43.23,111.6],[42.72,109.38],[41.76,109.06],[40.24,110.17],[42.19,110.03],[45.12,111.63],[47.73,113.14],[45.5,117.13],[44.96,121.3],[43.17,122.74],[42.84,122.72],[42.5,123.36],[43.03,124.06],[44.96,125.91],[46.6,127.9],[48.69,128.85],[51.57,128.9],[51.61,123.84],[49.24,115.58],[47.05,107.3],[44.36,100.27],[35.84,100.81],[28.4,102.8],[21.66,105.67],[18.83,103.55],[19.09,98.04],[18.46,92.85],[15.21,88.09],[10.47,82.3],[4.77,75.94],[-2.46,70.97],[-7.53,70.82],[-10.56,74.94],[-13.12,82.51],[-15.64,90.91],[-17.45,100.04],[-18.28,108.49],[-18.31,113.04],[-17.99,114.62],[-17.44,116.13],[-16.68,117.53],[-15.74,118.71],[-14.05,120.67],[-10.71,124.58],[-7.44,128.52],[-4.25,132.49],[-1.17,136.53],[1.8,140.65],[4.63,144.87],[7.27,146.46],[9.87,145.41],[12.51,144.46]],[[51.4,-116.5],[51.65,-115.4],[51.89,-114.29],[52.17,-113.18],[52.44,-112.06],[52.61,-110.63],[52.74,-109.17],[53.32,-107.5],[54,-105.66],[55.1,-102.86],[56.48,-99.7],[57.64,-96.46],[58.42,-94.12],[59.15,-91.92],[60.16,-88.8],[61.61,-84.41],[59.54,-80.47],[55.72,-78.37],[52.33,-73.75],[53.6,-69.69],[52.9,-65.6],[51.39,-65.76],[50.1,-65.83],[48.85,-65.58],[46.93,-61.9],[43.07,-56.79],[39.89,-54.06],[36.67,-55.2],[31.49,-56.96],[28.44,-56.21],[27.36,-53.26],[24.11,-46.88],[19.12,-39.88],[23.75,-36.34],[26.57,-33.45],[27.7,-31.55],[25.29,-31.95],[21.44,-33.47],[19.01,-34.04],[17.29,-34.81],[14.62,-37.44],[12.01,-40.11],[9.48,-42.83],[3.38,-44.93],[-3.65,-46.77],[-8.14,-47.27],[-11.54,-47.26],[-15.11,-47.31],[-18.34,-47.4],[-14.2,-50.96],[-4.8,-56.18],[0.73,-60.46],[2.15,-64.23],[2.37,-65.8],[1.95,-66.89],[1.27,-69.13],[0.85,-71.43],[0.67,-73.76],[0.75,-76.09],[1.07,-78.41],[1.65,-80.67],[-1.77,-82.89],[-9.36,-85.19],[-16.91,-87.63]],[[23.9,120.9],[24.06,120.44],[24.29,119.74],[24.74,119.95],[25.21,120.14],[25.98,120.11],[26.79,120],[27.1,119.15],[27.33,118.49],[27.36,118.14],[27.31,117.41],[27.6,117.7],[27.53,116.54],[27.15,114.86],[26.3,114.94],[24.91,116.42],[26.95,116.75],[29.79,118.28],[32.47,120.29],[30.23,124.02],[29.57,127.71],[27.26,126.54],[26.84,125.82],[26.42,125.72],[26.93,126.26],[28.82,127.67],[30.42,128.83],[32.5,128.34],[34.54,125.46],[32.84,118.15],[28.61,111.38],[25.26,108.87],[22.73,108.09],[14.08,109.32],[6.27,110.16],[-1.05,110.09],[-3.75,107.85],[-2.11,106.44],[-0.52,104.95],[-0.86,102.2],[-2.23,98.92],[-3.03,94.6],[-4.3,90.25],[-3.21,88.68],[-1.02,89.21],[-1.57,94.7],[-3.02,102.01],[-3.76,109.81],[-3.74,116.9],[-2.83,119.46],[-1.75,118.64],[-0.8,117.68],[0,116.58],[0.89,117.06],[2.59,119.12],[5.95,123.29],[9.24,127.54],[12.44,131.9],[15.54,136.4],[18.5,141.05],[21.3,145.89],[23.89,148.23],[26.39,148.02],[28.9,147.94]],[[39.3,-113.3],[39.48,-112.06],[39.65,-110.81],[39.85,-109.6],[40.03,-108.38],[40.11,-106.99],[40.13,-105.59],[40.67,-104.25],[41.3,-102.78],[42.36,-100.48],[43.69,-97.93],[44.82,-95.24],[45.59,-93.44],[46.32,-91.83],[47.32,-89.1],[48.78,-85.09],[46.73,-81.88],[42.9,-79.45],[39.52,-75.09],[40.78,-70.62],[40.07,-66.14],[38.55,-65.71],[37.27,-65.37],[36.03,-64.62],[34.1,-61.08],[30.24,-56.12],[27.07,-53.25],[23.87,-53.99],[18.74,-55.31],[15.66,-54.95],[14.53,-53.13],[11.35,-48.44],[6.68,-43.14],[11.55,-40.55],[14.63,-38.52],[16.01,-37.26],[13.79,-38.02],[10.13,-39.8],[7.98,-40.8],[6.56,-42.01],[4.08,-44.88],[1.69,-47.81],[-0.6,-50.82],[-6.7,-52.9],[-13.76,-54.78],[-18.15,-55.54],[-21.4,-55.85],[-24.79,-56.29],[-27.86,-56.78],[-23.36,-60.48],[-13.6,-65.67],[-8.05,-69.85],[-6.88,-73.37],[-6.54,-75.06],[-6.45,-76.62],[-6.02,-79.71],[-5.27,-82.73],[-4.19,-85.65],[-2.82,-88.43],[-1.16,-91.05],[0.76,-93.48],[-1.85,-95.74],[-9.1,-98.19],[-16.25,-101.01]],[[-22.9,134.4],[-26.45,133.28],[-29.92,132.11],[-32.3,131.07],[-34.68,130.04],[-37.4,128.87],[-40.14,127.7],[-42.87,126.74],[-45.28,125.46],[-46.92,126.92],[-47.44,127.83],[-47.71,128.05],[-47.79,128],[-48.03,127.85],[-49.51,129.53],[-51.48,131.14],[-50.54,130.4],[-51.8,123.67],[-51.86,118.6],[-55.16,113.46],[-59.88,105.96],[-63.03,99.38],[-62.47,91.12],[-58.33,84.43],[-53.87,79.32],[-50.3,78.3],[-49.28,77.99],[-46.63,78.39],[-42.34,79.18],[-41.71,81.36],[-44.55,85.77],[-46.96,96.59],[-47.43,110.66],[-54.03,114.68],[-58.72,119.21],[-61.47,123.92],[-60.46,128.35],[-57.72,131.66],[-56.28,135.66],[-54.33,137.4],[-49.77,134.18],[-45.19,131.33],[-40.6,128.72],[-33.25,126.15],[-25.16,123.95],[-21.8,129.9],[-19.74,138.99],[-16.72,148.13],[-13.33,155.99],[-8.06,159.08],[-1.95,158.43],[4.06,157.17],[9.91,155.29],[12.1,155.53],[13.23,157.88],[15.33,162.69],[17.19,167.65],[18.79,172.75],[20.1,177.99],[21.12,-176.65],[21.82,-171.21],[22.07,-168.45],[22.12,-168.42],[22.16,-168.38]],[[38.5,-92.5],[38.66,-91.41],[38.81,-90.31],[38.95,-89.26],[39.08,-88.21],[39.02,-87.03],[38.91,-85.86],[39.15,-84.44],[39.45,-82.88],[40.07,-80.4],[40.87,-77.63],[41.57,-74.76],[41.92,-72.62],[42.22,-70.69],[42.89,-67.48],[44,-62.81],[41.61,-60.33],[38.07,-58.47],[34.56,-54.64],[35.99,-49.2],[35.54,-44.27],[34.52,-43.56],[33.65,-42.91],[32.91,-41.83],[31.03,-38.78],[27.35,-34.66],[24.59,-32.29],[22.1,-33.42],[17.92,-35.3],[14.58,-35.28],[12.07,-33.76],[6.87,-29.73],[0.09,-25.27],[3.65,-23.1],[5.66,-21.47],[6.26,-20.61],[3.55,-21.8],[-0.51,-23.96],[-3.26,-25.44],[-5.29,-27.12],[-8.12,-30.27],[-10.89,-33.49],[-13.59,-36.8],[-19.6,-38.53],[-26.49,-39.7],[-31,-40.07],[-34.47,-40.17],[-38.12,-40.32],[-41.42,-40.49],[-37.58,-45.76],[-28.42,-52.87],[-22.92,-57.52],[-21.43,-60.72],[-21.25,-62.63],[-21.81,-65.03],[-22.54,-69.96],[-22.73,-74.96],[-22.38,-79.94],[-21.5,-84.83],[-20.11,-89.54],[-18.24,-94.01],[-20.76,-97.64],[-27.92,-101.05],[-34.89,-105.15]],[[41.4,-81.7],[41.51,-80.57],[41.61,-79.43],[41.68,-78.33],[41.74,-77.23],[41.56,-76.03],[41.34,-74.84],[41.4,-73.33],[41.51,-71.67],[41.83,-69.03],[42.3,-66.06],[42.7,-63.03],[42.78,-60.81],[42.83,-58.81],[43.28,-55.48],[44.13,-50.6],[41.71,-48.59],[38.55,-47.31],[35.18,-43.98],[36.64,-38.35],[36.36,-33.49],[35.66,-32.93],[35.04,-32.42],[34.58,-31.48],[32.81,-28.67],[29.39,-24.97],[26.94,-22.91],[24.89,-24.35],[21.29,-26.71],[17.96,-26.86],[14.93,-25.24],[8.99,-21.14],[1.46,-16.61],[4.23,-14.34],[5.62,-12.67],[5.79,-11.81],[2.91,-13.05],[-1.23,-15.23],[-4.24,-16.71],[-6.56,-18.4],[-9.51,-21.51],[-12.42,-24.68],[-15.29,-27.92],[-21.07,-29.31],[-27.61,-29.94],[-32.01,-29.86],[-35.5,-29.54],[-39.16,-29.17],[-42.47,-28.78],[-39.29,-34.78],[-30.93,-43.2],[-25.64,-48.37],[-23.95,-51.62],[-23.9,-53.58],[-24.93,-56.11],[-26.59,-61.41],[-27.67,-66.95],[-28.15,-72.64],[-28.01,-78.36],[-27.26,-84],[-25.92,-89.44],[-28.74,-93.62],[-36.05,-97.19],[-43.2,-101.57]],[[-15.6,-74.7],[-15.67,-74.01],[-16.01,-72.4],[-16.31,-71.22],[-16.61,-70.04],[-17.08,-69.12],[-17.62,-68.07],[-17.93,-67.22],[-18.14,-66.63],[-18.08,-65.57],[-17.96,-64.39],[-17.95,-63.2],[-18,-62.52],[-17.98,-62],[-17.38,-60.25],[-16.22,-56.99],[-18.27,-55.1],[-21.32,-52.33],[-23.03,-49.62],[-19.64,-45.53],[-16.6,-42.09],[-15.82,-41.52],[-16.12,-40.71],[-15.62,-40.55],[-14.66,-40.83],[-15.38,-40.4],[-16.08,-39.95],[-18.53,-39.73],[-22.7,-39.59],[-25.71,-40.24],[-27.46,-42],[-31.22,-42.73],[-35.81,-43.74],[-30.36,-44.22],[-26.57,-44.66],[-24.43,-45.35],[-25.82,-47.91],[-28.57,-51.54],[-29.61,-54.69],[-31.08,-57.25],[-35.62,-60.21],[-40.13,-63.44],[-44.58,-67.02],[-51.93,-69.98],[-59.96,-73.66],[-61.7,-77.52],[-60.5,-80.49],[-58.97,-82.92],[-57.41,-84.51],[-54.96,-92.61],[-50.83,-103.36],[-45.56,-111.74],[-39.5,-118.15],[-38.04,-119.33],[-39.23,-118.28],[-41.67,-116.25],[-44.2,-114.34],[-46.8,-112.54],[-49.47,-110.88],[-52.2,-109.37],[-54.98,-108.04],[-57.92,-109.6],[-60.89,-114.45],[-63.65,-120.24]],[[-26.5,152.9],[-29.88,152.39],[-33.18,151.93],[-35.24,151.46],[-37.31,151.05],[-39.7,150.68],[-42.1,150.41],[-44.26,150.44],[-46,150.1],[-47.12,152.21],[-47.21,153.27],[-47.32,153.58],[-47.28,153.54],[-47.41,153.47],[-48.46,155.78],[-50.09,158.37],[-49.53,157.23],[-54.65,152.17],[-56.87,147.05],[-60.83,144.43],[-67.32,141.56],[-72.36,138.86],[-74.59,126.18],[-72.27,109.53],[-68.89,97.33],[-65.57,93.54],[-64.69,92.29],[-61.95,91.99],[-57.36,92.29],[-56.1,95.81],[-57.7,103.64],[-57.37,119.13],[-54.1,135.89],[-59.23,144.76],[-62.11,153.75],[-62.98,161.15],[-60.33,163.53],[-56.3,163.38],[-53.34,165.26],[-50.66,165.15],[-46.82,159.74],[-42.77,155.04],[-38.57,150.91],[-32.09,146.53],[-24.81,142.91],[-20.49,148.27],[-16.88,156.84],[-12.46,165.33],[-8,172.61],[-1.54,175.03],[5.87,173.74],[13.17,171.91],[20.31,169.47],[22.75,169.68],[23.52,172.39],[24.85,177.94],[25.86,-176.39],[26.53,-170.61],[26.86,-164.77],[26.83,-158.91],[26.45,-153.07],[25.59,-150.06],[24.5,-149.89],[23.4,-149.79]],[[44.35,2.57],[44.42,2.32],[44.59,1.65],[44.49,1.24],[44.38,0.81],[44.07,0.16],[43.77,-0.59],[43.01,-1.06],[42.26,-1.22],[41.21,-0.49],[40.13,-0.06],[39.51,0.5],[38.53,0.39],[37.43,0.18],[36.67,1.82],[36,5.22],[34.6,4.74],[34.35,3.7],[32.88,4.43],[33.77,9.55],[34.21,13.3],[34.9,12.7],[35.36,11.94],[36.02,11.68],[35.12,12.49],[33.48,13.59],[32.71,14.1],[32.75,11.78],[32.18,7.72],[29.6,6.42],[25.25,7.64],[17.83,11.02],[9.03,15.11],[8.52,18.05],[7.47,19.95],[6.08,20.82],[3.16,19.45],[-0.46,17.22],[-3.77,15.82],[-6.58,14.68],[-9.26,12.96],[-12.05,11.43],[-14.95,10.11],[-17.66,10.48],[-20.29,11.67],[-25.14,16.93],[-31.07,24.04],[-37.27,31.98],[-42.78,39.87],[-49.65,44.85],[-57.2,48.46],[-64.43,54.78],[-70.95,66.44],[-72.07,73.76],[-70.6,78.5],[-67.48,86.46],[-64.19,92.95],[-60.81,98.45],[-57.38,103.25],[-53.93,107.57],[-50.48,111.54],[-46.99,112.35],[-43.45,110.36],[-39.88,108.54]],[[25.04,121.55],[25.22,121.05],[25.47,120.31],[25.93,120.47],[26.42,120.61],[27.21,120.53],[28.03,120.38],[28.36,119.47],[28.59,118.77],[28.63,118.36],[28.58,117.56],[28.88,117.83],[28.81,116.64],[28.43,114.92],[27.58,114.96],[26.2,116.41],[28.23,116.72],[31.07,118.27],[33.75,120.27],[31.51,124],[30.85,127.72],[28.54,126.71],[28.11,126.04],[27.68,125.99],[28.19,126.54],[30.08,127.99],[31.66,129.21],[33.72,128.82],[35.7,126.12],[33.96,118.9],[29.78,112],[26.52,109.14],[24.01,107.98],[15.33,109.06],[7.52,109.88],[0.23,109.91],[-2.49,107.62],[-0.95,105.88],[0.44,104.1],[-0.17,101.12],[-1.84,97.69],[-3.06,93.31],[-4.79,89.06],[-4.1,87.76],[-2.2,88.7],[-2.83,94.42],[-4.29,101.85],[-5.05,109.78],[-5.02,116.99],[-4.09,119.71],[-2.96,119.07],[-1.94,118.28],[-1.04,117.34],[-0.12,117.86],[1.58,119.92],[4.93,124.08],[8.2,128.31],[11.39,132.65],[14.46,137.13],[17.4,141.76],[20.18,146.57],[22.74,148.86],[25.21,148.59],[27.7,148.46]],null],"fossils":[null,null,null,[-39.17,-12.9],null,null,null,null,[43.34,122.01],[1.51,-80.23],null,[-0.8,-91.55],[-28.57,132.58],[-13.59,-36.8],[-27.61,-29.94],[-15.73,-73.72],null,null,null,null]},paleoNames=[{"n":"Laurentia","e":"Laurentia","sea":0,"from":541,"to":420,"at":{"49":[-26.6,-36.4],"50":[-18.2,-43.2],"51":[-12.9,-48],"52":[-11.2,-51.5],"53":[-11.2,-53.2],"54":[-12.3,-55],"55":[-14.1,-58.8],"56":[-15.5,-62.8],"57":[-16.5,-67],"58":[-17.1,-71.3],"59":[-17.2,-75.6],"60":[-16.8,-79.9],"61":[-20.2,-83.2],"62":[-27.8,-85.8],"63":[-35.3,-88.6]}},{"n":"Baltica","e":"Baltica","sea":0,"from":541,"to":425,"at":{"50":[-8.8,2.9],"51":[-12.3,1.5],"52":[-22.4,2.8],"53":[-26.5,3.3],"54":[-29.1,3.5],"55":[-34.2,3.1],"56":[-39.1,1.1],"57":[-43.5,-2.5],"58":[-47,-7.9],"59":[-49.2,-14.9],"60":[-49.9,-22.7],"61":[-51.5,-25.7],"62":[-55.2,-22.9],"63":[-58.7,-19]}},{"n":"Sibirien","e":"Siberia","sea":0,"from":541,"to":300,"at":{"37":[51.4,42.7],"38":[49.5,37.7],"39":[47.6,32.6],"40":[45.9,26.9],"41":[43.9,21.5],"42":[41.7,16.5],"43":[39.2,11.9],"44":[36.6,7.6],"45":[34.6,5.2],"46":[32.8,3.7],"47":[30.9,2.4],"48":[29,1.4],"49":[28.8,-2.1],"50":[29.7,-7.4],"51":[26,-3.7],"52":[17.6,8],"53":[14,11.5],"54":[11.4,11.7],"55":[6.2,12.1],"56":[1,12.3],"57":[-3.7,11.4],"58":[-6.5,6.4],"59":[-9.4,1.5],"60":[-12.4,-3.4],"61":[-15.9,-5.5],"62":[-19.7,-4.7],"63":[-23.4,-3.5]}},{"n":"Gondwana","e":"Gondwana","sea":0,"from":541,"to":335,"at":{"41":[-66.2,-8],"42":[-69.4,-2.5],"43":[-72.4,15.5],"44":[-72.4,39.8],"45":[-75.2,58.2],"46":[-79.1,83.8],"47":[-80.1,123.6],"48":[-77.7,155.1],"49":[-71.8,173.3],"50":[-64.2,-179.3],"51":[-56.3,-175.7],"52":[-48.3,-173.8],"53":[-45.8,-173.3],"54":[-45.4,-173],"55":[-44.8,-172.3],"56":[-44.2,-171.5],"57":[-43.7,-170.7],"58":[-43.2,-169.8],"59":[-42.8,-168.9],"60":[-42.4,-168],"61":[-42.2,-169.8],"62":[-42,-174.5],"63":[-41.4,-179.1]}},{"n":"Avalonia","e":"Avalonia","sea":0,"from":475,"to":435,"at":{"51":[-24.9,-14.5],"52":[-34.1,-15.3],"53":[-39.1,-15.4],"54":[-44.9,-15.2],"55":[-56.1,-17.1],"56":[-64.8,-14.7],"57":[-72.9,-15.5]}},{"n":"Laurussia","e":"Laurussia","sea":0,"from":420,"to":335,"at":{"41":[4.3,-3.3],"42":[1.3,-6.3],"43":[-3.4,-8.3],"44":[-8.6,-9.6],"45":[-12.4,-9.6],"46":[-15.6,-9.1],"47":[-18.9,-8.5],"48":[-21.9,-7.8],"49":[-20.3,-12.4],"50":[-14.6,-19.7],"51":[-13.8,-23.2]}},{"n":"Kasachstan-Terran","e":"Kazakhstania","sea":0,"from":440,"to":310,"at":{"38":[27.6,54.9],"39":[25.7,53.1],"40":[22.4,51.5],"41":[20.1,47.7],"42":[18,44.4],"43":[15.1,43.8],"44":[11,43],"45":[9.8,41.2],"46":[7.9,40.6],"47":[8,43.1],"48":[8.4,43.1],"49":[9,40.6],"50":[10.3,35.5],"51":[7.5,38.7],"52":[-0.1,49.4],"53":[-3.2,52.8],"54":[-5.7,52.9]}},{"n":"Nordchina","e":"North China","sea":0,"from":541,"to":220,"at":{"29":[50.2,111.7],"30":[47.7,104.1],"31":[45,96.5],"32":[41.6,90.4],"33":[34,91.6],"34":[27.8,94],"35":[22.6,97.3],"36":[20.3,95.4],"37":[19.5,89.8],"38":[17.8,84.7],"39":[14.4,80.1],"40":[9.6,74.5],"41":[3.4,68.3],"42":[-4.6,63.5],"43":[-10.6,63.6],"44":[-14.7,68.2],"45":[-18,76.2],"46":[-21,85],"47":[-23.4,94.7],"48":[-24.7,103.8],"49":[-25.2,109.3],"50":[-25.4,112.1],"51":[-25.1,114.9],"52":[-24.5,117.5],"53":[-23.5,119.1],"54":[-21.8,121],"55":[-18.5,124.8],"56":[-15.2,128.5],"57":[-12,132.3],"58":[-8.9,136.1],"59":[-5.9,140],"60":[-3.1,144],"61":[-0.4,145.3],"62":[2.2,143.9],"63":[5,142.6]}},{"n":"Südchina","e":"South China","sea":0,"from":541,"to":220,"at":{"29":[36,106.3],"30":[31.2,99.9],"31":[25.4,97.4],"32":[20.2,97.3],"33":[10.5,99.4],"34":[2.6,100.5],"35":[-3.7,100.1],"36":[-6.8,97.9],"37":[-7.7,97.7],"38":[-8.3,98.1],"39":[-10.2,97.7],"40":[-12.4,97.1],"41":[-13.2,96.2],"42":[-13.2,95.5],"43":[-9.5,96.9],"44":[-3.8,99.2],"45":[-2.5,105],"46":[-2.9,112.3],"47":[-2.6,120.1],"48":[-1.6,127],"49":[0.5,129.2],"50":[2.9,127.8],"51":[5.2,126.1],"52":[7.1,124.1],"53":[8.3,124.3],"54":[9.9,126.4],"55":[13.2,130.8],"56":[16.3,135.3],"57":[19.3,139.9],"58":[22.1,144.8],"59":[24.8,149.9],"60":[27.2,155.2],"61":[29.4,158],"62":[31.4,158.3],"63":[33.4,158.8]}},{"n":"Pangäa","e":"Pangaea","sea":0,"from":335,"to":175,"at":{"25":[21.5,-5],"26":[20.5,-4.8],"27":[19.4,-6.2],"28":[17.2,-8.7],"29":[14.1,-9.2],"30":[10.1,-8.3],"31":[3.1,-5],"32":[-5.4,-1.1],"33":[-4.2,0.3],"34":[-3.9,1.1],"35":[-4.4,1.3],"36":[-7.4,-0.2],"37":[-11.5,-2.4],"38":[-14.7,-4.2],"39":[-17.5,-5.5],"40":[-20.8,-7],"41":[-24.2,-8.3],"42":[-27.5,-9.6]}},{"n":"Kimmeria","e":"Cimmeria","sea":0,"from":275,"to":205,"at":{"28":[-10,44.1],"29":[-11.4,44.5],"30":[-16.2,45.4],"31":[-23.1,49.9],"32":[-30.4,56.8],"33":[-35.3,56],"34":[-39.3,55],"35":[-42.6,54.3],"36":[-45.2,55]}},{"n":"Laurasia","e":"Laurasia","sea":0,"from":175,"to":60,"at":{"10":[75.1,10.3],"11":[74.1,11.6],"12":[72.7,12.5],"13":[71,13.6],"14":[69.7,17.2],"15":[68.2,23.1],"16":[67.1,18.9],"17":[67,12.7],"18":[65.5,9.3],"19":[65.7,17.7],"20":[65.7,21.7],"21":[66.1,20.1],"22":[66.2,18.7],"23":[66.6,17.8],"24":[65.4,17.2],"25":[63.5,14.7],"26":[62.5,12]}},{"n":"Gondwana","e":"Gondwana","sea":0,"from":175,"to":135,"at":{"21":[-27.1,-1.2],"22":[-25.1,-0.8],"23":[-23.1,-0.1],"24":[-21.1,0.4],"25":[-20.6,1.6],"26":[-20.5,2.2]}},{"n":"Afrika","e":"Africa","sea":0,"from":135,"to":1,"at":{"0":[8,20],"1":[7.8,19.6],"2":[7.6,19.3],"3":[7.3,18.8],"4":[7,18.3],"5":[6.1,17.4],"6":[5.2,16.4],"7":[3.9,15.5],"8":[2.7,14.5],"9":[1.1,14.2],"10":[-0.5,13.8],"11":[-1.6,13.6],"12":[-2.5,13.2],"13":[-3.4,12.8],"14":[-4.6,13.1],"15":[-6,14.2],"16":[-7.7,13.9],"17":[-8.4,12.1],"18":[-11.1,11.2],"19":[-10.2,10.5],"20":[-9.1,9.9],"21":[-8,9.4],"22":[-6.8,8.9]}},{"n":"Südamerika","e":"South America","sea":0,"from":135,"to":1,"at":{"0":[-10,-55],"1":[-10,-54.3],"2":[-10,-52.8],"3":[-10.2,-51.7],"4":[-10.3,-50.5],"5":[-10.7,-49.6],"6":[-11.2,-48.5],"7":[-11.5,-47.6],"8":[-11.9,-46.9],"9":[-12.2,-45.7],"10":[-12.6,-44.4],"11":[-12.9,-43.1],"12":[-13.2,-42.4],"13":[-13.4,-41.8],"14":[-13.2,-40],"15":[-12.5,-36.7],"16":[-14.5,-34.6],"17":[-16.2,-31.9],"18":[-17.6,-29.1],"19":[-13.9,-25.5],"20":[-10.6,-22.4],"21":[-9.3,-22.1],"22":[-8.8,-21.7]}},{"n":"Indien","e":"India","sea":0,"from":135,"to":1,"at":{"0":[22,79],"1":[20,79],"2":[18,78.9],"3":[16.2,78],"4":[14.4,77.2],"5":[12.4,76.2],"6":[10.5,75.1],"7":[8.1,73.6],"8":[5.8,71.4],"9":[1.9,71],"10":[-3.5,69.2],"11":[-8.8,67.4],"12":[-14.4,65.8],"13":[-21.4,63.4],"14":[-26.7,61.3],"15":[-31.4,58.6],"16":[-34.3,57.2],"17":[-36.3,53.1],"18":[-40.5,50.8],"19":[-43.7,46.2],"20":[-45,40.1],"21":[-43.6,36.7],"22":[-40.4,35.3]}},{"n":"Antarktis","e":"Antarctica","sea":0,"from":135,"to":1,"at":{"0":[-80,60],"1":[-79.6,57.6],"2":[-79.2,55.4],"3":[-79.1,54.8],"4":[-79,54.2],"5":[-78.9,55],"6":[-78.8,55.7],"7":[-79.1,55.5],"8":[-79.5,53.1],"9":[-80.3,51.7],"10":[-81,52.2],"11":[-81.2,52.9],"12":[-81.4,53.9],"13":[-81.6,53.7],"14":[-82.5,46.8],"15":[-83,34.8],"16":[-82.6,44.9],"17":[-74.5,53.1],"18":[-70.1,54.6],"19":[-69.3,41.9],"20":[-66,27.6],"21":[-62.6,20.6],"22":[-58.2,19.8]}},{"n":"Australien","e":"Australia","sea":0,"from":100,"to":1,"at":{"0":[-25,134],"1":[-28.5,132.9],"2":[-32,131.7],"3":[-34.4,130.7],"4":[-36.8,129.6],"5":[-39.5,128.5],"6":[-42.3,127.3],"7":[-45,126.4],"8":[-47.4,125.2],"9":[-49,126.7],"10":[-49.6,127.7],"11":[-49.8,127.9],"12":[-49.9,127.9],"13":[-50.2,127.8],"14":[-51.6,129.5],"15":[-53.6,131.1],"16":[-52.7,130.3],"17":[-53.9,122.8],"18":[-53.8,117.2],"19":[-57.1,111.8]}},{"n":"Nordamerika","e":"North America","sea":0,"from":60,"to":1,"at":{"0":[52,-92],"1":[52.2,-90.8],"2":[52.3,-89.6],"3":[52.4,-88.3],"4":[52.6,-87.1],"5":[52.5,-85.6],"6":[52.4,-84.2],"7":[52.6,-82.3],"8":[52.8,-80.2],"9":[53.4,-77],"10":[54.1,-73.3],"11":[54.6,-69.7],"12":[54.9,-66.8],"13":[55,-64.2],"14":[55.6,-60.4]}},{"n":"Eurasien","e":"Eurasia","sea":0,"from":60,"to":1,"at":{"0":[55,60],"1":[55.2,59.9],"2":[55.5,59.5],"3":[55.5,58.9],"4":[55.6,58.4],"5":[55.7,57.4],"6":[55.8,56.4],"7":[55.4,55],"8":[54.9,53.9],"9":[53.9,53.4],"10":[52.8,52.7],"11":[52.4,52.6],"12":[51.4,51.5],"13":[49.9,50.2],"14":[48.5,51.2]}},{"n":"Iapetus","e":"Iapetus Ocean","sea":1,"from":541,"to":430,"at":{"50":[-27,-3],"51":[-17,-13],"52":[1,-13],"53":[-27,-17],"54":[-31,-19],"55":[-35,-21],"56":[-37,-27],"57":[-35,-27],"58":[-39,-35],"59":[-33,-37],"60":[-51,-63],"61":[-53,-71],"62":[-59,-67],"63":[-65,-65]}},{"n":"Rheischer Ozean","e":"Rheic Ocean","sea":1,"from":475,"to":340,"at":{"45":[-31,1],"46":[-33,5],"47":[-37,9],"48":[-39,17],"49":[-45,7],"50":[-49,-1],"51":[-53,-7],"52":[-61,-13],"53":[-65,-13],"54":[-69,-11],"55":[-71,17],"56":[-73,43],"57":[-73,63]}},{"n":"Paläotethys","e":"Paleo-Tethys","sea":1,"from":400,"to":215,"at":{"29":[5,65],"30":[9,63],"31":[-3,65],"32":[-19,69],"33":[-23,71],"34":[-7,67],"35":[-13,69],"36":[-25,73],"37":[-27,73],"38":[-29,73],"39":[-31,75],"40":[-31,75],"41":[-31,75],"42":[-31,75],"43":[-27,79],"44":[-23,75],"45":[-3,75],"46":[-5,85],"47":[-7,93],"48":[-9,99],"49":[-11,103]}},{"n":"Neotethys","e":"Neo-Tethys","sea":1,"from":255,"to":60,"at":{"11":[7,73],"12":[3,71],"13":[-1,75],"14":[-7,75],"15":[-9,69],"16":[-11,69],"17":[-11,69],"18":[-13,69],"19":[-15,69],"20":[-17,69],"21":[-15,65],"22":[-13,63],"23":[-11,63],"24":[-11,61],"25":[-9,63],"26":[-7,63],"27":[-3,61],"28":[1,57],"29":[1,55],"30":[-7,59],"31":[-13,63],"32":[-23,71],"33":[-29,71],"34":[-37,73]}},{"n":"Atlantik","e":"Atlantic Ocean","sea":1,"from":160,"to":1,"at":{"0":[37,-39],"1":[37,-39],"2":[37,-37],"3":[35,-39],"4":[35,-39],"5":[33,-37],"6":[33,-35],"7":[31,-33],"8":[29,-37],"9":[31,-35],"10":[31,-33],"11":[29,-31],"12":[29,-31],"13":[29,-31],"14":[29,-29],"15":[29,-25],"16":[27,-27],"17":[23,-29],"18":[23,-25],"19":[23,-25],"20":[29,-15],"21":[25,-21],"22":[29,-15],"23":[27,-21],"24":[25,-21]}},{"n":"Panthalassa","e":"Panthalassa","sea":1,"from":541,"to":180,"at":{"25":[-19,-149],"26":[-21,-145],"27":[-21,-149],"28":[-21,-159],"29":[-17,-155],"30":[-17,-155],"31":[-9,-151],"32":[5,-149],"33":[7,-135],"34":[9,-133],"35":[9,-133],"36":[7,-135],"37":[17,-135],"38":[19,-135],"39":[23,-137],"40":[25,-139],"41":[27,-143],"42":[29,-145],"43":[29,-143],"44":[29,-143],"45":[29,-135],"46":[31,-129],"47":[31,-121],"48":[33,-115],"49":[33,-113],"50":[33,-113],"51":[33,-113],"52":[33,-113],"53":[33,-113],"54":[33,-113],"55":[33,-111],"56":[33,-109],"57":[33,-107],"58":[33,-107],"59":[33,-107],"60":[33,-107],"61":[33,-107],"62":[33,-107],"63":[33,-103]}},{"n":"Pazifik","e":"Pacific Ocean","sea":1,"from":180,"to":1,"at":{"0":[-23,-129],"1":[-23,-129],"2":[-23,-127],"3":[-23,-127],"4":[-21,-127],"5":[-21,-127],"6":[-21,-125],"7":[-19,-125],"8":[-17,-125],"9":[-17,-125],"10":[-15,-125],"11":[-13,-125],"12":[-13,-125],"13":[-13,-125],"14":[-11,-125],"15":[-9,-129],"16":[-9,-129],"17":[-9,-135],"18":[-9,-137],"19":[-9,-137],"20":[-11,-139],"21":[-13,-139],"22":[-3,-131],"23":[-17,-147],"24":[-9,-137],"25":[-19,-149],"26":[-21,-145],"27":[-21,-149]}}],paleoClimate={"gmst":[14.6,15.4,15.6,18,16.6,18.9,17.8,18.6,21.1,22.2,24.9,24.1,22.2,21.5,20.8,21,21.7,27.2,23.5,21.3,23.6,20.8,19,20.1,19.7,21.5,22.9,20.9,23.7,24.5,22.8,24.7,25.6,32.9,18.9,16.7,12.8,13,11.6,13,11.6,18.6,18.7,20.4,20.6,24.4,18.3,19.4,17.3,18.2,18.9,16.6,15.6,8,14,17.1,18.5,20.2,21.9,21.2,24.3,24.1,25.1,27.5],"ice":[0,17.2,14.3,11.7,13.4,10.1,7.3,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1.1,1.6,6.4,29.7,33.1,29.7,29.9,2.8,2.2,9.4,14.7,0,0,0,0,0,0,0,0,39.7,0,0,0,0,0,0,0,0,0,0],"edge":[0,67,67,67,66,67,67,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,76,68,57,52,51,55,55,74,76,66,61,0,0,0,0,0,0,0,0,43,0,0,0,0,0,0,0,0,0,0]},paleoMap="welcome/assets/paleo-dem.webp";
 const earthSource="welcome/assets/earth-8k.webp";
 const fields=images.slice(23,32),terrainMaps=images.slice(32),zones=[["Nebelwaldtal","Nebel zieht durch das Tal, im Licht zeichnen sich die Baumkronen am Hang ab.","forest","072321","aee398","659984","afffca",1],["Gemäßigte Wiese","Zwischen sanften Hügeln liegt ein flaches Tal; Grassamen wehen über den Hang.","grass","232b1c","eac46c","bcae75","ffdc82",3],["Sandbank im Watt","Die Flut steigt, und das Meerwasser überspült durch die Priele die tief liegenden Sandbänke.","tide","092530","edc995","669f9f","a4fff0",2],["Urzeitliche Meeressedimente","Folgen Sie der Schichtung im Aufschluss und den Stufen, die die Erosion herausgeschnitten hat.","strata","281e18","ffc886","b3997b","ffdf9a",4],["Waldrand im Hügelland","Wind zieht durch das Flusstal und weht am Übergang von Ebene und Bergwald hangaufwärts.","woods","0c2828","c7d887","679c90","c7f8b1",6],["Kristallfelsgrat","Bewegen Sie das Licht: Kantige Grate und Kristallflächen blitzen nacheinander auf.","crystal","211930","e0adfa","937eae","f3c6ff",0],["Schelfkante","Vom Flachschelf in die Tiefe: Der Hang wird steiler, das Licht im Wasser schwächer.","shelf","041c31","64c4d7","1e6382","8aeafe",2],["Kiesufer am Fjord","Blicken Sie an der Felsküste entlang über den schmalen Wasserarm; in der Bucht überlagern sich die Wellen.","fjord","102330","b1ccda","7295a7","a7ecff",2],["Vulkanseebecken","Der Blick geht über kühle Grate und den tief liegenden See bis zu fernen Vulkankegeln.","volcano","242631","f6cfac","8e9ca6","ffe1ad",4],["Urzeitlicher Steilhang im Meer","Feine Schwebeteilchen ziehen durch die Lichtstrahlen, der Steilhang reicht bis ins Meeresbecken.","wall","041f28","6ad6bd","276f78","a0ffea",4],["Lichtung im Bergwald","Lichtflecken wandern über gestaffelte Täler und erhellen die Lichtung.","canopy","0a2234","90e2c3","58899c","96e4ff",1],["Urzeitlicher Flachschelf","Sandrippeln überziehen den Meeresboden, darüber spielt das an der Oberfläche gebrochene Licht.","shoal","082a33","a9dcbf","2e898c","c0fbe2",4],["Binnenebene mit Flüssen und Seen","Zwischen sanften Hügeln liegen zeitweise wasserführende Täler; der Wind trägt Grassamen in den lichten Wald.","grass","292e21","ddba7a","a49968","ffe1ad",6],["Urzeitliche Meeresrinne","Eine schmale Rinne schneidet sich in den Flachschelf, Schwebeteilchen treiben mit der Strömung.","channel","05192e","7cbeef","345f82","8ad4ff",4],["Urzeitliches Tiefseebecken","Das Becken senkt sich zur Mitte hin, Partikel sinken durch dunkles Meerwasser.","basin","071825","669ed2","1d506d","8dd7ff",4],["Küstenschelf","Blicken Sie über die Sandrücken aufs offene Meer; im Flachen zeichnen die Wellen Lichtmuster.","shoal","042534","92ddd8","448597","acfff6",4],["Auwald","Gewundene Wasserläufe verzweigen sich zwischen den Flussufern, die Hänge werden allmählich flacher.","river","132c22","b6d97a","86a36f","d6fca7",3],["Feuchtes Waldtal","Bodennebel liegt im Tal, feine Sporen steigen den Hang entlang auf.","spore","231e17","d4bc7a","8d9066","ffd695",3],["Wald im Vorgebirge","Niedrige Rücken trennen sanfte Hänge und Gräben, schwaches Licht fällt durch den Wald.","woods","162523","a8cc86","608375","d2efa1",6],["Mikrowelt im Süßwasser","Blicken Sie vom Wasserfilm auf die feine Struktur des Untergrunds und beobachten Sie die Schwebeteilchen.","micro","0a2b29","91d88c","307868","c9ff99",7]],regions=[["Perak","Asien","Hirschkäfer","Nebelwaldtal","Waldbach","Waldhang im Nebel","Baumkronen am Grat","Bergregen","Regen fließt von beiden Waldhängen ins Bachtal. Bewegen Sie den Zeiger und sehen Sie, wie sich der Regen mit dem Wind dreht.","forest"],["Nordamerikanische Wiese","Nordamerika","Kanadische Goldrute","Gemäßigte Wiese","Wiesensenke","Sonniger Grashang","Windschneise","Windböen","Goldene Blütenstände wiegen sich im Wind. Ziehen Sie am Grashang entlang, und die Samen treiben mit dem Luftstrom.","meadow"],["Westküste Taiwans","Asien","Pfeilschwanzkrebs","Sandbank im Watt","Priel","Schlick und Sand","Freiliegende Sandbank","Flut","Beobachten Sie den Wasserstand am Priel. Bei Flut laufen die tiefen Stellen zuerst voll, und die Sandbank schrumpft.","tidal"],["Schweden","Europa","Trilobit","Urzeitliche Meeressedimente","Sedimentsenke","Gesteinsaufschluss","Erosionsgrat","Röntgenblick","Der Globus zeigt das heutige Schweden. Thema sind hier urzeitliche Meeressedimente; bewegen Sie das Licht über die Felswand, um die Schichtung zu sehen.","strata"],["Taipeh","Asien","Dajalschama","Waldrand im Hügelland","Feuchter Talgrund","Waldrand","Baumkronen im Hügelland","Bergregen","Blick von den Hügeln zum Waldrand. Die Lichtflecken folgen der Lichtquelle; bei stärkerem Regen wird der Hang dunkler.","woods"],["Minas Gerais","Südamerika","Amethyst","Kristallfelsgrat","Kristallhöhle","Hang mit Kristallgruppen","Vorstehender Kristallgrat","Kristalladern beleuchten","Ändern Sie den Lichtwinkel und vergleichen Sie die Reflexe von Graten und Spalten. Die Verteilung der Kristalladern ist eine visuelle Simulation zur Anschauung.","crystal"],["Tasmanien","Ozeanien","Tasmanische Riesenkrabbe","Schelfkante","Hangfuß im Tiefwasser","Schelfrand","Schelfhöhe","Meeresströmung","Gehen Sie vom Flachen zur Tiefe und beobachten Sie das Gefälle des Meeresbodens. Ziehen Sie am Wasser, und die Schwebeteilchen ändern ihre Richtung.","shelf"],["Bergen","Europa","Wellhornschnecke","Kiesufer am Fjord","Grund der Bucht","Kiesstrand","Felswand am Fjord","Flut","Licht streift die Felswände zu beiden Seiten des Fjords. Verändern Sie den Wasserstand und beobachten Sie Uferlinie und Kiesstrand.","fjord"],["Liaoning","Asien","Yutyrannus","Vulkanseebecken","Tiefpunkt des Seebeckens","Hang am Seeufer","Vulkangrat","Schichten zeigen","Dieses Seebecken ist eine Illustration der Umwelt in der Unterkreide. Stellen Sie das Streiflicht ein und suchen Sie am Ufer nach freiliegenden Schichten.","volcano"],["Burgess-Schiefer","Nordamerika","Kambrischer Lobopode","Urzeitlicher Steilhang im Meer","Hangfuß unter Wasser","Steilhang","Rand des Flachschelfs","Meeresströmung","Vom heutigen Fundgebiet in Kanada in ein illustriertes Meer des Kambriums. Folgen Sie mit der Strömung den Schwebeteilchen über den Steilhang.","wall"],["Nantou","Asien","Edelfalter","Lichtung im Bergwald","Bergtal","Lichtung","Berggrat","Bergregen","Bewegen Sie die Lichtquelle, damit Strahlen durch die Kronen fallen. Vergleichen Sie Hell und Dunkel in der Lichtung und am Grat.","canopy"],["Utah","Nordamerika","Kambrischer Kiemen-Lobopode","Urzeitlicher Flachschelf","Rippeltal","Sandboden im Flachmeer","Erhebung am Meeresboden","Meeresströmung","Hier sehen Sie ein Stimmungsbild des kambrischen Flachmeers. Strömt das Wasser schneller, wandern auch die Lichtflecken auf den Sandrippeln.","shoal"],["Northern Territory","Ozeanien","Thylacinus potens (Rekonstruktion)","Binnenebene mit Flüssen und Seen","Saisonales Flusstal","Lichter Wald am Hang","Windzugewandte Anhöhe","Windböen","Thema ist das australische Binnenland im Oberen Miozän mit Flüssen, Seen und lichtem Baumbestand. Sehen Sie, wie Graswellen mit dem Wind über den Hang laufen.","heath"],["Missouri","Nordamerika","Urzeitlicher Knorpelfisch","Urzeitliche Meeresrinne","Rinnenboden","Rinnenhang","Seitliche Rücken","Meeresströmung","Folgen Sie der illustrierten Meeresrinne des Karbons und beobachten Sie den Höhenunterschied zwischen tiefer Rinne und Seitenwänden.","channel"],["Ohio","Nordamerika","Panzerfisch aus dem Devon","Urzeitliches Tiefseebecken","Beckengrund","Beckenhang","Äußerer Rücken","Meeresströmung","Thema dieses dunklen Meeresbodens ist das Oberdevon. Schalten Sie die Tiefenlinien um, und Sie sehen, wie der Beckengrund nach außen langsam ansteigt.","basin"],["Pisco-Becken","Südamerika","Urzeitlicher Walross-Wal","Küstenschelf","Mulde in Küstennähe","Sanfter Meereshang","Sandrücken am Meeresboden","Meeresströmung","Ausgangspunkt ist die Paläoumwelt-Rekonstruktion der Originalkarte. Streichen Sie über den Schelf und vergleichen Sie helle Sandrücken und dunkle Rinnen.","coast"],["Queensland","Ozeanien","Samen der Australischen Kastanie","Auwald","Flusslauf","Schwemmland","Uferwald","Hochwasser","Erhöhen Sie den Wasserstand und beobachten Sie, wie sich das Wasser zu beiden Ufern ausbreitet. Ein Klick ins Flussbett erzeugt Wellen.","river"],["Aveyron","Europa","Herbsttrompete","Feuchtes Waldtal","Waldsenke","Feuchter Hang","Anhöhe im Wald","Sporenwolke","Fällt Licht in den Wald, werden im Dunkeln feine Sporen sichtbar. Streichen Sie quer über das Bild, um ihre Richtung zu ändern.","spore"],["Taipeh","Asien","Schuppentier-Skelett","Wald im Vorgebirge","Graben","Buschhang","Grat im Vorgebirge","Bergregen","Die Karte zeigt nur auf die Region Taipeh. Beobachten Sie Grat, Steilhang und Graben und sehen Sie, wie der Regen im Wald niedergeht.","scrub"],["Labor","Forschungsbeispiel","Chlamydomonas reinhardtii","Mikrowelt im Süßwasser","Senke im Untergrund","Wasserfilm","Erhebung im Untergrund","Strömung","Dies ist das Chlamydomonas-Laborbeispiel ohne Feldkoordinaten. Bewegen Sie die Strömung und beobachten Sie, wie die Teilchen den Untergrund umfließen.","micro"]];
-const storyVoice=["1.mp3","2.mp3","3.mp3","4.mp3","5.mp3","6.mp3"];
 const earthVS="attribute vec2 xy;\nvarying vec2 sceneUV;\nvoid main(){sceneUV=vec2(xy.x*.5+.5,.5-xy.y*.5);gl_Position=vec4(xy,0.,1.);}",earthFS="precision highp float;\nvarying vec2 sceneUV;\nuniform sampler2D land,cloud,detail,dem,baked,ground;\nuniform float bake,bakeW;\nuniform vec4 era,eraT,chA,chB;\nuniform vec2 ice;\nuniform vec3 rot,lens,at;\nuniform vec4 view;\nconst float TAU=6.28318530718;\n// PALEOMAP PaleoDEM slices, four per RGBA tile of a 4 x 4 sheet; returns metres.\nfloat demAt(vec2 uv){\n vec2 q=vec2(fract(uv.x),clamp(uv.y,.002,.998))*.25;\n q.x=clamp(q.x,.5/2048.,.25-.5/2048.);\n float a=dot(texture2D(dem,q+eraT.xy),chA),b=dot(texture2D(dem,q+eraT.zw),chB);\n float s=(mix(a,b,era.z)*255.-128.)/127.;\n return sign(s)*s*s*7000.;\n}\nfloat hash3(vec3 p){return fract(sin(dot(p,vec3(127.1,311.7,74.7)))*43758.5453);}\nfloat vnoise(vec3 p){\n vec3 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);\n return mix(mix(mix(hash3(i),hash3(i+vec3(1,0,0)),f.x),mix(hash3(i+vec3(0,1,0)),hash3(i+vec3(1,1,0)),f.x),f.y),\n            mix(mix(hash3(i+vec3(0,0,1)),hash3(i+vec3(1,0,1)),f.x),mix(hash3(i+vec3(0,1,1)),hash3(i+vec3(1,1,1)),f.x),f.y),f.z);\n}\n// The close view of an ancient map. One of its pixels is some 10 km wide, so enlarged it turns to blocks. Here the coast is\n// drawn again at screen sharpness along the same line, give or take half a pixel of the map, and the ground gets a finer\n// relief that grows with the zoom. It is texture, not data: the source grid itself has cells of some 22 km.\nfloat hash4(vec3 p){p=fract(mod(p,289.)*vec3(.1031,.1030,.0973));p+=dot(p,p.yxz+33.33);return fract((p.x+p.y)*p.z);}\nfloat cnoise(vec3 p){\n vec3 i=floor(p),f=fract(p);f=f*f*f*(f*(f*6.-15.)+10.);\n return mix(mix(mix(hash4(i),hash4(i+vec3(1,0,0)),f.x),mix(hash4(i+vec3(0,1,0)),hash4(i+vec3(1,1,0)),f.x),f.y),\n            mix(mix(hash4(i+vec3(0,0,1)),hash4(i+vec3(1,0,1)),f.x),mix(hash4(i+vec3(0,1,1)),hash4(i+vec3(1,1,1)),f.x),f.y),f.z);\n}\n// Real ground of today (tools/ground-near.py): bare, steppe, woodland. Laid on from three sides, so it has no seam.\nvec3 groundAt(vec3 q,vec3 P){\n vec3 w=P*P*P*P;w/=w.x+w.y+w.z;\n return texture2D(ground,q.yz).rgb*w.x+texture2D(ground,q.zx+.37).rgb*w.y+texture2D(ground,q.xy+.71).rgb*w.z-.5;\n}\nvec3 bakedSmooth(vec2 uv,vec2 S){ // cubic B-spline from four bilinear reads: no blocks\n vec2 t=uv*S-.5,f=fract(t),i=t-f,f2=f*f,f3=f2*f;\n vec2 w0=(1.-3.*f+3.*f2-f3)/6.,w1=(4.-6.*f2+3.*f3)/6.,w3=f3/6.,w2=1.-w0-w1-w3,g0=w0+w1,g1=w2+w3;\n vec2 a=(i-.5+w1/g0)/S,b=(i+1.5+w3/g1)/S;\n return (texture2D(baked,a).rgb*g0.x+texture2D(baked,vec2(b.x,a.y)).rgb*g1.x)*g0.y+(texture2D(baked,vec2(a.x,b.y)).rgb*g0.x+texture2D(baked,b).rgb*g1.x)*g1.y;\n}\nvec4 bakedNear(vec2 uv,vec3 P,float lat,float mag){ // colour, and how much of it is land\n vec2 S=vec2(bakeW,bakeW*.5);float k=bakeW/TAU;vec3 q=P*k;\n vec2 w=vec2(cnoise(q*.55)-.5,cnoise(q*.55+41.)-.5)*1.1+vec2(cnoise(q*1.3+7.)-.5,cnoise(q*1.3+83.)-.5)*.62+vec2(cnoise(q*3.1+19.)-.5,cnoise(q*3.1+61.)-.5)*.3+vec2(cnoise(q*7.3+3.)-.5,cnoise(q*7.3+29.)-.5)*.07;\n vec2 at=uv+w*vec2(1./max(cos(lat),.15),1.)/S;\n vec3 c=bakedSmooth(at,S);float s=c.b-c.r-.13,dry=1.-smoothstep(-.17/mag,.17/mag,s);\n // Each side takes its colour only from its own kind of ground, so no mixed rim is left between them.\n vec3 A=vec3(0.),B=vec3(0.);float a=.0001,b=.0001;\n for(int i=0;i\u003c8;i++){float n=float(i),r=i\u003c4?1.1:2.2,x=n*1.5708+(i\u003c4?.4:1.2);vec3 o=texture2D(baked,at+vec2(cos(x),sin(x))*r/S).rgb;float m=1.-smoothstep(.05,.2,o.b-o.r),g=i\u003c4?1.:.4;A+=o*m*g;a+=m*g;B+=o*(1.-m)*g;b+=(1.-m)*g;}\n float in_=1.-smoothstep(-.09,.0,s),out_=smoothstep(.0,.09,s);\n vec3 L=mix(a>.1?A/a:c,c,in_),W=mix(b>.1?B/b:c,c,out_);\n vec3 g=groundAt(q*(2.3/512.),P)*1.0+groundAt(q.yzx*(7.1/512.)+.23,P.yzx)*.75;\n float lum=dot(L,vec3(.4,.5,.1)),wood=smoothstep(.26,.12,lum),bare=smoothstep(.0,.10,L.r-L.g+.02);\n float tone=mix(mix(g.g,g.r,bare),g.b,wood);\n L*=exp(tone*1.25);L=mix(L,L*vec3(.84,1.02,.78),smoothstep(.05,-.3,tone)*.45);\n W*=1.+g.g*.10;\n return vec4(mix(W,L,dry),dry);\n}\nvoid main(){\n vec2 p=(sceneUV*view.xy-view.zw)/lens.x;\n p.y=-p.y;\n float d=length(p);\n float ratio=lens.x*lens.z;\n float edge=(d-1.)*ratio;\n vec3 L=normalize(vec3(.64,.58,.59));\n // The limb is blended over about two screen pixels, whatever the canvas scale: globe inside, halo outside, both premultiplied.\n float out_=max(edge,0.);\n float shine=clamp(dot(p,L.xy)+.57,.16,1.);\n float glow=(.52*exp(-out_/(ratio*.016+1.))+.13*exp(-out_/(ratio*.12+1.)))*shine;\n vec4 halo=vec4(vec3(.37,.78,1.)*glow,glow);\n float soft=max(1.5,lens.z*1.15);\n if(edge>soft){gl_FragColor=halo;return;}\n p/=max(1.,d*1.00001);d=min(d,1.);\n float z=sqrt(max(0.,1.-d*d));vec3 n=vec3(p,z);\n float c=cos(rot.y),s=sin(rot.y);\n vec2 uv=vec2(.5+(atan(p.x,z*c-p.y*s)+rot.x)/TAU,.5-2.*asin(clamp(p.y*c+z*s,-1.,1.))/TAU);\n vec2 fine=vec2(fract(uv.x-at.x)*4.,(uv.y-at.y)*2.);\n vec2 margin=min(fine,1.-fine);\n float blend=smoothstep(.008,.086,min(margin.x,margin.y))*at.z;\n vec3 a=mix(texture2D(land,uv).rgb,texture2D(detail,fine).rgb,blend);\n float v=texture2D(cloud,uv+vec2(rot.z*.00014,0.)).r;\n float water=smoothstep(.03,.17,a.b-a.r);\n vec3 albedo=mix(a*vec3(1.045,1.105,1.05),vec3(.025,.151,.245)+a*.50,.55*water);\n if(era.x>0.){\n  float lo=(uv.x-.5)*TAU,la=(.5-uv.y)*3.14159265,lat=la*57.2958;\n  vec3 P=vec3(cos(la)*cos(lo),cos(la)*sin(lo),sin(la));\n  vec3 paleo=vec3(0.);float landm=0.;\n  if(bake\u003c.999){\n  float m=demAt(uv);\n  vec2 px=vec2(1./2048.,1./1024.);\n  float ex=demAt(uv+vec2(px.x,0.))-demAt(uv-vec2(px.x,0.)),ey=demAt(uv-vec2(0.,px.y))-demAt(uv+vec2(0.,px.y));\n  // Bays and headlands below the grid size: the coast shifts by a fraction of a cell, however steep it is.\n  float ragged=(vnoise(P*17.)-.5)*1.1+(vnoise(P*41.)-.5)*.8+(vnoise(P*97.)-.5)*.5+(vnoise(P*230.)-.5)*.3;\n  m+=ragged*min(length(vec2(ex/(cos(la)+.15),ey))*1.25+14.,900.)*exp(-abs(m)/900.);\n  vec3 nrm=normalize(vec3(-ex/(cos(la)+.05),-ey,2600.));\n  float relief=clamp(.80+.62*dot(nrm,normalize(vec3(-.55,.6,.58)))-.62*.58,.42,1.35);\n  float fine=vnoise(P*38.)*.6+vnoise(P*130.)*.4;\n  float A=abs(lat);\n  // Climate belts by palaeolatitude; no land plants before the Silurian-Devonian.\n  vec3 g=vec3(.085,.18,.055);\n  g=mix(g,vec3(.33,.34,.15),smoothstep(6.,14.,A));\n  g=mix(g,vec3(.72,.60,.41),smoothstep(17.,25.,A));\n  g=mix(g,vec3(.19,.27,.11),smoothstep(31.,40.,A));\n  g=mix(g,vec3(.12,.19,.10),smoothstep(52.,60.,A));\n  g=mix(g,vec3(.42,.41,.35),smoothstep(64.,72.,A));\n  g=mix(vec3(.53,.38,.27),g,1.-smoothstep(388.,440.,era.y));\n  g*=.84+.32*fine;\n  g=mix(g,vec3(.43,.36,.27)*(.9+.2*fine),smoothstep(500.,1900.,m));\n  g=mix(g,vec3(.55,.52,.49)*(.9+.2*fine),smoothstep(2100.,3500.,m));\n  g=mix(g,vec3(.9,.92,.95),smoothstep(3700.,5000.,m));\n  float icy=max(smoothstep(ice.x+3.,ice.x-3.,lat),smoothstep(ice.y-3.,ice.y+3.,lat));\n  g=mix(g,vec3(.86,.9,.95)*(.94+.08*fine),icy);\n  float dpt=-m;\n  vec3 sea=mix(vec3(.13,.39,.46),vec3(.06,.24,.37),smoothstep(20.,260.,dpt));\n  sea=mix(sea,vec3(.014,.072,.185),smoothstep(700.,4200.,dpt))*(.92+.16*vnoise(P*60.));\n  landm=smoothstep(-12.,12.,m);\n  paleo=mix(sea,g*relief,landm);\n  }\n  if(bake>0.){ // the detailed map of the nearest age, once the slider rests\n   float mag=lens.x*lens.z*TAU/max(bakeW,1.),big=bakeW>0.?smoothstep(1.2,2.2,mag):0.;\n   vec3 b=texture2D(baked,uv).rgb;\n   float grain=(vnoise(P*420.)-.5)*.6+(vnoise(P*980.)-.5)*.4; // finer than the map, for the close view\n   b*=1.+grain*(.10+.22*lens.y);\n   float dry=1.-smoothstep(.07,.2,b.b-b.r);\n   if(big>0.){vec4 k=bakedNear(uv,P,la,mag);b=mix(b,k.rgb,big);dry=mix(dry,k.a,big);}\n   landm=mix(landm,dry,bake);\n   paleo=mix(paleo,b*1.06,bake);\n  }\n  albedo=mix(albedo,paleo,era.x);\n  water=mix(water,1.-landm,era.x);\n }\n v*=1.-.5*era.x;\n float day=smoothstep(-.54,.83,dot(n,L));\n float spec=pow(max(dot(n,normalize(L+vec3(0.,0.,1.))),0.),34.);\n float floorLight=mix(.19+day*1.04,1.01,lens.y*.77);\n vec3 color=albedo*floorLight+vec3(.42,.53,.55)*spec*water*(1.-lens.y)*.58;\n color=mix(color,vec3(.985,1.,1.)*(.24+.79*day),clamp(v*(.67-.45*lens.y),0.,.8));\n color+=vec3(.01,.032,.05)+vec3(.11,.51,.7)*pow(1.-z,3.4)*(.32+.98*day);\n vec2 grid=abs(fract(uv*vec2(24.,12.)+.5)-.5);\n color+=vec3(.23,.64,.7)*.095*(1.-smoothstep(.001,.017,min(grid.x,grid.y)))*z*(1.-.72*lens.y);\n color+=vec3(.30,.60,.78)*pow(1.-z,6.)*(.24+.40*day);\n gl_FragColor=mix(vec4(min(color,1.),1.),halo,smoothstep(-soft,soft,edge));\n}",shaders=["attribute vec3 position;\nuniform vec4 cam;\nuniform vec4 frame;\nuniform vec4 route;\nuniform vec4 climate;\nuniform vec4 pointer;\nuniform vec4 screen;\nvarying vec2 uv;\nvarying float lift;\nvoid main(){\n uv=position.xy;\n float z=1.+.86*(route.y-uv.y);\n float elev=position.z;\n lift=elev;\n float tide=.004*sin(screen.z*1.12+uv.x*37.)+.003*sin(screen.z*1.75+uv.y*60.);\n if(climate.y>0.)elev=max(elev,climate.y+tide);\n float x=cam.x+frame.z*((uv.x-route.x)*cam.z+cam.w*(uv.y-route.y))/z;\n float y=cam.y+frame.z*(route.z*(uv.y-route.y)-route.w*elev+max(uv.y-.84,0.)*1.17)/z;\n float r=length((vec2(x,y)-pointer.xy)*vec2(screen.x/screen.y,1.));\n float damp=exp(-abs(r-pointer.z)*9.5)*max(0.,1.-pointer.z*1.32);\n float wave=sin((r-pointer.z)*84.)*damp;\n if(climate.x==1.||elev\u003cclimate.y+.02)y+=wave*.021;\n else y-=.017*max(0.,wave);\n y-=pointer.w*exp(-r*r*23.)*.018;\n gl_Position=vec4((x*2.-1.)*z,(1.-2.*y)*z,(.5-uv.y)*z,z);\n}","#ifdef GL_OES_standard_derivatives\n#extension GL_OES_standard_derivatives : enable\n#endif\nprecision highp float;\nuniform sampler2D field;uniform vec4 frame;\nuniform vec4 climate;\nuniform vec4 pointer;\nuniform vec3 ink, peak, haze, accent;\nuniform vec4 screen;\nvarying vec2 uv;\nvarying float lift;\nuniform vec4 cover; // plants, bare rock, layers, fine height field in use\n// Width of one screen pixel in v, so that lines keep their weight near and far.\nfloat grade(float v){\n#ifdef GL_OES_standard_derivatives\n return fwidth(v);\n#else\n return .04;\n#endif\n}\nfloat line(float v,float w){float d=grade(v),e=abs(fract(v)-.5);return (1.-smoothstep(w*d,(w+1.1)*d,e))*(1.-smoothstep(.28,.6,d));}\nfloat hash(vec2 p){vec3 q=fract(vec3(p.xyx)*.1031);q+=dot(q,q.yzx+33.33);return fract((q.x+q.y)*q.z);}\nfloat noise(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);\n return mix(mix(hash(i),hash(i+vec2(1,0)),f.x),mix(hash(i+vec2(0,1)),hash(i+vec2(1,1)),f.x),f.y);}\nvoid main(){\n vec2 st=vec2(gl_FragCoord.x/screen.x,1.-gl_FragCoord.y/screen.y);\n vec2 d=(st-pointer.xy)*vec2(screen.x/screen.y,1.);\n float r=length(d);\n vec4 a=texture2D(field,uv);\n float h=lift,light=a.b,open=a.a;\n vec2 tilt=a.rg*2.-1.;\n vec3 normal=normalize(vec3(tilt,sqrt(max(.02,1.-dot(tilt,tilt)))));\n // The light turns with the view; a weak second light from the other side keeps the shaded slopes readable.\n float turn=.95+(frame.w-.5)*2.5;\n vec3 toSun=normalize(vec3(sin(turn),.36*cos(turn)-.1,.6));\n float facing=dot(normal,toSun),sun=max(0.,facing),back=max(0.,dot(normal,normalize(vec3(-toSun.x,.6,.45))));\n float m=clamp((light-.065)*1.37,0.,1.);\n float wrap=clamp(facing*.62+.38,0.,1.);\n float relief=.80*wrap*wrap+.42*m*(.4+.6*sun)+.10*back;\n m=smoothstep(.10,1.08,relief)*mix(.36,1.06,open);\n m=.93*pow(max(m,0.),1.42);\n float steepness=1.-normal.z;\n float patchy=noise(uv*19.)*.6+noise(uv*67.)*.4;\n float rocky=clamp(cover.y*smoothstep(.13,.38,steepness+.16*(patchy-.5)),0.,1.);\n float green=cover.x*(1.-rocky)*smoothstep(.26,.7,patchy+.25*(1.-steepness));\n float grey=dot(peak,vec3(.3,.55,.15));\n vec3 lit=mix(peak,mix(vec3(grey),peak,.34)*vec3(1.05,1.,.94),rocky*.8);\n lit=mix(lit,peak*vec3(.80,.98,.74),green*.6);\n lit*=.88+.24*patchy;\n vec3 base=mix(ink*mix(.62,1.1,open),lit*1.08,clamp(m*m*.45+m*.6,0.,1.));\n base+=.055*peak*smoothstep(.42,.82,h);\n float f=clamp(1.-uv.y*1.72,0.,1.);\n float atmosphere=f*f*.86+.038;\n base=mix(base,haze,atmosphere);\n float mist=sin(uv.x*12.+screen.z*.053+uv.y*9.)+sin(uv.x*21.-screen.z*.093);\n base+=haze*(.22+.035*mist)*exp(-abs(uv.y-.31+mist*.024)*10.);\n float tm=screen.z;\n float wave=sin(uv.x*31.+uv.y*27.+tm)+sin(uv.x*17.-uv.y*42.+tm*.8);\n float caustic=pow(1.-abs(sin(uv.y*165.+sin(uv.x*21.+tm)*1.7+wave*2.)),4.);\n if(climate.y>0.){\n   float mask=1.-smoothstep(climate.y-.004,climate.y+.003,h+.005*sin(uv.x*51.+tm));\n   vec3 sea=mix(ink,vec3(.19,.53,.61),.34+.13*wave+.29*caustic);\n   sea+=vec3(.34,.39,.38)*pow(max(0.,wave*.5),3.)*caustic;\n   base=mix(base,sea,mask*.93);\n   base+=vec3(.55,.8,.81)*exp(-abs(h-climate.y+.004*wave)*max(290.,.3/max(grade(h),.00005)))*.75;\n }\n if(climate.x==1.){\n   float ca=caustic*pow(.5+.5*cos(uv.x*143.+uv.y*68.+wave*3.-tm*.6),2.);\n   base+=accent*(.12*caustic+.27*ca+.02*wave);\n   base=mix(base,haze,.11+.1*sin(st.x*15.+tm*.13));\n }else if(climate.x==2.){\n   base+=vec3(1.,.64,.28)*(.05+.08*wave*.3)*smoothstep(.3,.58,fract(h*25.+uv.x*4.));\n   base*=.87+.13*sin(142.*h+uv.x*8.);\n }else if(climate.x==3.){\n   float shard=abs(fract(uv.x*17.+uv.y*8.+h*7.5)-.5);\n   base+=peak*.6*pow(m,3.)*(1.-smoothstep(.0,.11,shard))*(1.+sin(tm*1.6+uv.y*7.));\n }else if(climate.x==4.){\n   base+=vec3(.51,.7,.45)*(.05+.05*sin(st.x*41.+wave+tm*.34))*m;\n }\n base*=.84+.3*sun;\n // A backdrop, not the subject: darker overall, and the brighter a slope or the far haze is, the more it is held back.\n float tone=dot(base,vec3(.3,.55,.15));base*=mix(.56,.86,smoothstep(.05,.34,tone))/(1.+.72*tone);\n float boost=climate.w;\n float dist=abs(r-pointer.z);\n float cursor=pointer.w*exp(-r*r*18.);\n float ring=exp(-dist*94.)*max(0.,1.-pointer.z*1.22);\n float band=exp(-abs(uv.y-screen.w)*49.);\n float contour=line(h*31.,.55);\n float grid=max(line(uv.x*37.,.3),line(uv.y*37.,.3));\n float lightSweep=exp(-abs(st.x-.33*sin(.37*tm)-.46+st.y*.16)*8.);\n if(climate.x==1.||climate.y>h){\n   float echo=sin((r-pointer.z)*115.)*exp(-dist*14.)*max(0.,1.-pointer.z*1.3);\n   base+=accent*(.19*echo+.12*boost*caustic+.1*boost*lightSweep);\n }\n if(climate.x==2.||frame.x>0.){\n   float raw=sin(172.*h+sin(uv.x*21.)*1.1+uv.y*27.);\n   float strata=1.-smoothstep(.042,.34,abs(raw));\n   base=mix(base,base*vec3(1.55,1.02,.61)+vec3(.09,.025,0.),.69*boost);\n   base+=vec3(1.,.78,.47)*strata*(.65*cursor+.35*boost+.43*ring);\n }else if(climate.x==3.){\n   float lines=abs(fract(uv.x*23.+uv.y*11.+h*9.+wave*.024)-.5);\n   float vein=1.-smoothstep(.009,.065,lines);\n   base+=accent*(vein*(.61*boost+cursor*.84)+pow(max(0.,sun),10.)*(boost*.68+cursor)+.12*boost*lightSweep);\n }else if(climate.x==4.){\n   base=mix(base,haze,.15*boost*exp(-abs(uv.y-.44+.046*mist)*5.));\n   base+=accent*.18*cursor*max(0.,sun);\n }\n base+=accent*(.012+.54*climate.z+.46*cursor+.82*ring+.16*band)*(contour*.84+grid*.22+.063);\n base+=accent*(.12*cursor+.22*ring+.043*band);\n  // The sun slider changes the light on the terrain, in addition to the sky.\n float sunTime=frame.y;\n float dusk=smoothstep(.69,.985,sunTime);\n float warm=.8*(1.-smoothstep(.02,.33,sunTime))+smoothstep(.49,.73,sunTime)*(1.-smoothstep(.73,.92,sunTime));\n vec3 lightColor=mix(vec3(1.),vec3(1.29,.91,.63),warm);\n base*=mix(lightColor,vec3(.41,.6,.85),dusk);\n float crest=clamp(1.-abs(dot(normal,normalize(vec3(.0,-.71,1.)))),0.,1.);\n base+=accent*crest*crest*(.05+.17*dusk+.19*cursor);\n if(climate.x==1.||climate.y>h){\n   float curve=sin(uv.x*115.+wave+st.y*10.+screen.z*.52);\n   float ribbon=pow(max(0.,1.-abs(curve)),5.);\n   base+=accent*ribbon*(.035+.082*boost+.18*cursor)*(.5+.5*wave*.5);\n   base+=vec3(.43,.97,.94)*ring*.31;\n }\n if(frame.x>.5){\n   float horizon=h*62.+uv.x*7.+.45*sin(uv.y*25.);\n   float lith=1.-smoothstep(.008,.095,abs(fract(horizon)-.5));\n   base=mix(base,base*vec3(1.33,1.15,.81),lith*(.42+.46*boost));\n }\n base=clamp(base,vec3(.0),vec3(1.));\n\n gl_FragColor=vec4(base,1.);\n}","attribute vec3 position;\nvarying vec2 uv;\nvoid main(){uv=position.xy;gl_Position=vec4(position.xy*2.-1.,0.,1.);}","// Runs once per landscape. Step 0 turns the 8-bit relief into a finer 16-bit height field: smooth ramps, water-cut\n// gullies along the slope, rock layers, tree crowns. Step 1 reads that field and writes surface direction and shade.\nprecision highp float;\nvarying vec2 uv;\nuniform sampler2D src,high;\nuniform vec4 job;   // step, output size, source size, water level\nuniform vec4 make;  // gullies, roughness, layers, crowns\nuniform float seed;\nvec2 hash(vec2 p){vec3 q=fract(vec3(p.xyx)*vec3(.1031,.1030,.0973));q+=dot(q,q.yzx+33.33);return fract((q.xx+q.yz)*q.zy);}\nfloat noise(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);\n return mix(mix(hash(i).x,hash(i+vec2(1,0)).x,f.x),mix(hash(i+vec2(0,1)).x,hash(i+vec2(1,1)).x,f.x),f.y);}\nfloat smoothed(vec2 p){\n float s=0.,w=0.;\n for(int j=-3;j\u003c=3;j++)for(int i=-3;i\u003c=3;i++){\n  vec2 o=vec2(i,j);float k=exp(-dot(o,o)*.22);\n  s+=k*texture2D(src,p+o*1.35/job.z).r;w+=k;\n }\n return s/w;\n}\n// Stripes that follow the direction \"side\", blended between cells: value in x, its slope in yz.\nvec3 stripes(vec2 p,vec2 side){\n vec2 ip=floor(p),fp=fract(p);vec3 v=vec3(0.);float w=0.;\n for(int j=-2;j\u003c=2;j++)for(int i=-2;i\u003c=2;i++){\n  vec2 o=vec2(i,j),d=fp-o-hash(ip+o+seed)*.7;\n  float k=exp(-dot(d,d)*2.3),a=dot(d,side)*6.2832;\n  v+=k*vec3(cos(a),-sin(a)*side);w+=k;\n }\n return v/w;\n}\nfloat unpack(vec4 c){return c.r+c.g/255.;}\nfloat at(vec2 p){return unpack(texture2D(high,p));}\nvoid main(){\n if(job.x\u003c.5){\n  float h=smoothed(uv),raw=texture2D(src,uv).r,e=2.5/job.z,d=raw-h;\n  h+=sign(d)*max(abs(d)-.0045,0.);\n  vec2 g=vec2(smoothed(uv+vec2(e,0.))-smoothed(uv-vec2(e,0.)),smoothed(uv+vec2(0.,e))-smoothed(uv-vec2(0.,e)))/(2.*e);\n  float steep=length(g),slope=smoothstep(.12,1.5,steep);\n  float dry=job.w>0.?smoothstep(job.w-.004,job.w+.075,h):1.;\n  vec2 along=vec2(-g.y,g.x)/max(steep,.001)*smoothstep(.02,.7,steep);\n  vec2 bend=vec2(0.);float cut=0.,amp=1.,f=13.;\n  for(int i=0;i\u003c5;i++){\n   vec3 s=stripes(uv*f+seed,along+bend*.55);\n   cut+=(s.x-.25)*amp;bend+=vec2(s.z,-s.y)*amp;\n   amp*=.52;f*=1.93;\n  }\n  float amount=(.12+.88*slope)*(.12+.88*dry);\n  h+=cut*.030*make.x*amount;\n  float grain=0.,a=.5,q=61.;\n  for(int i=0;i\u003c4;i++){grain+=a*(1.-abs(2.*noise(uv*q+seed)-1.));a*=.5;q*=2.07;}\n  h+=(grain-.47)*.017*make.y*(.25+.75*slope)*(.2+.8*dry);\n  if(make.z>0.){\n   float n=h*21.+.6*noise(uv*7.+seed)+uv.x*2.2,c=fract(n);\n   float ledge=smoothstep(.12,.42,c)-c;\n   h+=ledge*.030*make.z*(.15+.85*slope)*dry;\n   h+=.0016*make.z*sin(n*37.7)*slope;\n  }\n  if(make.w>0.){\n   vec2 p=uv*vec2(205.,190.),ip=floor(p),fp=fract(p);float top=0.;\n   for(int j=-1;j\u003c=1;j++)for(int i=-1;i\u003c=1;i++){\n    vec2 o=vec2(i,j),r=hash(ip+o+seed),k=fp-o-.15-.7*r;\n    top=max(top,(1.-dot(k,k)*2.4)*(.55+.45*r.y));\n   }\n   float wood=smoothstep(.34,.62,noise(uv*15.+seed)*.62+noise(uv*43.)*.38)*(1.-smoothstep(1.5,2.9,steep))*dry;\n   h+=max(top,0.)*.0125*make.w*wood;\n  }\n  h=clamp(h,0.,.9999);\n  float hi=floor(h*255.)/255.;\n  gl_FragColor=vec4(hi,(h-hi)*255.,0.,1.);\n  return;\n }\n float px=1./job.y,h=at(uv);\n float l=at(uv-vec2(px,0.)),r=at(uv+vec2(px,0.)),t=at(uv-vec2(0.,px)),b=at(uv+vec2(0.,px));\n vec2 g=vec2(r-l,b-t)/(2.*px);\n vec3 n=normalize(vec3(-g*.27,1.));\n float shut=0.;\n for(int i=0;i\u003c12;i++){\n  float a=float(i)*.5236+.3;vec2 dir=vec2(cos(a),sin(a));float up=0.;\n  for(int k=1;k\u003c=4;k++){float s=float(k*k)*1.9*px;up=max(up,(at(clamp(uv+dir*s,0.,1.))-h)/s);}\n  shut+=up/(1.3+up);\n }\n float open=1.-shut/12.;\n gl_FragColor=vec4(n.xy*.5+.5,texture2D(src,uv).g,open);\n}"];
 const $=id=>document.getElementById(id),all=s=>Array.from(document.querySelectorAll(s)),radians=Math.PI/180,TAU=Math.PI*2
 const clamp=(x,a=0,b=1)=>Math.min(b,Math.max(a,x)),lerp=(a,b,t)=>a+(b-a)*t
@@ -3285,7 +3211,6 @@ function enterScene(t,p,dt,now){
  // Keep the surface under the incoming relief until that layer is truly opaque.
  globeEl.style.visibility=landMix===1&&terrainOK?'hidden':'visible'
  globeEl.style.opacity=terrainOK?1-fade(.746,.808,p):1
- storyFrame(cam)
  const haze=fade(.5,.658,p)*(1-fade(.658,.842,p))
  skyFog.style.opacity=calm?0:haze*.87
  if(landMix<1){
@@ -6414,207 +6339,240 @@ function bootRun(tasks,after=()=>{}){
  },16)
 }
 
-// The first specimen a new visitor meets: a Spinosaurus tooth, recommended on the globe, and its story in six parts.
-//  * Voice: assets/voice/spinosaurus/1.mp3 … 6.mp3 (mp3, m4a or wav), one per part. build.cjs lists the files it finds.
-//    A part without a recording is read by an English voice of the device, or runs silently at reading speed.
-//  * Every sentence carries the picture that goes with it, so picture, words and voice stay together.
-//  * The globe parts use the page's own globe: the story is transparent there and turns the earth behind it.
-const storyFind=finds.findIndex(f=>picks[f.i][1]==='MC - F10586')
-const storyFilmNote="Illustrative Rekonstruktion. Der hohe Kamm ist für S. aegyptiacus nicht gesichert"
+// Made by tools/spino-film/timeline.py. Times are seconds of assets/films/spinosaurus-story.mp4.
+const storyLength=391.63
+const storyChapters=[["Opening","Auftakt",0],["The Tooth","Der Zahn",16.83],["A River of Giants","Fluss der Riesen",48.67],["The Hunter","Der Jäger",98.96],["The Fire","Das Feuer",158.62],["The Man with the Moustache","Der Mann mit dem Schnurrbart",216.08],["The Argument","Der Streit",271.92],["Twelve Hundred Teeth","Zwölfhundert Zähne",338.29],["In Front of You","Vor deinen Augen",369.75]]
 /*as-is*/const storyEn=[
-['The Tooth','This tooth is about ninety-seven million years old.','Look closely.','It isn\'t a flat blade, made for slicing meat.','It\'s a cone, with fine ridges and almost no serrations.','It was built to grip something slippery.','Something that was fighting to get away.'],
-['The River','It comes from southeastern Morocco, at the edge of the Sahara.','But there was no desert here then.','There were wide rivers, giant fish, and crocodile relatives along the banks.','And among them lived one of the longest predatory dinosaurs ever found.'],
-['The Animal','Spinosaurus aegyptiacus.','The Egyptian spine lizard.','It may have reached fourteen metres, longer than a city bus.','Its jaws were long and narrow, like a crocodile\'s.','And along its back, tall spines held up a great sail.','Perhaps to impress a rival, or a mate.','We still don\'t know.'],
-['Lost Twice','We almost lost it twice.','The first known skeleton was found in Egypt in 1912,','and named three years later by the German palaeontologist Ernst Stromer.','Then, in April 1944, bombs fell on Munich.','The museum burned, and those bones were gone.','For decades, little remained but drawings, photographs, and scattered pieces.'],
-['The Mystery','Then the Moroccan desert gave some of it back.','A new skeleton.','And in 2020, a tail unlike that of any other known predatory dinosaur: tall and flat, like a paddle.','Did Spinosaurus chase its prey underwater?','Or did it wade in the shallows, and strike like a giant heron?','Scientists are still arguing.'],
-['Back to the Tooth','But the teeth tell us one thing.','In some of these ancient riverbeds, they turn up in huge numbers.','Spinosaurus grew new teeth throughout its life, and the old ones fell away.','Perhaps this one was lost in a single bite, and sank into the mud.','The river disappeared.','The dinosaur disappeared.','The tooth stayed.','And now, it\'s in front of you.']]/*end*/
+[1.62,4.17,"Something is moving in the shallows."],
+[5.21,9.54,"The fish can't see it. It only feels the water change."],
+[13.58,15.62,"And then, it's over."],
+[18.21,20.75,"This is what was left behind."],
+[21.0,25.46,"One tooth. About ninety-seven million years old."],
+[26.12,28.08,"Look closely at the edge."],
+[28.33,30.67,"There is no steak knife here."],
+[30.92,36.12,"It's a cone, with fine ridges, and almost no serrations."],
+[36.58,39.25,"This tooth was not made to cut."],
+[39.5,41.62,"It was made to hold on."],
+[42.0,43.92,"So what was it holding?"],
+[44.33,47.58,"And what kind of animal needed a tooth like this?"],
+[49.88,52.83,"The answer begins in the Moroccan Sahara."],
+[53.29,56.88,"Today, it is rock, heat, and wind."],
+[57.71,59.62,"But take the desert away."],
+[59.83,61.38,"Bring back the water."],
+[61.71,66.04,"A vast river system once spread across this land."],
+[66.38,68.71,"Giant fish moved through it."],
+[68.83,71.67,"Some carried saws on their snouts."],
+[72.12,75.62,"Relatives of crocodiles waited along the banks."],
+[75.92,78.83,"Flying reptiles crossed the sky."],
+[79.0,86.0,"And on land walked Carcharodontosaurus, a predator more than eight metres long."],
+[86.42,93.42,"One palaeontologist called this, arguably, the most dangerous place in the history of our planet."],
+[93.88,97.54,"And in the middle of it all lived something stranger."],
+[100.67,103.33,"Spinosaurus aegyptiacus."],
+[104.33,106.46,"The Egyptian spine lizard."],
+[106.92,111.25,"Its skull was long and narrow, like a crocodile's."],
+[111.5,118.58,"At the tip of its jaws, a cluster of teeth, shaped to trap whatever tried to slip away."],
+[118.96,123.33,"Its nostrils sat far back from the end of the snout."],
+[123.71,127.33,"Along its back, a row of spines rose as tall as a person,"],
+[127.38,131.38,"and held up a great sail."],
+[131.79,133.46,"Perhaps it was a warning."],
+[133.62,135.54,"Perhaps it was a display."],
+[135.88,137.25,"We still don't know."],
+[137.75,140.5,"Its hind legs were surprisingly short."],
+[140.71,143.08,"Its tail was deep and flat."],
+[143.5,147.79,"From nose to tail, it may have reached fourteen metres."],
+[148.08,150.5,"That is longer than a city bus."],
+[150.88,154.54,"No other giant predator looked quite like this."],
+[154.75,157.5,"And we almost never knew it existed."],
+[160.0,170.54,"In 1912, in the desert of Egypt, a collector uncovered strange bones for a German palaeontologist named Ernst Stromer."],
+[170.96,175.21,"Three years later, Stromer gave the animal its name."],
+[175.62,178.04,"The bones went on display in Munich."],
+[178.33,179.88,"Then came the war."],
+[180.25,185.67,"Stromer asked, again and again, for the fossils to be moved to safety."],
+[186.17,187.62,"He was refused."],
+[188.38,191.25,"On an April night in 1944,"],
+[191.29,192.79,"the bombs fell."],
+[193.08,194.71,"The museum burned."],
+[194.83,198.96,"And the first known skeleton of Spinosaurus was gone."],
+[199.5,201.5,"What remained was paper."],
+[201.96,206.12,"Drawings, notes, and a few old photographs."],
+[206.54,213.04,"For decades, one of the largest predators ever found was little more than a ghost."],
+[217.46,226.21,"Then, in 2008, in a Moroccan town called Erfoud, a man showed a young scientist a cardboard box."],
+[226.75,230.79,"Inside were bones, wrapped in purple stone."],
+[231.12,236.25,"Years later, Nizar Ibrahim realised what they might be."],
+[236.62,239.17,"He had to find where they came from."],
+[239.38,242.5,"But he had no name, and no address."],
+[242.75,247.25,"He remembered only one thing. The man had a moustache."],
+[247.71,251.29,"In 2013, he went back to look for him."],
+[251.67,253.79,"The search led nowhere."],
+[254.12,257.96,"The team sat down in a café, ready to give up."],
+[258.33,261.17,"And a man in white walked past."],
+[261.58,263.0,"With a moustache."],
+[263.38,267.5,"He led them into the desert, to the place where the bones had been."],
+[267.88,270.67,"Spinosaurus had been found again."],
+[273.0,275.79,"But finding it did not end the mystery."],
+[276.38,282.83,"In 2020, the team revealed its tail. Tall and flat, like a paddle."],
+[283.33,285.83,"Was this a dinosaur that swam?"],
+[286.25,288.88,"Some scientists say yes."],
+[289.12,293.33,"Its bones were dense, like those of animals that dive."],
+[293.71,297.75,"They see a hunter that chased its prey beneath the surface."],
+[299.25,300.92,"Others say no."],
+[301.33,307.33,"Their models show an animal too buoyant to dive well, and too slow to give chase."],
+[307.92,309.75,"They see a giant heron,"],
+[309.79,313.25,"standing in the shallows, waiting to strike."],
+[318.58,327.58,"And in 2026, a second species was named, from far inland, with a crest like a curved sword."],
+[328.08,330.46,"The argument is not over."],
+[330.63,333.33,"But both sides agree on one thing."],
+[333.71,336.92,"This animal belonged to the water's edge."],
+[339.5,341.96,"And the river kept the evidence."],
+[342.38,348.79,"At one study area in Morocco, scientists sorted about twelve hundred teeth."],
+[349.21,351.96,"Almost half came from Spinosaurus."],
+[352.42,355.33,"Each tooth lasted only a short time."],
+[355.63,360.54,"By one estimate, a new one took its place about every two months."],
+[361.04,365.96,"All its life, this animal was leaving pieces of itself behind."],
+[366.83,368.63,"This is one of them."],
+[370.96,372.63,"The river is gone."],
+[372.83,374.58,"The giants are gone."],
+[375.25,379.33,"A museum, and the bones inside it, are gone."],
+[380.04,381.88,"But the tooth stayed."],
+[382.17,384.79,"And now, it's in front of you."]]/*end*/
 const storyOwn=[
-["Der Zahn","Dieser Zahn ist rund 97 Millionen Jahre alt.","Sieh genau hin.","Er ist keine flache Klinge zum Zerschneiden von Fleisch.","Er ist ein Kegel mit feinen Rippen und fast ohne Zacken.","Er sollte etwas Glitschiges festhalten.","Etwas, das sich mit aller Kraft wehrte."],
-["Der Fluss","Er stammt aus dem Südosten Marokkos, vom Rand der Sahara.","Doch damals gab es hier keine Wüste.","Es gab breite Flüsse, riesige Fische und Verwandte der Krokodile an den Ufern.","Und unter ihnen lebte einer der längsten Raubsaurier, die je gefunden wurden."],
-["Das Tier","Spinosaurus aegyptiacus.","Die ägyptische Dornenechse.","Er wurde vielleicht vierzehn Meter lang, länger als ein Stadtbus.","Seine Kiefer waren lang und schmal wie die eines Krokodils.","Auf dem Rücken trugen hohe Dornfortsätze ein großes Segel.","Vielleicht, um Rivalen oder Partner zu beeindrucken.","Wir wissen es noch nicht."],
-["Zweimal verloren","Zweimal hätten wir ihn fast verloren.","Das erste bekannte Skelett wurde 1912 in Ägypten gefunden","und drei Jahre später vom deutschen Paläontologen Ernst Stromer benannt.","Im April 1944 fielen Bomben auf München.","Das Museum brannte, und die Knochen waren verloren.","Jahrzehntelang blieben kaum mehr als Zeichnungen, Fotos und einzelne Bruchstücke."],
-["Das Rätsel","Dann gab die marokkanische Wüste etwas zurück.","Ein neues Skelett.","Und 2020 einen Schwanz wie bei keinem anderen bekannten Raubsaurier: hoch und flach wie ein Paddel.","Jagte Spinosaurus seine Beute unter Wasser?","Oder watete er im Flachen und stieß zu wie ein riesiger Reiher?","Die Fachwelt streitet noch immer."],
-["Zurück zum Zahn","Doch die Zähne verraten uns eines.","In manchen dieser alten Flussbetten finden sie sich in großer Zahl.","Spinosaurus bekam sein Leben lang neue Zähne, die alten fielen aus.","Vielleicht ging dieser bei einem einzigen Biss verloren und sank in den Schlamm.","Der Fluss verschwand.","Der Dinosaurier verschwand.","Der Zahn blieb.","Und jetzt liegt er vor dir."]]
-// One picture per sentence; the same name twice in a row simply goes on. film:<from>:<to>:<speed>
-const storyCues=[
-['tooth:wide','tooth:near','tooth:near','tooth:ridge','film:2.95:4.75:.3','film:2.95:4.75:.3'],
-['globe:now','globe:then','film:0:2.55:.42','film:5.05:7.6:.45'],
-['film:7.75:10:.5','film:7.75:10:.5','size','skull:whole','film:5.05:7.6:.3','film:5.05:7.6:.3','film:5.05:7.6:.3'],
-['lost:','lost:1912','lost:1915','lost:1944','lost:burn','lost:ash'],
-['globe:near','globe:near','tail','split:a','split:b','split:ab'],
-['tooth:wide','many','skull:teeth','film:2.95:4.75:.3','globe:then','globe:now','tooth:wide','tooth:near']]
-const story={on:false,play:false,ch:0,li:0,run:0,sound:true,cue:'',audio:null,from:0,cam:null}
-const storyFile=ch=>storyVoice.find(f=>f.startsWith(ch+1+'.'))
-const storyTime=s=>Math.max(2300,s.split(' ').length*400+1000)
-const storyLang=pageLang==='zh'?'zh-Hant':pageLang
-const storyIcon=p=>'<svg viewBox="0 0 24 24" aria-hidden="true">'+p+'</svg>'
-const storyPlay=storyIcon('<path d="M8 5l11 7-11 7z"/>'),storyHold=storyIcon('<path d="M8 5v14M16 5v14"/>')
-// ---- the recommendation on the globe ----
-let storyCard=null,storyMore=null
-function storySetup(){
- if(!realDom||storyFind<0)return
- storyCard=document.createElement('button');storyCard.id='storyCard';storyCard.className='glass'
- storyCard.innerHTML='<span class="scPic"><img alt="" src="welcome/assets/films/spinosaurus.jpg"><video muted loop playsinline preload="none"></video><i>'+storyPlay+"</i></span><span class=\"scText\"><small>Empfohlenes Stück</small><b>Spinosaurus-Zahn</b><em>Rund 97 Mio. Jahre alt · Marokko</em><u>Geschichte ansehen · 2 Min.</u></span><img class=\"scTooth\" alt=\"\" src=\"welcome/assets/story/tooth.webp\">"
- storyCard.onclick=()=>storyOpen();$('originUI').append(storyCard)
- storyMore=document.createElement('button');storyMore.id='storyMore';storyMore.className='glass'
- storyMore.innerHTML='<span class="scPic"><img alt="" src="welcome/assets/films/mosasaur.jpg"><i>'+storyPlay+"</i></span><span class=\"scText\"><b>Mosasaurierzähne</b><u>Ansehen · 3 Min.</u></span>"
- storyMore.onclick=()=>reelOpen();$('originUI').append(storyMore)
- // The tooth is the specimen on show when the page opens, seen from the Atlantic so the globe turns a little toward it.
- showFind(storyFind,true);lat=16;lon=-32
-}
-// The small film starts once the page is open and rests whenever the globe is out of sight.
-function storyCardFilm(){
- if(!storyCard||calm||navigator.connection?.saveData)return
- const v=storyCard.querySelector('video');v.src='welcome/assets/films/spinosaurus.mp4';v.onplaying=()=>storyCard.classList.add('live')
- setInterval(()=>{const see=progress<.2&&!story.on&&!reel.on&&!document.hidden&&!calm;if(see===!v.paused)return;see?v.play().catch(()=>{}):v.pause()},700)
-}
-// Beside the globe where there is room, joined to its place by a line; under the place name elsewhere. Returns the boxes labels must avoid.
-function storyLeader(c,cam,alpha,roomy,boxW,boxH){
- if(!storyCard||voice.on)return []
- const at=roomy?'side':'line';if(storyCard.dataset.at!==at){storyCard.dataset.at=at;storyMore.dataset.at=at;roomy?$('originUI').append(storyCard,storyMore):$('home').querySelector('.placeSwitch').after(storyCard,storyMore);homeAt=-1}
- if(!roomy)return []
- const w=storyCard.offsetWidth,h=storyCard.offsetHeight,all=h+10+storyMore.offsetHeight,x=Math.max(16,Math.min(W*.055,cam.x-rad-24-w)),y=clamp(centerY-h/2+10,head+100,H-all-24),f=finds[storyFind],p=project(f.la,f.lo,cam)
- storyCard.style.left=Math.round(x)+'px';storyCard.style.top=Math.round(y)+'px';storyMore.style.left=storyCard.style.left;storyMore.style.top=Math.round(y+h+10)+'px'
- if(p.z>.05&&deepAge<.5&&alpha>.01){c.save();c.globalAlpha=alpha*.9;c.strokeStyle='#ffdc98';c.lineWidth=1.2;c.beginPath();c.moveTo(p.x,p.y);c.lineTo(x+w+18,y+h*.5);c.lineTo(x+w,y+h*.5);c.stroke();c.restore()}
- const out=[];for(let q=y;q<=y+all+boxH;q+=boxH)out.push({x:x+w/2,y:Math.min(q,y+all)});return out
-}
-// ---- the story ----
-function storyBuild(){
- const el=document.createElement('div');el.id='story';el.hidden=true;el.setAttribute('role','dialog');el.setAttribute('aria-modal','true');el.setAttribute('aria-label',"Die Geschichte eines Spinosaurus-Zahns")
- el.innerHTML='<div class="sStage" aria-hidden="true"><div class="sL" data-l="globe"><i class="sPin"></i><p class="sWhen"><b></b><span></span></p></div>'
- +'<div class="sL" data-l="film"><video muted playsinline preload="auto" poster="welcome/assets/films/spinosaurus.jpg" src="welcome/assets/films/spinosaurus.mp4"></video></div>'
- +"<div class=\"sL\" data-l=\"tooth\"><div class=\"sTooth\"><img alt=\"\" src=\"welcome/assets/story/tooth.webp\"><span style=\"left:47%;top:58%\"><i></i>Feine Rippen</span><span style=\"left:30%;top:36%\"><i></i>Fast keine Zacken</span></div></div>"
- +"<div class=\"sL\" data-l=\"size\"><div class=\"sSize\"><p><b style=\"--w:100%\"></b><span>Spinosaurus, bis etwa 14 m (geschätzt)</span></p><p><b style=\"--w:85.7%\"></b><span>Stadtbus, etwa 12 m</span></p></div></div>"
- +'<div class="sL" data-l="skull"><img alt="" src="welcome/assets/story/skull.webp"></div>'
- +'<div class="sL" data-l="lost"><canvas width="1500" height="1000"></canvas><p class="sYear"><b></b><span></span></p></div>'
- +'<div class="sL" data-l="tail">'+storyTail()+'</div>'
- +"<div class=\"sL\" data-l=\"split\"><figure class=\"a\"><video muted playsinline preload=\"auto\" src=\"welcome/assets/films/spinosaurus.mp4\"></video><figcaption>Jagd unter Wasser?</figcaption></figure><figure class=\"b\"><video muted playsinline preload=\"auto\" src=\"welcome/assets/films/spinosaurus.mp4\"></video><figcaption>Lauern im Flachen?</figcaption></figure></div>"
- +'<div class="sL" data-l="many"><div class="sRain">'+Array.from({length:22},(_,i)=>'<img alt="" src="welcome/assets/story/tooth.webp" style="--x:'+(i*37%100)+'%;--s:'+(5+i*7%9)+'vmax;--r:'+(i*83%360)+'deg;--d:'+(i*13%22)/6+'s">').join('')+'</div><video muted loop playsinline preload="auto" poster="welcome/assets/films/spinosaurus-tooth.jpg" src="welcome/assets/films/spinosaurus-tooth.mp4"></video></div></div>'
- +"<i class=\"sShade\" aria-hidden=\"true\"></i><p class=\"sNote\"></p><div class=\"sHead\"><small></small><h2></h2></div><button class=\"sClose\" aria-label=\"Geschichte schließen\">×</button>"
- +'<div class="sSay" aria-live="off"><p lang="en"></p>'+(pageLang==='en'?'':'<p lang="'+storyLang+'"></p>')+'</div>'
- +'<div class="sBar"><button data-a="play"></button><ol>'+storyEn.map((c,i)=>'<li><button data-c="'+i+'" aria-label="'+esc(c[0])+'"><i></i><span>'+esc(pageLang==='en'?c[0]:storyOwn[i][0])+'</span></button></li>').join('')+'</ol><button data-a="sound"></button></div>'
- +"<div class=\"sEnd\" hidden><img alt=\"\" src=\"welcome/assets/story/tooth.webp\"><h2>Ein Zahn, eine Geschichte</h2><p>Auch deine Sammlung kann so gezeigt werden.</p><div><button class=\"primary\" data-e=\"start\">Präparatepass erstellen</button><button data-e=\"card\">Pass dieses Zahns ansehen</button><button data-e=\"next\">Weiter: zwei Mosasaurierzähne</button><button data-e=\"again\">Noch einmal ansehen</button></div></div><button class=\"sNext\" data-e=\"next\">"+"Weiter: zwei Mosasaurierzähne"+' ›</button>'
- document.body.append(el);story.el=el;story.q=s=>el.querySelector(s)
- el.querySelector('.sClose').onclick=()=>storyClose()
- el.querySelector('[data-a=play]').onclick=()=>storyToggle();el.querySelector('[data-a=sound]').onclick=()=>{story.sound=!story.sound;storyMarks();if(story.audio)story.audio.muted=!story.sound}
- el.querySelectorAll('[data-c]').forEach(b=>b.onclick=()=>storyTo(+b.dataset.c,0))
- el.querySelectorAll('[data-e]').forEach(b=>b.onclick=()=>{const k=b.dataset.e;if(k==='again')return storyTo(0,0);storyClose();if(k==='next')reelOpen();else if(k==='card')jump(3);else $('heroStart').click()})
- el.addEventListener('wheel',e=>e.preventDefault(),{passive:false});el.addEventListener('touchmove',e=>e.preventDefault(),{passive:false})
- addEventListener('keydown',storyKey,true)
- document.addEventListener('visibilitychange',()=>{if(document.hidden&&story.on&&story.play)storyToggle()})
-}
-function storyKey(e){
- if(!story.on)return
- if(e.key==='Tab'){const b=[...story.el.querySelectorAll('button')].filter(x=>x.offsetParent!==null),k=b.indexOf(document.activeElement);if(e.shiftKey?k<=0:k===b.length-1){e.preventDefault();b[e.shiftKey?b.length-1:0].focus()}e.stopImmediatePropagation();return}
- const onButton=e.target?.closest?.('#story button')&&(e.key===' '||e.key==='Enter');e.stopImmediatePropagation();if(onButton)return
- if(e.key==='Escape')storyClose();else if(e.key===' ')storyToggle();else if(e.key==='ArrowRight')storyStep(1);else if(e.key==='ArrowLeft')storyStep(-1);else return
- e.preventDefault()
-}
-// The tail in outline: a row of tail bones with the tall spines above and the long chevrons below that made it a paddle.
-function storyTail(){
- let s='',up='',low='';const n=34
- for(let i=0;i<n;i++){const k=i/(n-1),x=70+k*860,y=210+Math.sin(k*2.6)*16,h=(70+62*Math.sin(Math.PI*Math.min(1,k*1.25)))*(1-k**3*.72),d=(44+38*Math.sin(Math.PI*k))*(1-k**3*.72),b=13*(1-k*.7)
-  s+='<g style="--i:'+i+'"><path d="M'+x+' '+(y-b/2)+'l'+(10-k*4)+' '+-h+'M'+x+' '+(y+b/2)+'l'+(12-k*4)+' '+d+'"/><ellipse cx="'+x+'" cy="'+y+'" rx="'+(11-k*5)+'" ry="'+b/1.6+'"/></g>';up+=(i?'L':'M')+(x+10-k*4)+' '+(y-h-10);low='L'+(x+12-k*4)+' '+(y+d+10)+low}
- return '<svg class="sTail" viewBox="0 0 1000 400"><path class="skin" d="'+up+low+'Z"/>'+s+'</svg>'
-}
-function storyOpen(){
- if(story.on)return;if(!story.el)storyBuild()
- stopTour();if(pop.open)pop.close();closeFindPop();if(typeof rockOn!=='undefined'&&rockOn)rockOpen(false)
- story.back=document.activeElement;story.on=true;story.el.hidden=false;document.body.classList.add('storying');story.outside=[...document.body.children].filter(n=>n!==story.el&&n.tagName!=='SCRIPT'&&!n.inert);story.outside.forEach(n=>{n.inert=true})
- window.scrollTo({top:0,behavior:'instant'});snapStage=0;snapTarget=-1
- showFind(storyFind,true);story.play=true;storyTo(0,0);story.q('[data-a=play]').focus({preventScroll:true})
-}
-function storyClose(){
- if(!story.on)return;story.run++;story.on=story.play=false;storyHush();story.el.querySelectorAll('video').forEach(v=>v.pause());story.el.hidden=true;document.body.classList.remove('storying');story.outside.forEach(n=>{n.inert=false})
- story.cue='';setEraGoal(0);setZoom(1);showFind(storyFind,true);storyCard?.focus({preventScroll:true});request()
-}
-const storyHush=()=>{story.audio?.pause();story.audio=null}
-function storyTo(ch,li){story.q('.sEnd').hidden=true;story.el.classList.remove('ended');storyHush();story.run++;story.play=true;story.ch=ch;story.li=li;story.from=0;storyLine();storySay()}
-function storyStep(d){let {ch,li}=story;li+=d;if(li<0){if(!ch)return storyTo(0,0);ch--;li=storyCues[ch].length-1}if(li>=storyCues[ch].length){if(ch===5)return;ch++;li=0}storyTo(ch,li)}
-function storyToggle(){
- if(!story.q('.sEnd').hidden)return storyTo(0,0)
- story.play=!story.play;story.run++
- if(story.play){if(story.audio){story.audio.play().catch(()=>{});storyFollow()}else storySay();storyFilms(true)}
- else{story.audio?.pause();storyFilms(false)}
- storyMarks()
-}
-function storyMarks(){
- const p=story.q('[data-a=play]'),s=story.q('[data-a=sound]');p.innerHTML=story.play?storyHold:storyPlay;p.setAttribute('aria-label',story.play?"Pause":"Abspielen")
- s.innerHTML=storyIcon(story.sound?'<path d="M4 9v6h4l5 4V5L8 9zM16.500 8.500a5 5 0 010 7M19 6a9 9 0 010 12"/>':'<path d="M4 9v6h4l5 4V5L8 9zM17 9l5 6M22 9l-5 6"/>');s.setAttribute('aria-label',story.sound?"Ton aus":"Ton an");s.setAttribute('aria-pressed',String(story.sound))
- // Only the recorded voice is ever heard. A part without a recording runs on its subtitles, in silence.
- s.hidden=!storyVoice.length
-}
-// Words, picture and the marks of the sentence now being told.
-function storyLine(){
- const {ch,li}=story,n=storyCues[ch].length
- const own=story.q('.sSay p:nth-child(2)');story.q('.sSay p').textContent=storyEn[ch][li+1];if(own)own.textContent=storyOwn[ch][li+1]
- story.q('.sHead small').textContent=ch+1+' / 6';story.q('.sHead h2').textContent=storyEn[ch][0]
- story.el.querySelectorAll('[data-c]').forEach((b,i)=>{b.style.setProperty('--p',i<ch?1:i>ch?0:(li+1)/n);i===ch?b.setAttribute('aria-current','step'):b.removeAttribute('aria-current')})
- storyShow(storyCues[ch][li]);storyMarks()
-}
-function storySay(){
- const run=++story.run,{ch}=story,file=storyFile(ch)
- if(file){
-  const a=story.audio=new Audio('welcome/assets/voice/spinosaurus/'+file);a.muted=!story.sound
-  a.onloadedmetadata=()=>{if(story.li)a.currentTime=storyMark(ch,story.li,a.duration)+.01}
-  a.onended=()=>{if(story.audio===a&&story.play){story.audio=null;storyNext(true)}}
-  a.onerror=()=>{if(story.audio===a){story.audio=null;storyTimer(run)}}
-  a.play().catch(()=>{});storyFollow();return
- }
- storyTimer(run)
-}
-function storyTimer(run){setTimeout(()=>{if(run===story.run&&story.play)storyNext()},storyTime(storyEn[story.ch][story.li+1]))}
-// Where a sentence begins in a recording, as a share of its length: by the length of the sentences, with a breath after each.
-// Seconds at which each sentence begins, measured in the recordings made by tools/voice-cut.py; delete a line when its recording is replaced.
-const storyTimes={0:[0.1,2.55,3.75,6.53,10.91,13.42],1:[0.11,3.54,5.43,10.22],2:[0.07,2.13,4.1,7.35,10.78,14.11,16.68],3:[0.06,1.94,5.5,10.3,14.62,17.66],4:[0.1,2.58,3.81,11.46,14.31,18.13],5:[0.19,2.05,5.91,10.81,15.31,16.67,18.16,19.48]}
-const storyMark=(ch,li,all)=>storyTimes[ch]?.[li]??storyShare(ch,li)*all
-const storyShare=(ch,li)=>{const w=storyEn[ch].slice(1).map(s=>s.length+14),all=w.reduce((a,b)=>a+b);return w.slice(0,li).reduce((a,b)=>a+b,0)/all}
-function storyFollow(){const run=story.run,a=story.audio,step=()=>{if(run!==story.run||!story.play||story.audio!==a||!a)return;if(a.duration){const n=storyCues[story.ch].length;let k=story.li;while(k<n-1&&a.currentTime>=storyMark(story.ch,k+1,a.duration))k++;if(k!==story.li){story.li=k;storyLine()}}requestAnimationFrame(step)};step()}
-function storyNext(whole){
- const {ch,li}=story
- if(!whole&&li<storyCues[ch].length-1){story.li++;storyLine();return storySay()}
- if(ch<5){story.ch++;story.li=0;storyLine();return storySay()}
- story.play=false;story.run++;storyShow('tooth:wide');storyMarks();story.el.classList.add('ended');story.q('.sEnd').hidden=false;story.q('.sEnd .primary').focus({preventScroll:true})
-}
-// ---- pictures ----
-const storyClips=new Map()
-// A stretch of film played once and held on its last picture; it is never cut back to the start in view.
-function storyClip(v,a,b,rate){storyClips.set(v,b);v.playbackRate=rate;v.ontimeupdate=()=>{if(v.currentTime>=storyClips.get(v)-.04)v.pause()};v.currentTime=a+.01;if(story.play)v.play().catch(()=>{})}
-function storyFilms(go){for(const v of story.el.querySelectorAll('.sL.on video')){if(!go)v.pause();else if(v.loop||v.currentTime<(storyClips.get(v)??0)-.05)v.play().catch(()=>{})}}
-function storyShow(cue){
- if(cue===story.cue)return;story.cue=cue
- const [k,a,b,r]=cue.split(':'),el=story.el,L=story.q('[data-l='+k+']')
- el.querySelectorAll('.sL').forEach(l=>{const on=l===L;l.classList.toggle('on',on);if(!on)l.querySelectorAll('video').forEach(v=>v.pause())})
- el.dataset.scene=k;L.dataset.v=a||'';document.body.classList.toggle('storyGlobe',k==='globe')
- story.q('.sNote').textContent=k==='film'||k==='split'?storyFilmNote:k==='skull'||k==='lost'?"3D-Schaumodell, kein echtes Präparat":k==='tail'?"Schema nach dem 2020 veröffentlichten Fossil":k==='many'?"Der Film zeigt einen anderen Spinosaurus-Zahn aus denselben Schichten":k==='globe'&&a==='then'?"Paläogeografie: PALEOMAP (Scotese & Wright, 2018)":''
- if(k==='film')storyClip(L.querySelector('video'),+a,+b,+r)
- if(k==='many')storyFilms(story.play)
- if(k==='split'){const [x,y]=L.querySelectorAll('video');if(a!=='ab')storyClip(a==='a'?x:y,a==='a'?2.95:0,a==='a'?4.75:2.55,.4)}
- if(k==='globe'){
-  const then=a==='then',f=finds[storyFind],g=findPoint(f,then?f.a:0);eraKeep=then?f.a:null;setEraGoal(then?f.a:0);if(!ownPick())showFind(storyFind,true)
-  setZoom(a==='near'?3:then?1.7:2.1);latGoal=g.lat;lonGoal=lon+delta(lon,g.lon);velocity=0;spinning=false
-  story.q('.sWhen b').textContent=then?"Vor rund 97 Mio. Jahren":"Heute";story.q('.sWhen span').textContent=then?"Lage der Kontinente damals":"Südosten Marokkos";request()
- }
- if(k==='lost'){const y=story.q('.sYear');y.classList.remove('in');void y.offsetWidth;y.classList.add('in');y.firstChild.textContent=a==='burn'?'1944':/^\d/.test(a)?a:'';y.lastChild.textContent={1912:"Oase Bahariya, Ägypten",1915:"Benannt als Spinosaurus",1944:"München",burn:"München"}[a]||'';storyBurn(a)}
-}
-// The skull stands in the dark; when the museum burns it breaks into ash.
-let storyAsh=0
-async function storyBurn(a){
- const cv=story.q('[data-l=lost] canvas'),c=cv.getContext('2d'),im=story.q('[data-l=skull] img'),id=++storyAsh;try{await im.decode()}catch{return}
- if(id!==storyAsh)return;c.clearRect(0,0,1500,1000);if(a==='ash'){c.globalAlpha=.2;c.drawImage(im,0,0,1500,1000);c.globalAlpha=1;return}
- if(a!=='burn'||calm){if(a!=='burn')c.drawImage(im,0,0,1500,1000);return}
- const s=12,small=document.createElement('canvas');small.width=125;small.height=84;const q=small.getContext('2d');q.drawImage(im,0,0,125,1000/12);const d=q.getImageData(0,0,125,84).data,bits=[]
- for(let y=0;y<84;y++)for(let x=0;x<125;x++)if(d[(y*125+x)*4+3]>20)bits.push([x*s,y*s,.1+x/125*1.5+Math.random()*1.1,Math.random()])
- let t=0,last=performance.now()
- const step=now=>{if(id!==storyAsh||!story.on)return;if(story.play)t+=Math.min(.05,(now-last)/1000)*1.6;last=now;c.clearRect(0,0,1500,1000)
-  for(const [x,y,at,n] of bits){const k=(t-at)/2.2;if(k<=0){c.globalAlpha=1;c.drawImage(im,x,y,s,s,x,y,s,s);continue}if(k>=1)continue;const z=s*(1-k*.8);c.globalAlpha=(1-k)**1.4;c.fillStyle=k<.3?'#ffb35c':n>.6?'#c8643a':'#6d625a';c.fillRect(x+k*k*(60+n*220),y-k*(90+n*260),z*.7,z*.7)}
-  c.globalAlpha=1;if(t<5.2)requestAnimationFrame(step)};requestAnimationFrame(step)
-}
-// Called with every picture of the globe: keeps the mark on the place where the tooth was found.
-function storyFrame(cam){
- if(!story.on||story.el.dataset.scene!=='globe')return
- const g=findPoint(finds[storyFind],deepAge),p=project(g.lat,g.lon,cam),i=story.q('.sPin');i.style.transform='translate('+p.x.toFixed(1)+'px,'+p.y.toFixed(1)+'px)';i.style.opacity=p.z>.05?1:0
-}
+"Im flachen Wasser bewegt sich etwas.",
+"Der Fisch sieht es nicht. Er spürt nur, wie sich das Wasser verändert.",
+"Und dann ist es vorbei.",
+"Das hier blieb zurück.",
+"Ein Zahn. Rund 97 Millionen Jahre alt.",
+"Sieh dir die Kante genau an.",
+"Eine Schneide wie bei einem Steakmesser gibt es nicht.",
+"Er ist ein Kegel mit feinen Riefen und fast ohne Zähnelung.",
+"Er war nicht zum Schneiden gemacht.",
+"Er war zum Festhalten gemacht.",
+"Was also hielt er fest?",
+"Und welches Tier brauchte einen solchen Zahn?",
+"Die Antwort beginnt in der marokkanischen Sahara.",
+"Heute gibt es hier Fels, Hitze und Wind.",
+"Doch nimm die Wüste weg.",
+"Bring das Wasser zurück.",
+"Einst durchzog ein riesiges Flusssystem dieses Land.",
+"Riesige Fische schwammen darin.",
+"Manche trugen eine Säge an der Schnauze.",
+"Verwandte der Krokodile lauerten an den Ufern.",
+"Flugsaurier zogen über den Himmel.",
+"Und an Land ging Carcharodontosaurus, ein Räuber von mehr als acht Metern Länge.",
+"Ein Paläontologe nannte dies den wohl gefährlichsten Ort in der Geschichte unseres Planeten.",
+"Und mittendrin lebte etwas noch Seltsameres.",
+"Spinosaurus aegyptiacus.",
+"Die ägyptische Stachelechse.",
+"Der Schädel war lang und schmal wie bei einem Krokodil.",
+"Vorn im Kiefer saß ein Büschel Zähne, das festhielt, was entkommen wollte.",
+"Die Nasenlöcher lagen weit hinter der Schnauzenspitze.",
+"Auf dem Rücken ragte eine Wand aus Dornfortsätzen auf, so hoch wie ein Mensch.",
+"Sie trugen ein großes Segel.",
+"Vielleicht war es eine Warnung.",
+"Vielleicht diente es der Schau.",
+"Wir wissen es bis heute nicht.",
+"Die Hinterbeine waren überraschend kurz.",
+"Der Schwanz war hoch und flach.",
+"Von der Schnauze bis zum Schwanz maß er vielleicht vierzehn Meter.",
+"Das ist länger als ein Stadtbus.",
+"Kein anderer Riesenräuber sah ganz so aus.",
+"Und fast hätten wir nie von ihm erfahren.",
+"1912 legte ein Sammler in der ägyptischen Wüste seltsame Knochen frei, für den deutschen Paläontologen Ernst Stromer.",
+"Drei Jahre später gab Stromer dem Tier seinen Namen.",
+"Die Knochen wurden in München ausgestellt.",
+"Dann kam der Krieg.",
+"Stromer bat immer wieder darum, die Fossilien in Sicherheit zu bringen.",
+"Man lehnte ab.",
+"In einer Aprilnacht 1944",
+"fielen die Bomben.",
+"Das Museum brannte.",
+"Und das erste bekannte Skelett von Spinosaurus war verloren.",
+"Was blieb, war Papier.",
+"Zeichnungen, Notizen und ein paar alte Fotos.",
+"Jahrzehntelang war einer der größten Räuber aller Zeiten kaum mehr als ein Phantom.",
+"2008 zeigte ein Mann im marokkanischen Erfoud einem jungen Forscher einen Pappkarton.",
+"Darin lagen Knochen, umhüllt von violettem Gestein.",
+"Jahre später begriff Nizar Ibrahim, was sie sein könnten.",
+"Er musste herausfinden, woher sie stammten.",
+"Doch er hatte keinen Namen und keine Adresse.",
+"Er erinnerte sich nur an eines: Der Mann trug einen Schnurrbart.",
+"2013 kehrte er zurück, um ihn zu suchen.",
+"Die Suche blieb erfolglos.",
+"Das Team setzte sich in ein Café und wollte schon aufgeben.",
+"Da ging ein Mann in Weiß vorbei.",
+"Mit Schnurrbart.",
+"Er führte sie in die Wüste, an den Ort, an dem die Knochen gelegen hatten.",
+"Spinosaurus war wiedergefunden.",
+"Doch mit dem Fund war das Rätsel nicht gelöst.",
+"2020 stellte das Team den Schwanz vor: hoch und flach wie ein Paddel.",
+"War dies ein Dinosaurier, der schwamm?",
+"Manche Forscher sagen Ja.",
+"Seine Knochen waren dicht wie bei Tieren, die tauchen.",
+"Sie sehen einen Jäger, der seine Beute unter Wasser verfolgte.",
+"Andere sagen Nein.",
+"Ihre Modelle zeigen ein Tier mit zu viel Auftrieb zum Tauchen und zu langsam für eine Verfolgung.",
+"Sie sehen einen riesigen Reiher,",
+"der im flachen Wasser steht und auf den Moment zum Zustoßen wartet.",
+"2026 wurde eine zweite Art benannt, aus dem fernen Landesinneren, mit einem Kamm wie ein Krummsäbel.",
+"Der Streit ist nicht vorbei.",
+"In einem sind sich beide Seiten einig.",
+"Dieses Tier gehörte ans Wasser.",
+"Und der Fluss bewahrte die Beweise.",
+"In einem Untersuchungsgebiet in Marokko sortierten Forscher rund 1.200 Zähne.",
+"Fast die Hälfte stammte von Spinosaurus.",
+"Jeder Zahn hielt nur kurze Zeit.",
+"Einer Schätzung nach rückte etwa alle zwei Monate ein neuer nach.",
+"Sein Leben lang ließ dieses Tier Stücke von sich zurück.",
+"Das hier ist eines davon.",
+"Der Fluss ist verschwunden.",
+"Die Riesen sind verschwunden.",
+"Ein Museum und die Knochen darin sind verschwunden.",
+"Doch der Zahn blieb.",
+"Und jetzt liegt er vor dir."]
+const storyNotes=[
+[0.0,15.08,"KI-Rekonstruktion, Illustration"],
+[31.25,36.5,"Spinosaurus-Zahn, echte Aufnahme"],
+[36.92,48.67,"3D-Schaumodell, kein echtes Exemplar"],
+[53.58,57.62,"KI-Szene, nachgestellt"],
+[57.62,65.92,"Paläogeografie: PALEOMAP, Scotese & Wright 2018 (CC BY 4.0); Flussläufe schematisch"],
+[65.92,98.96,"KI-Rekonstruktion, Illustration"],
+[98.96,118.67,"3D-Schaumodell, kein echtes Exemplar"],
+[118.67,158.62,"KI-Rekonstruktion, Illustration"],
+[158.62,166.83,"KI-Szene, nachgestellt"],
+[166.83,170.29,"Archiv: Stromer, Tafel zu Spinosaurus"],
+[170.29,175.42,"Archiv: Stromers Rekonstruktion von Spinosaurus"],
+[175.42,178.04,"Archiv: Foto des Unterkiefers"],
+[178.04,180.29,"Archivfilm: U.S. Army Air Forces, „Target for Today“, 1944"],
+[180.29,187.83,"Archiv: Stromers Rekonstruktion von Spinosaurus"],
+[191.04,192.58,"Archivfilm: U.S. Army Air Forces, „Target for Today“, 1944 (nicht die Nacht in München)"],
+[192.58,196.17,"3D-Schaumodell, nachgestellte Szene"],
+[196.17,199.21,"Archivfilm: München 1947, „Postwar Germany“"],
+[199.21,201.83,"Archiv: Stromer, Tafel zu Spinosaurus"],
+[201.83,206.21,"Archiv: Foto des Unterkiefers"],
+[206.21,216.08,"Archiv: Stromers Rekonstruktion von Spinosaurus"],
+[216.08,230.46,"KI-Szene, nachgestellt"],
+[230.46,242.46,"Archivfilm: Marokko, um 1936, „Wheels Across Africa“"],
+[242.46,261.71,"KI-Szene, nachgestellt"],
+[262.96,271.92,"KI-Szene, nachgestellt"],
+[271.92,286.17,"KI-Rekonstruktion, Illustration"],
+[286.17,294.04,"3D-Schaumodell, kein echtes Exemplar"],
+[294.04,341.75,"KI-Rekonstruktion, Illustration"],
+[341.75,352.25,"3D-Illustration, keine echten Exemplare"],
+[352.25,360.46,"3D-Schaumodell, kein echtes Exemplar"],
+[360.46,366.08,"Illustration"],
+[366.08,369.75,"Spinosaurus-Zahn, echte Aufnahme"],
+[369.75,371.5,"KI-Rekonstruktion, Illustration"],
+[371.5,372.92,"KI-Szene, nachgestellt"],
+[372.92,374.67,"KI-Rekonstruktion, Illustration"],
+[374.67,379.0,"Archiv: Stromers Rekonstruktion von Spinosaurus"]]
+const storyCaps=[
+[57.86,64.28,19.5,"Millionen Jahre vor heute"],
+[188.21,191.17,50.0,"Nacht vom 24. auf den 25. April, München"],
+[218.29,222.88,49.1,"Erfoud, Marokko"],
+[247.67,252.88,49.1,"Zurück nach Marokko"],
+[276.5,282.25,49.1,"Der Schwanz wird veröffentlicht"],
+[318.63,322.46,49.1,"Spinosaurus mirabilis, Niger"],
+[344.96,348.46,49.1,"Zähne, ein Untersuchungsgebiet in Marokko"],
+[349.38,351.96,49.1,"von Spinosaurus"]]
 
 // Made by tools/story-films/homepage.py. Times are seconds of assets/films/mosasaur-story.mp4.
 const storyMosa={file:"mosasaur-story",length:199.38,chapters:[["Two Teeth","Zwei Zähne",0],["The Ocean","Das Meer",18.14],["Lizards Return","Echsen im Meer",34.91],["The Quarry Skull","Der Schädel aus dem Steinbruch",71.28],["Sixteen Kinds","Sechzehn Arten",94.58],["The Other Giant","Der andere Riese",119.5],["The End","Das Ende",161.73],["What Remains","Was bleibt",175.68]],
@@ -6741,76 +6699,251 @@ caps:[
 [146.15,151.8,49.7,"N. haggarti · geschätzt 7–19 m, umstritten","left:17.2%;text-align:left;transform:translateY(-100%);font-size:max(11px,1.7cqw);line-height:1.25"],
 [190.8,199.38,42,["Kupferstiche: Faujas de Saint-Fond, 1799 · Harvard MCZ / BHL / Internet Archive (gemeinfrei)","Tiefseekraken: NOAA Ocean Exploration (gemeinfrei)","Paläogeografie: PALEOMAP, C. R. Scotese (CC BY 4.0)","Riesenkraken-Studie: Ikegami et al., Science, 2026","Rekonstruktionen mit KI erstellt · Fossilien und Schädel aus der MCurator-Sammlung und 3D-Modellen"],"left:15%;right:15%;font-size:max(10.5px,1.5cqw);line-height:1.65"]]}
 
-// The film window: one film with subtitles, captions and notes in the language of the page. Its words are in story-mosa.js.
-const reelFilms=[{...storyMosa,find:finds.findIndex(f=>picks[f.i][1]==='MC - F10585'),aria:"Die Geschichte zweier Mosasaurierzähne",pic:'welcome/assets/story/two-teeth.webp',end:"Zwei Zähne, ein Meer",card:"Pass des Mosasaurier-Fossils ansehen",next:"Weiter: der Spinosaurus-Zahn"}]
-const reel={on:false,sound:true,film:reelFilms[0]}
+// Made by tools/story-films/homepage.py. Times are seconds of assets/films/amber-story.mp4.
+const storyAmber={file:"amber-story",length:179.71,chapters:[["Into the Light","Ins Licht",0],["The Bleeding Tree","Der blutende Baum",18.64],["What Amber Keeps","Was Bernstein bewahrt",41.0],["The Tail in the Market","Der Schwanz vom Markt",50.86],["The Opposite Birds","Die entgegengesetzten Vögel",82.04],["Two Kinds of Feather","Zwei Arten Federn",111.49],["The End","Das Ende",128.71],["The Tree Remembered","Der Baum erinnert sich",146.96]],
+/*as-is*/en:[
+[2.6,4.29,"Hold it up to the light."],
+[4.77,7.37,"At first, there is only gold."],
+[7.8,9.93,"Then, something dark."],
+[10.18,11.23,"A line."],
+[11.24,12.37,"A branch."],
+[12.56,15.03,"A strand as fine as hair."],
+[19.04,25.86,"It began in a forest, about ninety-nine million years ago, in what is now Myanmar."],
+[26.28,29.83,"A tree was wounded, and it bled resin."],
+[30.02,33.96,"Slow, sticky, and shining in the sun."],
+[34.09,36.27,"Whatever touched it stayed."],
+[36.65,37.88,"An insect."],
+[37.86,38.81,"A leaf."],
+[38.86,39.81,"A feather."],
+[41.4,43.43,"Most fossils are stone."],
+[43.72,45.99,"Stone remembers bones."],
+[46.3,49.6,"But amber remembers the soft things."],
+[51.26,56.81,"In twenty fifteen, a scientist walked through an amber market in Myanmar."],
+[57.19,60.56,"He found a piece that was being sold as a plant."],
+[60.87,62.56,"It was not a plant."],
+[62.56,67.04,"Inside were eight tiny bones, covered in feathers."],
+[67.43,70.29,"It was the tail of a young dinosaur."],
+[70.7,74.57,"The feathers were brown above, and pale below."],
+[74.92,78.46,"They were soft, with no strong shaft."],
+[78.76,80.97,"They were not made for flying."],
+[82.44,85.83,"And dinosaurs were not alone in that forest."],
+[86.17,88.05,"There were birds, too."],
+[88.33,90.5,"But not the birds we know."],
+[90.64,93.31,"We call them enantiornithines."],
+[93.31,94.96,"The opposite birds."],
+[95.34,96.77,"Many had teeth."],
+[96.93,99.46,"Many had claws on their wings."],
+[99.81,105.79,"In amber, we have found the wings of their young, only a few centimetres long."],
+[105.97,110.41,"And their feathers already looked like the feathers of birds today."],
+[111.89,113.23,"One forest."],
+[113.36,115.11,"Two kinds of feather."],
+[115.26,117.52,"One was soft and simple."],
+[117.78,120.14,"One was ready for the sky."],
+[120.56,123.25,"Feathers did not begin with flight."],
+[123.62,127.54,"Dinosaurs wore them long before the first birds."],
+[129.11,130.98,"Then came the end."],
+[131.28,136.32,"Sixty-six million years ago, the great dinosaurs died."],
+[136.61,139.34,"The opposite birds died with them."],
+[139.57,143.02,"But one small branch of the family lived."],
+[143.17,145.37,"You can hear them every morning."],
+[147.36,149.61,"Now look into the gold again."],
+[149.96,151.06,"A line."],
+[151.07,152.24,"A branch."],
+[152.43,154.98,"A strand as fine as hair."],
+[155.38,158.35,"We may never know exactly whose it was."],
+[158.68,165.32,"But for one moment, in a forest that no longer exists, something passed by."],
+[165.62,167.49,"And the tree remembered."]]/*end*/,
+own:[
+"Halten Sie es ins Licht.",
+"Zuerst ist da nur Gold.",
+"Dann etwas Dunkles.",
+"Eine Linie.",
+"Ein Zweig.",
+"Ein Faden, fein wie ein Haar.",
+"Es begann in einem Wald, vor etwa 99 Millionen Jahren, im heutigen Myanmar.",
+"Ein Baum wurde verletzt, und Harz floss heraus.",
+"Langsam, klebrig und glänzend in der Sonne.",
+"Was es berührte, blieb.",
+"Ein Insekt.",
+"Ein Blatt.",
+"Eine Feder.",
+"Die meisten Fossilien sind Stein.",
+"Stein erinnert sich an Knochen.",
+"Aber Bernstein erinnert sich an das Weiche.",
+"2015 ging ein Wissenschaftler über einen Bernsteinmarkt in Myanmar.",
+"Er fand ein Stück, das als Pflanze verkauft wurde.",
+"Es war keine Pflanze.",
+"Darin lagen acht winzige Knochen, bedeckt mit Federn.",
+"Es war der Schwanz eines jungen Dinosauriers.",
+"Die Federn waren oben braun und unten hell.",
+"Sie waren weich, ohne kräftigen Schaft.",
+"Zum Fliegen waren sie nicht gemacht.",
+"Und die Dinosaurier waren in diesem Wald nicht allein.",
+"Es gab auch Vögel.",
+"Aber nicht die Vögel, die wir kennen.",
+"Wir nennen sie Enantiornithes.",
+"Das bedeutet „die entgegengesetzten Vögel“.",
+"Viele hatten Zähne.",
+"Viele hatten Krallen an den Flügeln.",
+"Im Bernstein fand man die Flügel ihrer Jungen, nur wenige Zentimeter lang.",
+"Ihre Federn sahen fast schon aus wie die heutiger Vögel.",
+"Ein Wald.",
+"Zwei Arten von Federn.",
+"Die eine weich und einfach.",
+"Die andere schon bereit für den Himmel.",
+"Federn begannen nicht mit dem Fliegen.",
+"Lange vor den ersten Vögeln trugen Dinosaurier schon Federn.",
+"Dann kam das Ende.",
+"Vor 66 Millionen Jahren starben die großen Dinosaurier aus.",
+"Mit ihnen verschwanden die entgegengesetzten Vögel.",
+"Aber ein kleiner Zweig der Familie überlebte.",
+"Sie können ihn jeden Morgen hören.",
+"Schauen Sie nun noch einmal in das Gold.",
+"Eine Linie.",
+"Ein Zweig.",
+"Ein Faden, fein wie ein Haar.",
+"Vielleicht erfahren wir nie genau, wem er gehörte.",
+"Aber für einen Augenblick, in einem Wald, den es nicht mehr gibt, zog hier etwas vorbei.",
+"Und der Baum erinnerte sich."],
+notes:[
+[0.0,15.05,"Bernstein aus Myanmar · MCurator-Sammlung, unter dem Mikroskop gefilmt"],
+[18.75,22.6,"Morgennebel · Jeffrey Beach"],
+[22.6,36.4,"KI-Szene, nachgestellt"],
+[36.4,41.32,"Bernstein aus Myanmar · MCurator-Sammlung, unter dem Mikroskop gefilmt"],
+[41.32,45.9,"Fossile Mosasaurierzähne · gefilmt"],
+[45.9,62.25,"Bernstein aus Myanmar · MCurator-Sammlung, unter dem Mikroskop gefilmt"],
+[62.25,67.0,"Schematische Animation"],
+[67.0,82.12,"KI-Szene, nachgestellt"],
+[82.12,85.9,"Morgennebel · Jeffrey Beach"],
+[85.9,96.7,"KI-Szene, nachgestellt"],
+[96.7,99.5,"Illustration"],
+[99.5,105.7,"Illustration · Flügel eines Jungvogels in Bernstein"],
+[105.7,111.72,"KI-Szene, nachgestellt"],
+[111.72,123.3,"Schematische Animation"],
+[123.3,142.9,"KI-Szene, nachgestellt"],
+[142.9,147.02,"Nebel und Vögel von heute · Jeffrey Beach"],
+[147.02,158.4,"Bernstein aus Myanmar · MCurator-Sammlung, unter dem Mikroskop gefilmt"],
+[158.4,162.0,"Morgennebel · Jeffrey Beach"],
+[162.0,165.2,"KI-Szene, nachgestellt"],
+[165.2,169.9,"Bernstein aus Myanmar · MCurator-Sammlung, unter dem Mikroskop gefilmt"]],
+caps:[
+[15.09,18.83,46,["Der Baum erinnert sich"],"font:600 4.6cqw/1.2 Georgia,\"Songti TC\",\"Noto Serif TC\",serif"],
+[63.8,66.9,28,"Acht Schwanzwirbel · Exemplar DIP-V-15103","font-size:max(13px,1.7cqw)"],
+[115.3,123.1,46,"Weich, einfach","left:1%;right:75%"],
+[117.8,123.1,46,"Flugfähig","left:81%;right:1%"],
+[170.9,179.71,43,["Bernstein aus Myanmar · MCurator-Sammlung, Mikroskopaufnahmen; federartige Fäden noch nicht bestimmt","Dinosaurierschwanz · Xing et al., Current Biology, 2016","Flügel junger Enantiornithes · Xing et al., Nature Communications, 2016","Nebel und Vögel · Jeffrey Beach / Beachfront B-Roll, Internet Archive (CC BY 3.0)","Rekonstruktionen mit KI erstellt · Animationen von Schwanz und Federn sind schematisch"],"left:14%;right:14%;font-size:max(9.5px,1.5cqw);line-height:1.5"]]}
+
+// The first specimen a new visitor meets: a Spinosaurus tooth, recommended on the globe, and its film of nearly five minutes.
+//  * The film holds picture, voice and music, and no words: src/story-film.js has every line with its time, so subtitles, captions
+//    and notes follow the language of the page. Both are made by tools/spino-film (clean/run.sh, timeline.py, film.py).
+const storyFind=finds.findIndex(f=>picks[f.i][1]==='MC - F10586')
+// Every film of the window. The Mosasaur film is made by tools/story-films (cut.py --clean, encode.py, homepage.py).
+const storyFilms=[
+ {file:'spinosaurus-story',length:storyLength,chapters:storyChapters,en:storyEn,own:storyOwn,notes:storyNotes,caps:storyCaps,find:storyFind,aria:"Die Geschichte eines Spinosaurus-Zahns",pic:'welcome/assets/story/tooth.webp',end:"Ein Zahn, eine Geschichte",card:"Pass dieses Zahns ansehen",next:"Weiter: zwei Mosasaurierzähne"},
+ {...storyMosa,find:finds.findIndex(f=>picks[f.i][1]==='MC - F10585'),aria:"Die Geschichte zweier Mosasaurierzähne",pic:'welcome/assets/story/two-teeth.webp',end:"Zwei Zähne, ein Meer",card:"Pass des Mosasaurier-Fossils ansehen",next:"Weiter: Federn im Bernstein",row:['mosasaur',"Mosasaurierzähne"]},
+ {...storyAmber,find:finds.findIndex(f=>picks[f.i][1]==='MC - F10584'),aria:"Die Geschichte der Federn im Bernstein",pic:'welcome/assets/story/amber.webp',end:"Der Baum erinnert sich",card:"Pass eines Bernsteins aus Myanmar ansehen",next:"Weiter: der Spinosaurus-Zahn",row:['amber',"Federn im Bernstein"]}]
+const story={on:false,sound:true,film:storyFilms[0]}
+const storyLang=pageLang==='zh'?'zh-Hant':pageLang
+const storyIcon=p=>'<svg viewBox="0 0 24 24" aria-hidden="true">'+p+'</svg>'
+const storyPlay=storyIcon('<path d="M8 5l11 7-11 7z"/>'),storyHold=storyIcon('<path d="M8 5v14M16 5v14"/>')
+// ---- the recommendation on the globe ----
+// storyMore: one row under the card for every other film.
+let storyCard=null,storyMore=[]
+function storySetup(){
+ if(!realDom||storyFind<0)return
+ storyCard=document.createElement('button');storyCard.id='storyCard';storyCard.className='glass'
+ storyCard.innerHTML='<span class="scPic"><img alt="" src="welcome/assets/films/spinosaurus.jpg"><video muted loop playsinline preload="none"></video><i>'+storyPlay+"</i></span><span class=\"scText\"><small>Empfohlenes Stück</small><b>Spinosaurus-Zahn</b><em>Rund 97 Mio. Jahre alt · Marokko</em><u>Geschichte ansehen · 6 Min.</u></span><img class=\"scTooth\" alt=\"\" src=\"welcome/assets/story/tooth-up.webp\">"
+ storyCard.onclick=()=>storyOpen();$('originUI').append(storyCard)
+ storyMore=storyFilms.slice(1).map((f,i)=>{const b=document.createElement('button');b.id='storyMore'+(i||'');b.className='glass storyRow'
+  b.innerHTML='<span class="scPic"><img alt="" src="welcome/assets/films/'+f.row[0]+'.jpg"><i>'+storyPlay+'</i></span><span class="scText"><b>'+f.row[1]+"</b><u>Ansehen · 3 Min.</u></span>"
+  b.onclick=()=>storyOpen(i+1);$('originUI').append(b);return b})
+ // The tooth is the specimen on show when the page opens, seen from the Atlantic so the globe turns a little toward it.
+ showFind(storyFind,true);lat=16;lon=-32
+}
+// The small film starts once the page is open and rests whenever the globe is out of sight.
+function storyCardFilm(){
+ if(!storyCard||calm||navigator.connection?.saveData)return
+ const v=storyCard.querySelector('video');v.src='welcome/assets/films/spinosaurus.mp4';v.onplaying=()=>storyCard.classList.add('live')
+ setInterval(()=>{const see=progress<.2&&!story.on&&!document.hidden&&!calm;if(see===!v.paused)return;see?v.play().catch(()=>{}):v.pause()},700)
+}
+// Beside the globe where there is room, joined to its place by a line; under the place name elsewhere. Returns the boxes labels must avoid.
+function storyLeader(c,cam,alpha,roomy,boxW,boxH){
+ if(!storyCard||voice.on)return []
+ const at=roomy?'side':'line';if(storyCard.dataset.at!==at){storyCard.dataset.at=at;storyMore.forEach(b=>{b.dataset.at=at});roomy?$('originUI').append(storyCard,...storyMore):$('home').querySelector('.placeSwitch').after(storyCard,...storyMore);homeAt=-1}
+ if(!roomy)return []
+ const w=storyCard.offsetWidth,h=storyCard.offsetHeight,rowH=storyMore[0].offsetHeight+8,all=h+2+rowH*storyMore.length,x=Math.max(16,Math.min(W*(H<800?.015:.055),cam.x-rad-24-w)),y=clamp(centerY-h/2+10,head+(W<1200?118:100),W<1200?H*.68-all:H-all-24),f=finds[storyFind],p=project(f.la,f.lo,cam)
+ storyCard.style.left=Math.round(x)+'px';storyCard.style.top=Math.round(y)+'px';storyMore.forEach((b,i)=>{b.style.left=storyCard.style.left;b.style.top=Math.round(y+h+10+i*rowH)+'px'})
+ if(p.z>.05&&deepAge<.5&&alpha>.01){c.save();c.globalAlpha=alpha*.9;c.strokeStyle='#ffdc98';c.lineWidth=1.2;c.beginPath();c.moveTo(p.x,p.y);c.lineTo(x+w+18,y+h*.5);c.lineTo(x+w,y+h*.5);c.stroke();c.restore()}
+ // On a small landscape screen the three points stand right below: no label there either.
+ const foot=y+all+(W<1200?H*.14:0),out=[];for(let q=y;q<=foot+boxH;q+=boxH)out.push({x:x+w/2,y:Math.min(q,foot)});return out
+}
 // ---- the film ----
 // Full HD everywhere, except on small phones and where the visitor saves data.
-const reelFile=f=>f.file+(Math.min(screen.width,screen.height)<500||navigator.connection?.saveData?'-720.mp4':'.mp4')
-function reelBuild(){
- const f=reel.film,el=document.createElement('div');el.id='reel';el.hidden=true;el.setAttribute('role','dialog');el.setAttribute('aria-modal','true');el.setAttribute('aria-label',f.aria)
- el.innerHTML='<div class="sWin"><div class="sFrame"><video playsinline preload="auto" src="welcome/assets/films/'+reelFile(f)+'"></video><div class="sCaps"></div><i class="sWait" aria-hidden="true"></i></div>'
+const storyFile=f=>f.file+(Math.min(screen.width,screen.height)<500||navigator.connection?.saveData?'-720.mp4':'.mp4')
+function storyBuild(){
+ const f=story.film,el=document.createElement('div');el.id='story';el.hidden=true;el.setAttribute('role','dialog');el.setAttribute('aria-modal','true');el.setAttribute('aria-label',f.aria)
+ el.innerHTML='<div class="sWin"><div class="sFrame"><video playsinline preload="auto" src="welcome/assets/films/'+storyFile(f)+'"></video><div class="sCaps"></div><i class="sWait" aria-hidden="true"></i></div>'
  +"<i class=\"sShade\" aria-hidden=\"true\"></i><p class=\"sNote\"></p><div class=\"sHead\"><small></small><h2></h2></div><button class=\"sClose\" aria-label=\"Geschichte schließen\">×</button>"
  +'<div class="sSay" aria-live="off"><p lang="en"></p>'+(pageLang==='en'?'':'<p lang="'+storyLang+'"></p>')+'</div>'
- +'<div class="sBar"><button data-a="play"></button><ol>'+f.chapters.map((c,i)=>'<li style="flex-grow:'+Math.round(reelEnd(i)-c[2])+'"><button data-c="'+i+'" aria-label="'+esc(c[0])+'"><i></i><span>'+esc(pageLang==='en'?c[0]:c[1])+'</span></button></li>').join('')+'</ol><time></time><button data-a="sound"></button></div>'
+ +'<div class="sBar"><button data-a="play"></button><ol>'+f.chapters.map((c,i)=>'<li style="flex-grow:'+Math.round(storyEnd(i)-c[2])+'"><button data-c="'+i+'" aria-label="'+esc(c[0])+'"><i></i><span>'+esc(pageLang==='en'?c[0]:c[1])+'</span></button></li>').join('')+'</ol><time></time><button data-a="sound"></button></div>'
  +'<button class="sNext" data-e="next">'+f.next+' ›</button><div class="sEnd" hidden><img alt="" src="'+f.pic+'"><h2>'+f.end+"</h2><p>Auch deine Sammlung kann so gezeigt werden.</p><div><button class=\"primary\" data-e=\"start\">Präparatepass erstellen</button><button data-e=\"card\">"+f.card+'</button><button data-e="next">'+f.next+"</button><button data-e=\"again\">Noch einmal ansehen</button></div></div></div>"
- document.body.append(el);reel.el=el;reel.q=s=>el.querySelector(s);const v=reel.v=reel.q('video')
- v.onplay=v.onpause=()=>{reelMarks();reelWake()};v.ontimeupdate=v.onseeked=reelLine;v.onended=reelDone
+ document.body.append(el);story.el=el;story.q=s=>el.querySelector(s);const v=story.v=story.q('video')
+ v.onplay=v.onpause=()=>{storyMarks();storyWake()};v.ontimeupdate=v.onseeked=storyLine;v.onended=storyDone
  v.onwaiting=()=>el.classList.add('wait');v.onplaying=v.oncanplay=()=>el.classList.remove('wait')
- v.onerror=()=>{el.classList.remove('wait');reel.q('.sNote').textContent="Der Film wurde nicht geladen. Bitte schließen und erneut versuchen."}
- el.querySelector('.sClose').onclick=()=>reelClose()
- el.querySelector('[data-a=play]').onclick=()=>reelToggle();el.querySelector('[data-a=sound]').onclick=()=>{reel.sound=!reel.sound;v.muted=!reel.sound;reelMarks()}
- el.querySelectorAll('[data-c]').forEach(b=>b.onclick=()=>reelTo(f.chapters[b.dataset.c][2]+.05))
- el.querySelectorAll('[data-e]').forEach(b=>b.onclick=()=>{const k=b.dataset.e;if(k==='again')return reelTo(0);reelClose();if(k==='next')return storyOpen();if(k==='card')jump(3);else $('heroStart').click()})
+ v.onerror=()=>{el.classList.remove('wait');story.q('.sNote').textContent="Der Film wurde nicht geladen. Bitte schließen und erneut versuchen."}
+ el.querySelector('.sClose').onclick=()=>storyClose()
+ el.querySelector('[data-a=play]').onclick=()=>storyToggle();el.querySelector('[data-a=sound]').onclick=()=>{story.sound=!story.sound;v.muted=!story.sound;storyMarks()}
+ el.querySelectorAll('[data-c]').forEach(b=>b.onclick=()=>storyTo(f.chapters[b.dataset.c][2]+.05))
+ el.querySelectorAll('[data-e]').forEach(b=>b.onclick=()=>{const k=b.dataset.e;if(k==='again')return storyTo(0);storyClose();if(k==='next')return storyOpen((storyFilms.indexOf(f)+1)%storyFilms.length);if(k==='card')jump(3);else $('heroStart').click()})
  // A click beside the window closes it. Only when the press began there too, so a drag out of the window does not.
- let beside=false;el.addEventListener('pointerdown',e=>{beside=e.target===el});el.addEventListener('click',e=>{if(e.target===el&&beside)reelClose()})
+ let beside=false;el.addEventListener('pointerdown',e=>{beside=e.target===el});el.addEventListener('click',e=>{if(e.target===el&&beside)storyClose()})
  // A mouse click on the picture plays or pauses; a finger brings the controls back.
- reel.q('.sFrame').onclick=e=>{if(e.pointerType!=='touch')reelToggle()}
- for(const k of ['pointermove','pointerdown','focusin'])el.addEventListener(k,reelWake)
+ story.q('.sFrame').onclick=e=>{if(e.pointerType!=='touch')storyToggle()}
+ for(const k of ['pointermove','pointerdown','focusin'])el.addEventListener(k,storyWake)
  el.addEventListener('wheel',e=>e.preventDefault(),{passive:false});el.addEventListener('touchmove',e=>e.preventDefault(),{passive:false})
- if(!reel.keys){reel.keys=true;addEventListener('keydown',reelKey,true);document.addEventListener('visibilitychange',()=>{if(document.hidden&&reel.on)reel.v.pause()})}
+ if(!story.keys){story.keys=true;addEventListener('keydown',storyKey,true);document.addEventListener('visibilitychange',()=>{if(document.hidden&&story.on)story.v.pause()})}
 }
-function reelKey(e){
- if(!reel.on)return
- reelWake()
- if(e.key==='Tab'){const b=[...reel.el.querySelectorAll('button')].filter(x=>x.offsetParent!==null),k=b.indexOf(document.activeElement);if(e.shiftKey?k<=0:k===b.length-1){e.preventDefault();b[e.shiftKey?b.length-1:0].focus()}e.stopImmediatePropagation();return}
- const onButton=e.target?.closest?.('#reel button')&&(e.key===' '||e.key==='Enter');e.stopImmediatePropagation();if(onButton)return
- if(e.key==='Escape')reelClose();else if(e.key===' ')reelToggle();else if(e.key==='ArrowRight')reelTo(Math.min(reel.v.currentTime+10,reel.film.length-.5));else if(e.key==='ArrowLeft')reelTo(Math.max(0,reel.v.currentTime-10));else return
+function storyKey(e){
+ if(!story.on)return
+ storyWake()
+ if(e.key==='Tab'){const b=[...story.el.querySelectorAll('button')].filter(x=>x.offsetParent!==null),k=b.indexOf(document.activeElement);if(e.shiftKey?k<=0:k===b.length-1){e.preventDefault();b[e.shiftKey?b.length-1:0].focus()}e.stopImmediatePropagation();return}
+ const onButton=e.target?.closest?.('#story button')&&(e.key===' '||e.key==='Enter');e.stopImmediatePropagation();if(onButton)return
+ if(e.key==='Escape')storyClose();else if(e.key===' ')storyToggle();else if(e.key==='ArrowRight')storyTo(Math.min(story.v.currentTime+10,story.film.length-.5));else if(e.key==='ArrowLeft')storyTo(Math.max(0,story.v.currentTime-10));else return
  e.preventDefault()
 }
 // Controls rest while the film runs and nobody touches them.
-function reelWake(){const el=reel.el;el.classList.remove('idle');clearTimeout(reel.idle);reel.idle=setTimeout(()=>{if(reel.on&&!reel.v.paused)el.classList.add('idle')},3200)}
-function reelOpen(n=0){
- if(reel.on)return
- if(reel.film!==reelFilms[n]&&reel.el){clearTimeout(reel.idle);reel.v.onerror=null;reel.v.removeAttribute('src');reel.v.load();reel.el.remove();reel.el=null}
- reel.film=reelFilms[n];if(!reel.el)reelBuild()
+function storyWake(){const el=story.el;el.classList.remove('idle');clearTimeout(story.idle);story.idle=setTimeout(()=>{if(story.on&&!story.v.paused)el.classList.add('idle')},3200)}
+function storyOpen(n=0){
+ if(story.on)return
+ if(story.film!==storyFilms[n]&&story.el){clearTimeout(story.idle);story.v.onerror=null;story.v.removeAttribute('src');story.v.load();story.el.remove();story.el=null}
+ story.film=storyFilms[n];if(!story.el)storyBuild()
  stopTour();if(pop.open)pop.close();closeFindPop();if(typeof rockOn!=='undefined'&&rockOn)rockOpen(false)
- reel.back=document.activeElement;reel.on=true;reel.el.hidden=false;document.body.classList.add('storying');reel.outside=[...document.body.children].filter(n=>n!==reel.el&&n.tagName!=='SCRIPT'&&!n.inert);reel.outside.forEach(n=>{n.inert=true})
+ story.back=document.activeElement;story.on=true;story.el.hidden=false;document.body.classList.add('storying');story.outside=[...document.body.children].filter(n=>n!==story.el&&n.tagName!=='SCRIPT'&&!n.inert);story.outside.forEach(n=>{n.inert=true})
  window.scrollTo({top:0,behavior:'instant'});snapStage=0;snapTarget=-1
- showFind(reel.film.find,true);reelTo(0);reel.q('[data-a=play]').focus({preventScroll:true})
+ showFind(story.film.find,true);storyTo(0);story.q('[data-a=play]').focus({preventScroll:true})
 }
-function reelClose(){
- if(!reel.on)return;reel.on=false;reel.v.pause();reel.el.hidden=true;document.body.classList.remove('storying');reel.outside.forEach(n=>{n.inert=false})
- showFind(reel.film.find,true);storyMore?.focus({preventScroll:true});request()
+function storyClose(){
+ if(!story.on)return;story.on=false;story.v.pause();story.el.hidden=true;document.body.classList.remove('storying');story.outside.forEach(n=>{n.inert=false})
+ showFind(story.film.find,true);[storyCard,...storyMore][storyFilms.indexOf(story.film)]?.focus({preventScroll:true});request()
 }
-function reelTo(t){reel.q('.sEnd').hidden=true;reel.el.classList.remove('ended');reel.v.currentTime=t;reel.v.play().catch(()=>{});reelLine()}
-function reelToggle(){if(!reel.q('.sEnd').hidden)return reelTo(0);reel.v.paused?reel.v.play().catch(()=>{}):reel.v.pause()}
-function reelDone(){if(!reel.on)return;reel.el.classList.remove('idle');reel.el.classList.add('ended');reel.q('.sEnd').hidden=false;reel.q('.sEnd .primary').focus({preventScroll:true})}
-function reelMarks(){
- const p=reel.q('[data-a=play]'),s=reel.q('[data-a=sound]'),go=!reel.v.paused;p.innerHTML=go?storyHold:storyPlay;p.setAttribute('aria-label',go?"Pause":"Abspielen")
- s.innerHTML=storyIcon(reel.sound?'<path d="M4 9v6h4l5 4V5L8 9zM16.500 8.500a5 5 0 010 7M19 6a9 9 0 010 12"/>':'<path d="M4 9v6h4l5 4V5L8 9zM17 9l5 6M22 9l-5 6"/>');s.setAttribute('aria-label',reel.sound?"Ton aus":"Ton an");s.setAttribute('aria-pressed',String(reel.sound))
+function storyTo(t){story.q('.sEnd').hidden=true;story.el.classList.remove('ended');story.v.currentTime=t;story.v.play().catch(()=>{});storyLine()}
+function storyToggle(){if(!story.q('.sEnd').hidden)return storyTo(0);story.v.paused?story.v.play().catch(()=>{}):story.v.pause()}
+function storyDone(){if(!story.on)return;story.el.classList.remove('idle');story.el.classList.add('ended');story.q('.sEnd').hidden=false;story.q('.sEnd .primary').focus({preventScroll:true})}
+function storyMarks(){
+ const p=story.q('[data-a=play]'),s=story.q('[data-a=sound]'),go=!story.v.paused;p.innerHTML=go?storyHold:storyPlay;p.setAttribute('aria-label',go?"Pause":"Abspielen")
+ s.innerHTML=storyIcon(story.sound?'<path d="M4 9v6h4l5 4V5L8 9zM16.500 8.500a5 5 0 010 7M19 6a9 9 0 010 12"/>':'<path d="M4 9v6h4l5 4V5L8 9zM17 9l5 6M22 9l-5 6"/>');s.setAttribute('aria-label',story.sound?"Ton aus":"Ton an");s.setAttribute('aria-pressed',String(story.sound))
 }
-const reelEnd=i=>reel.film.chapters[i+1]?.[2]??reel.film.length
-const reelClock=t=>Math.floor(t/60)+':'+String(Math.floor(t%60)).padStart(2,'0')
+const storyEnd=i=>story.film.chapters[i+1]?.[2]??story.film.length
+const storyClock=t=>Math.floor(t/60)+':'+String(Math.floor(t%60)).padStart(2,'0')
 // Subtitle, caption, note and chapter that belong to this moment. Read on every picture while the film runs.
-function reelLine(){
- const f=reel.film,t=reel.v.currentTime,now=c=>t>=c[0]&&t<c[1],say=f.en.findIndex(now),put=(s,x)=>{const n=reel.q(s);if(n&&n.textContent!==x)n.textContent=x}
+function storyLine(){
+ const f=story.film,t=story.v.currentTime,now=c=>t>=c[0]&&t<c[1],say=f.en.findIndex(now),put=(s,x)=>{const n=story.q(s);if(n&&n.textContent!==x)n.textContent=x}
  put('.sSay p',f.en[say]?.[2]??'');put('.sSay p:nth-child(2)',f.own[say]??'');put('.sNote',f.notes.find(now)?.[2]??'')
  // The words in the picture: several may stand at once, each with its place and, if it needs one, its own style.
- const caps=f.caps.filter(now),key=caps.map(c=>c[0]).join();if(reel.caps!==key||!caps.length!==!reel.q('.sCaps').firstChild){reel.caps=key;reel.q('.sCaps').innerHTML=caps.map(c=>"<p class='sCap' style='top:"+c[2]+'%;'+(c[4]||'')+"'>"+[].concat(c[3]).map(esc).join('<br>')+'</p>').join('')}
- const ch=f.chapters.findLastIndex(c=>t>=c[2]);put('.sHead small',ch?ch+' / '+(f.chapters.length-1):'');put('.sHead h2',ch?f.chapters[ch][0]:'');put('time',reelClock(t)+' / '+reelClock(f.length))
- reel.el.querySelectorAll('[data-c]').forEach((b,i)=>{b.style.setProperty('--p',Math.max(0,Math.min(1,(t-f.chapters[i][2])/(reelEnd(i)-f.chapters[i][2]))).toFixed(3));i===ch?b.setAttribute('aria-current','step'):b.removeAttribute('aria-current')})
- cancelAnimationFrame(reel.raf);if(reel.on&&!reel.v.paused)reel.raf=requestAnimationFrame(reelLine)
+ const caps=f.caps.filter(now),key=caps.map(c=>c[0]).join();if(story.caps!==key||!caps.length!==!story.q('.sCaps').firstChild){story.caps=key;story.q('.sCaps').innerHTML=caps.map(c=>"<p class='sCap' style='top:"+c[2]+'%;'+(c[4]||'')+"'>"+[].concat(c[3]).map(esc).join('<br>')+'</p>').join('')}
+ const ch=f.chapters.findLastIndex(c=>t>=c[2]);put('.sHead small',ch?ch+' / '+(f.chapters.length-1):'');put('.sHead h2',ch?f.chapters[ch][0]:'');put('time',storyClock(t)+' / '+storyClock(f.length))
+ story.el.querySelectorAll('[data-c]').forEach((b,i)=>{b.style.setProperty('--p',Math.max(0,Math.min(1,(t-f.chapters[i][2])/(storyEnd(i)-f.chapters[i][2]))).toFixed(3));i===ch?b.setAttribute('aria-current','step'):b.removeAttribute('aria-current')})
+ cancelAnimationFrame(story.raf);if(story.on&&!story.v.paused)story.raf=requestAnimationFrame(storyLine)
 }
 
 // Made by tools/tour-voice.py: [length, start of the seven parts, [start, end, English], own language] of assets/voice/tour-N.mp3, in seconds.
@@ -6868,7 +7001,7 @@ function voiceOpen(k){
 }
 function voiceGo(){
  const p=tourPlan[voice.k];if(voice.done)return voiceOpen(voice.k)
- if(story.on)storyClose();if(reel.on)reelClose()
+ if(story.on)storyClose()
  if(pop.open)pop.close();calm=false;mode();auto=true;manual=null
  if(selected!==p.card||photoPick)selectCard(p.card,false)
  voice.move=null;oldFx=fxOn;demoAction=0
