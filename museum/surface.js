@@ -2,8 +2,10 @@
 // and mirrored in polished floors. One material for walls, floors, plinths and frames, in both kinds of walk-in hall.
 'use strict'
 // metres one picture covers, how deep the relief looks, how polished (0 to 1)
-const surfOf={oak:[2.3,2.3,1,.55],herring:[3.4,3.4,1,.6],slab:[3.2,3.2,.7,.9],granite:[3,3,1,.55],check:[2.6,2.6,1,.6],plain:[2.6,2.6,.6,.1,.34],silk:[1.15,1.75,1,.3],stone:[3.6,3.6,1.1,.15],wood:[2.1,2.1,1,.4],tile:[1.5,1.5,1,.8],strata:[3.6,3.6,1.15,.06],soil:[2.4,2.4,1,.03],leather:[.7,.7,1,.35],walnut:[1.2,1.2,.6,.45],felt:[.6,.6,1,.05]}
-const surfWall={plain:'plain',strata:'strata',wood:'wood',stone:'stone',silk:'silk',tile:'tile'},surfFloor={oak:['oak','#75563d'],oakPale:['oak','#cfa877'],herring:['herring','#6f5038'],herringPale:['herring','#cda676'],slab:['slab','#8f887c'],slabPale:['slab','#d2cdc2'],check:['check','#b9a78e'],dark:['granite','#34383e']}
+const surfOf={oak:[2.3,2.3,1,.55],herring:[3.4,3.4,1,.6],slab:[3.2,3.2,.7,.9],granite:[3,3,1,.55],check:[2.6,2.6,1,.6],plain:[2.4,2.4,.8,.1,.5],silk:[1.5,1.5,.9,.32,.8],linen:[.9,.9,.8,.06,.62],velvet:[1.4,1.4,.8,.22,.8],terrazzo:[3.4,3.4,.3,.85,.8],stone:[2.6,2.6,.5,.62,.9],wood:[2.4,2.4,.35,.5],tile:[1.5,1.5,1,.8],strata:[3.6,3.6,1.15,.06],soil:[2.4,2.4,1,.03],leather:[.7,.7,1,.35],walnut:[1.2,1.2,.6,.45],felt:[.6,.6,1,.05]}
+const surfWall={plain:'plain',strata:'strata',wood:'wood',stone:'stone',silk:'silk',linen:'linen',velvet:'velvet',tile:'tile'},surfFloor={oak:['oak','#94704f'],oakPale:['oak','#cfa877'],herring:['herring','#93704f'],herringPale:['herring','#cda676'],slab:['slab','#8f887c'],slabPale:['slab','#d2cdc2'],check:['check','#b9a78e'],dark:['granite','#34383e'],terrazzo:['terrazzo','#cbc4b6'],terrazzoDark:['terrazzo','#5b5750']}
+// Panelling: how wide and high one board or slab is. Every joint is drawn, and no two boards are cut from the same place.
+const surfPanel={wood:[1.22,2.74],stone:[1.5,1.02]}
 const LIGHTS=innerWidth<700?8:14
 const surfShare={lp:{value:[]},ld:{value:[]},lc:{value:[]},torch:{value:null},torchC:{value:null},side:{value:null},mirror:{value:null},res:{value:null},time:{value:0}}
 const surfSmall=()=>innerWidth<700||(navigator.deviceMemory||8)<4
@@ -23,7 +25,7 @@ vL=uv1;
 vL=uv;
 #endif
 gl_Position=projectionMatrix*viewMatrix*w;}`
-const surfFrag=`uniform sampler2D map,nmap;uniform vec3 color,amb;uniform vec2 size,shade;uniform float relief,gloss,near0,ink,pure;uniform vec3 lp[LIGHTS],ld[LIGHTS];uniform vec4 lc[LIGHTS];uniform vec3 torch,torchC,side;uniform vec2 res;
+const surfFrag=`uniform sampler2D map,nmap;uniform vec3 color,amb;uniform vec2 size,shade,panel;uniform float relief,gloss,near0,ink,pure;uniform vec3 lp[LIGHTS],ld[LIGHTS];uniform vec4 lc[LIGHTS];uniform vec3 torch,torchC,side;uniform vec2 res;
 #ifdef LM
 uniform sampler2D lm;uniform float lmK;
 #endif
@@ -40,12 +42,16 @@ void main(){
 #else
  vec2 uv=vU;
 #endif
+ float joint=1.;
+#ifdef PANEL
+ vec2 pc=vL.x<-9.?uv:vU,pu=pc/panel;if(panel.y<2.)pu.x+=.5*mod(floor(pu.y),2.);vec2 pi=floor(pu),pf=(pu-pi)*panel,pe=min(pf,panel-pf);float pd=min(pe.x,pe.y);joint=mix(.30,1.,smoothstep(.0015,.0065,pd));joint*=1.+.10*(1.-smoothstep(.0,.004,abs(pd-.010)));joint*=.90+.20*hash(pi);uv+=vec2(hash(pi+3.),hash(pi+9.))*size;if(panel.y>2.)uv=uv.yx;
+#endif
  uv/=size;vec3 A=mix(vec3(1.),texture2D(map,uv).rgb/.36,ink);A=mix(vec3(dot(A,vec2(.33,.34).xyx)),A,pure);vec3 q=texture2D(nmap,uv).rgb;
 #ifdef FAR
  // A second, larger and turned sample hides the repeat on wide plain surfaces.
  vec2 u2=mat2(.8,.6,-.6,.8)*uv*.37+.31;A*=mix(vec3(1.),texture2D(map,u2).rgb/.36,.5*ink);
 #endif
- A*=color;
+ A*=color*joint;
  vec2 big=vW.xz*.55+vW.y*vec2(.4,.7);A*=.93+.14*blot(big)*.6+.14*blot(big*2.3+7.)*.4;
  vec2 t2=(q.xy*2.-1.)*relief;vec3 nt=vec3(t2,sqrt(max(.05,1.-dot(t2,t2))));
  vec3 d1=dFdx(vW),d2=dFdy(vW);vec2 e1=dFdx(uv),e2=dFdy(uv);vec3 p2=cross(d2,N),p1=cross(N,d1),T=p2*e1.x+p1*e2.x,B=p2*e1.y+p1*e2.y;float iv=inversesqrt(max(max(dot(T,T),dot(B,B)),1e-20));vec3 n=normalize(T*iv*nt.x+B*iv*nt.y+N*nt.z);
@@ -80,8 +86,8 @@ void main(){
  #include <colorspace_fragment>
 }`
 // o: color, boost, lm (light map), box, flow, mirror, amb, tex size factor
-function surfMat(tex,color,o={}){surfStart();const m=X3,k=surfOf[tex],D={LIGHTS};for(const [a,b] of [['LM',o.lm],['BOX',o.box],['FLOW',o.flow],['MIRROR',o.mirror&&surfShare.mirror.value],['FAR',/plain|soil/.test(tex)],['FADE',o.fade]])if(b)D[a]=1
- const x=new m.ShaderMaterial({defines:D,vertexShader:surfVert,fragmentShader:surfFrag,side:o.side??0,uniforms:{map:{value:surfTex(tex)},nmap:{value:surfTex(tex+'-n',true)},color:{value:new m.Color(color).multiplyScalar(o.boost||1)},amb:{value:new m.Color(...(o.amb||[.4,.39,.37]))},size:{value:new m.Vector2(k[0]*(o.size||1),k[1]*(o.size||1))},relief:{value:k[2]},gloss:{value:o.gloss??k[3]},shade:{value:new m.Vector2(...(o.shade||[0,0]))},near0:{value:o.floor||0},ink:{value:k[4]??1},pure:{value:/oak|herring|wood|walnut/.test(tex)?.45:1},lm:{value:o.lm||null},lmK:{value:o.lmK||1.65},...surfShare}})
+function surfMat(tex,color,o={}){surfStart();const m=X3,k=surfOf[tex],D={LIGHTS};for(const [a,b] of [['LM',o.lm],['PANEL',surfPanel[tex]&&o.panel!==false&&!o.box],['BOX',o.box],['FLOW',o.flow],['MIRROR',o.mirror&&surfShare.mirror.value],['FAR',/plain|soil/.test(tex)],['FADE',o.fade]])if(b)D[a]=1
+ const x=new m.ShaderMaterial({defines:D,vertexShader:surfVert,fragmentShader:surfFrag,side:o.side??0,uniforms:{map:{value:surfTex(tex)},nmap:{value:surfTex(tex+'-n',true)},color:{value:new m.Color(color).multiplyScalar(o.boost||1)},amb:{value:new m.Color(...(o.amb||[.4,.39,.37]))},panel:{value:new m.Vector2(...(surfPanel[tex]||[1,1]))},size:{value:new m.Vector2(k[0]*(o.size||1),k[1]*(o.size||1))},relief:{value:k[2]},gloss:{value:o.gloss??k[3]},shade:{value:new m.Vector2(...(o.shade||[0,0]))},near0:{value:o.floor||0},ink:{value:k[4]??1},pure:{value:/oak|herring|wood|walnut/.test(tex)?.45:1},lm:{value:o.lm||null},lmK:{value:o.lmK||1.65},...surfShare}})
  if(o.lm)x.userData.own2=o.lm;x.userData.surf=true;x.userData.keep=true;return x}
 // ---- lamps: the nearest ones count, the one over the piece being looked at burns brighter
 function surfLamp(s,it,r){const wall=s.wall||s.nx!=null,nx=s.wall?s.wall.nx:s.nx??.45,nz=s.wall?s.wall.nz:s.nz??.45,top=Math.min((s.floor||0)+r.h-.35,s.y+2.3),x=s.x+nx*(wall?1.35:1),z=s.z+nz*(wall?1.35:1),d=new X3.Vector3(s.x-x,s.y-s.h*.12-top,s.z-z).normalize(),c=new X3.Color(r.lamp);return {p:new X3.Vector3(x,top,z),d,c,k:(it?.type==='text'?.62:1)*r.glow,it,now:1}}

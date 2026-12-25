@@ -13,3 +13,11 @@
 @media(max-width:760px){.pbTop{padding:10px 14px;gap:8px 12px}.pbTop h2{font-size:21px;flex:1 0 calc(100% - 70px)}.pbTop .x{order:1}.pbTabs{order:2}.pbTabs button{padding:0 10px}.pbTop input{order:3;width:100%!important}.pbGrid{grid-template-columns:repeat(2,1fr);padding:14px}.pbOne{padding:12px 0;gap:0;position:relative}.pbPair{width:100%;overflow-x:auto;scroll-snap-type:x mandatory;justify-content:flex-start;padding:0 9vw;gap:5vw}#passbook .pcard{height:auto;width:82vw;max-height:100%;scroll-snap-align:center}.pbOne{padding-top:46px}.pbOne .step{display:block;position:absolute;top:0;width:60px;height:44px;translate:none}.pbOne .step:first-child{left:6vw}.pbOne .step:last-child{right:6vw}.pbName{display:grid;grid-template-columns:1fr 1fr;padding:12px 14px}.pbName output{grid-column:1/-1}}
 #passbook figure{flex:1;min-height:0;margin-top:3cqw;display:grid;grid-template-rows:minmax(0,1fr) auto;text-align:center}#passbook figure img{width:100%;height:100%;object-fit:contain}#passbook figcaption{font-size:4cqw;color:#a9c3bb}
 .pbGrid mark{background:none;color:var(--gold)}#passbook .pcard .ms em.up{font-style:normal}
+
+/* the other specimens of one species */
+.pbGrid button>span{position:relative}.pbGrid button>span>i{position:absolute;top:8px;right:8px;padding:2px 8px;border-radius:10px;background:#15171bd9;color:#f4efe5;font:600 12px/1.4 var(--sans,system-ui)}
+.pbKin{display:flex;align-items:center;gap:8px;max-width:min(920px,92vw);margin:0 auto;padding:6px 4px;overflow-x:auto;scrollbar-width:thin}
+.pbKin b{flex:none;margin-right:6px;font-size:14px;font-weight:600}
+.pbKin button{flex:none;width:52px;height:60px;padding:3px;border:1px solid #ffffff2b;border-radius:8px;background:#f6f3ec}
+.pbKin button[aria-pressed=true]{border-color:#efc98a;box-shadow:0 0 0 2px #efc98a}
+.pbKin img{width:100%;height:100%;object-fit:contain}

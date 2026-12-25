@@ -1,6 +1,6 @@
 // 3D pieces: one drawing routine for the viewer and for the plinths in the hall, and a picture of a model for the lists.
 'use strict'
-const modelHow={photo:'環繞攝影建模',light:'3D 掃描器',ct:'斷層掃描',ai:'AI 生成，僅供展示',demo:'示範形體，由公式產生，不是掃描'}
+const modelHow={photo:'環繞攝影建模',light:'3D 掃描器',ct:'斷層掃描',ai:'生成模型，僅供展示',demo:'示範形體，由公式產生，不是掃描'}
 async function meshGL(gl,mesh){
  const P=mesh.pos,lo=[1e9,1e9,1e9],hi=[-1e9,-1e9,-1e9];for(let i=0;i<P.length;i++){const k=i%3;if(P[i]<lo[k])lo[k]=P[i];if(P[i]>hi[k])hi[k]=P[i]}
  const mid=lo.map((x,k)=>(x+hi[k])/2),size=Math.hypot(...hi.map((x,k)=>x-lo[k]))/2||1

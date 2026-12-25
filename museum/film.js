@@ -39,7 +39,7 @@ function filmPic(f,pic){
  const k=pic?.k,no=why=>({kind:'none',why,name:why})
  if(k==='title')return {kind:'title',name:'文字'}
  if(k==='era'){const e=filmEras().find(e=>e.id===pic.id);return e?{kind:'video',film:e.film,still:e.still,name:e.name,label:'情境復原，不是實景',era:true}:no('沒有這個年代場景')}
- if(k==='stock'){const s=filmStock.find(s=>s.id===pic.id);return s?{kind:'video',film:s.film,still:s.still,name:s.name,label:s.plan?'示意動畫，不是實景':s.name+'，'+s.where,credit:{from:s.plan?'plan':/archive/.test(s.page)?'archive':'commons',name:s.name,by:s.by,lic:s.lic,licUrl:'',page:s.page}}:no('沒有這段影片')}
+ if(k==='stock'){const s=filmStock.find(s=>s.id===pic.id);return s?{kind:'video',film:s.film,still:s.still,name:s.name,label:s.ai?'情境示意，不是實景':s.plan?'示意動畫，不是實景':s.name+'，'+s.where,credit:{from:s.plan?'plan':/archive/.test(s.page)?'archive':'commons',name:s.name,by:s.by,lic:s.lic,licUrl:'',page:s.page}}:no('沒有這段影片')}
  if(k==='file'){const m=(f.files||[]).find(m=>m.id===pic.id);if(!m)return no('這個檔案已經移除');if(!filmFree(m.credit))return no('授權不允許剪進影片');return {kind:m.film?'video':'image',film:m.film,still:m.still,name:m.name,credit:m.credit}}
  const it=itemOf(pic?.id);if(!it||it.type)return no('這件標本已經移除');if(!filmFree(it.credit))return no('授權不允許剪進影片')
  const own={it,still:it.still,name:it.name,credit:it.credit}
@@ -47,7 +47,7 @@ function filmPic(f,pic){
  if(k==='map')return it.lat==null?no('這件標本還沒有產地'):{...own,kind:'map',name:it.name+'的產地'}
  if(k==='time')return ageOf(it)==null?no('這件標本還沒有年代'):{...own,kind:'time',name:it.name+'的年代'}
  if(k!=='item')return no('還沒有畫面')
- const label=isWild(it)?'AI 展示模型':'';return isSolid(it)?{...own,kind:'solid',label:label||(it.model.how==='ai'?'AI 展示模型':'')}:it.film?{...own,kind:'video',film:it.film}:it.still?{...own,kind:'image'}:no('這件標本還沒有照片')
+ const label=isWild(it)?'展示模型':'';return isSolid(it)?{...own,kind:'solid',label:label||(it.model.how==='ai'?'展示模型':'')}:it.film?{...own,kind:'video',film:it.film}:it.still?{...own,kind:'image'}:no('這件標本還沒有照片')
 }
 // ---- time
 const filmRead=t=>{const c=(t.match(/[\u3040-\u30ff\u3400-\u9fff]/g)||[]).length,w=(t.replace(/[\u3040-\u30ff\u3400-\u9fff]/g,' ').match(/[A-Za-z0-9À-ÿ'’-]+/g)||[]).length;return c/4.6+w/2.5+(t.match(/[。！？.!?]/g)||[]).length*.25}
@@ -70,8 +70,8 @@ function filmSources(f){
  if(f.music?.credit)out.push(f.music.credit);return {list:[...new Map(out.map(c=>[c.page+c.name,c])).values()],era,wild:[...wild]}
 }
 const filmFrom=c=>mediaFrom[c.from]||(c.from==='inat'?'iNaturalist':'')
-function filmCredits(f){const {list,era,wild}=filmSources(f),out=list.map(c=>[c.name,c.by+'　'+c.lic+(filmFrom(c)?'　'+filmFrom(c):'')]);if(era)out.push(['年代場景','MCurator 情境復原，不是實景']);if(wild.length)out.push(['AI 展示模型',wild.slice(0,4).join('、')+(wild.length>4?'等':'')]);if(f.music)out.push(['配樂',f.music.name?'《'+f.music.name+'》':'自備音檔']);return out}
-const filmCreditText=f=>{const {list,era,wild}=filmSources(f);return [...list.map(c=>'《'+c.name+'》，'+c.by+'，'+c.lic+(/^http/.test(c.licUrl||'')?'（'+c.licUrl+'）':'')+(filmFrom(c)?'，'+filmFrom(c):'')+(c.page?'，'+c.page:'')),era?'年代場景：MCurator 情境復原影像，不是實景。':'',wild.length?'AI 展示模型：'+wild.join('、')+'。':'',f.music?'配樂：'+(f.music.name?'《'+f.music.name+'》':'自備音檔')+'。':''].filter(Boolean).join('\n')}
+function filmCredits(f){const {list,era,wild}=filmSources(f),out=list.map(c=>[c.name,c.by+'　'+c.lic+(filmFrom(c)?'　'+filmFrom(c):'')]);if(era)out.push(['年代場景','MCurator 情境復原，不是實景']);if(wild.length)out.push(['展示模型',wild.slice(0,4).join('、')+(wild.length>4?'等':'')]);if(f.music)out.push(['配樂',f.music.name?'《'+f.music.name+'》':'自備音檔']);return out}
+const filmCreditText=f=>{const {list,era,wild}=filmSources(f);return [...list.map(c=>'《'+c.name+'》，'+c.by+'，'+c.lic+(/^http/.test(c.licUrl||'')?'（'+c.licUrl+'）':'')+(filmFrom(c)?'，'+filmFrom(c):'')+(c.page?'，'+c.page:'')),era?'年代場景：MCurator 情境復原影像，不是實景。':'',wild.length?'展示模型：'+wild.join('、')+'。':'',f.music?'配樂：'+(f.music.name?'《'+f.music.name+'》':'自備音檔')+'。':''].filter(Boolean).join('\n')}
 const filmShareAlike=f=>filmSources(f).list.some(c=>/SA/i.test(c.lic))
 const filmHidden=f=>[...new Set(f.parts.map(p=>filmPic(f,p.pic).it).filter(i=>i&&!i.open).map(i=>i.name))]
 // ---- drawing. Everything is measured in u, a hundredth of the short side, so every shape and size of film looks alike.

@@ -1,6 +1,6 @@
 // The WildTrace models in this museum: loading, moving, the picker, whole exhibitions, and plants and rocks for the rooms.
 'use strict'
-const wildBy='用 Tripo 製作的展示模型，AI 生成，不是真實標本'
+const wildBy='用 Tripo 製作的展示模型，不是真實標本'
 let wildWait=null
 const wildLib=()=>wildWait||=Promise.all([import('./lib/three.module.min.js'),import('./lib/three-gltf.js'),import('./lib/three-skeleton.js')]).then(([T,G,S])=>({T,loader:new G.GLTFLoader(),copy:S.clone})).catch(e=>{wildWait=null;throw e})
 const wildFiles=new Map(),wildFile=id=>{if(!wildFiles.has(id))wildFiles.set(id,wildLib().then(L=>L.loader.loadAsync('wild/'+id+'.glb')).catch(e=>{wildFiles.delete(id);throw e}));return wildFiles.get(id)}
@@ -39,14 +39,14 @@ async function wildOpen(it,host){
 const isWild=it=>!!it?.model?.wild
 // What stands under the name: the scientific name, or an honest word when there is none.
 const isBone=it=>wildOf(it.model?.wild)?.of==='bone',boneBy='3D 列印用的展示模型，不是真實標本，也不是標本掃描'
-const sciOf=it=>isWild(it)?(it.sci?it.sci+'，':'')+(isBone(it)?'3D 展示模型':'AI 展示模型'):it.credit?(it.sci?it.sci+'，':'')+it.credit.by.slice(0,60)+'，'+it.credit.lic:it.sci||it.place||'物種待確認'
+const sciOf=it=>isWild(it)?(it.sci?it.sci+'，':'')+'展示模型':it.credit?(it.sci?it.sci+'，':'')+it.credit.by.slice(0,60)+'，'+it.credit.lic:it.sci||it.place||'物種待確認'
 // Longest side against height, measured when the pictures were made.
 const wildRatio=it=>{const s=wildSize[it.model.wild];return s?Math.max(.45,Math.max(s[0],s[2])/s[1]):1}
 const wildGroups=[['set','現成展覽'],['bone','頭骨與骨架'],['fossil','化石'],['alive','會動的古生物'],['taiwan','臺灣動物']]
 let wildTab='set'
 const wildPic=(id,n)=>'<img alt="" loading="lazy" src="wild/'+id+'.webp"><b>'+esc(n)+'</b>'
 function wildPick(){
- openForm('WildTrace 模型庫','<p class="small">全部是展示模型，多數由 AI 生成，用來呈現外形，不是真實標本，也不能量測。</p><div class="chips formTabs">'+wildGroups.map(([k,n])=>'<button type="button" data-k="'+k+'">'+n+'</button>').join('')+'</div><div data-of="set" class="wSets">'+wildSets.map(s=>'<button type="button" data-set="'+s.id+'"><span class="wTrio">'+s.pics.map(p=>'<img alt="" loading="lazy" src="wild/'+p+'.webp">').join('')+'</span><b>'+s.name+'</b><span>'+s.text+'</span></button>').join('')+'</div>'
+ openForm('WildTrace 模型庫','<p class="small">全部是展示模型，用來呈現外形，不是真實標本，也不能量測。</p><div class="chips formTabs">'+wildGroups.map(([k,n])=>'<button type="button" data-k="'+k+'">'+n+'</button>').join('')+'</div><div data-of="set" class="wSets">'+wildSets.map(s=>'<button type="button" data-set="'+s.id+'"><span class="wTrio">'+s.pics.map(p=>'<img alt="" loading="lazy" src="wild/'+p+'.webp">').join('')+'</span><b>'+s.name+'</b><span>'+s.text+'</span></button>').join('')+'</div>'
   +wildGroups.slice(1).map(([g])=>'<div data-of="'+g+'" class="choose wChoose">'+wildList.filter(w=>w.of===g&&!w.weak).map(w=>'<label><input type="checkbox" name="w" value="'+w.id+'">'+wildPic(w.id,w.name)+'<small>'+esc(w.age)+'</small></label>').join('')+'</div>').join(''),'放進展廳',d=>{const ids=[].concat(d.w||[]);if(ids.length)wildAdd(ids)},'wide wildForm')
  const f=$('form'),tabs=()=>{f.querySelectorAll('[data-k]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.k===wildTab)));f.querySelectorAll('[data-of]').forEach(e=>e.hidden=e.dataset.of!==wildTab);f.querySelector('.acts').hidden=wildTab==='set'},n=()=>f.querySelector('.main').textContent='放進展廳'+(f.querySelectorAll(':checked').length?'（'+f.querySelectorAll(':checked').length+'）':'');tabs()
  f.querySelectorAll('[data-k]').forEach(b=>b.onclick=()=>{wildTab=b.dataset.k;tabs()});f.querySelectorAll('[type=checkbox]').forEach(c=>c.onchange=n);f.querySelectorAll('[data-set]').forEach(b=>b.onclick=()=>wildSetOpen(wildSets.find(s=>s.id===b.dataset.set)))}

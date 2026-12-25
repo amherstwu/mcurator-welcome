@@ -2,7 +2,11 @@
 'use strict'
 // Names say what can be seen or what the holder told us. The holder gave species and place of the teeth on 2026-12-24:
 // megalodon, off Florida. Which coast is not known, so the globe shows an area (rough, in km), never a point.
-const filmOf=n=>({film:'films/'+n+'.mp4',still:'films/'+n+'.jpg'})
+// The still on the wall has a clean background (tools/still-clean.py); the film behind it is what the camera saw.
+const rawStill=/^films\/(1555|1556|177[789]|178[0134]|86(8[5-9]|9[034])|89(7[6-9]|80|94))\.jpg$/,cleanOf=u=>typeof u==='string'&&rawStill.test(u)?u.replace('films/','films/c-').replace('.jpg','.webp'):u,wallFilm=it=>it.film&&!/^films\/c-/.test(it.still||'')
+const filmOf=n=>({film:'films/'+n+'.mp4',still:cleanOf('films/'+n+'.jpg')})
+// What is kept on a device gets the clean stills and any official model it does not have yet.
+function stillMend(s){for(const i of s.items||[])i.still=cleanOf(i.still);for(const n of officialBones())if(!s.items.some(i=>i.id===n.id))s.items.push(n)}
 const blank={sci:'',place:'',lat:null,lon:null,rough:0,age:'',size:'',got:'',papers:'',story:'',open:false,study:[],edit:'me',sat:false,talk:[],edits:[],ai:[]}
 const offFlorida={place:'美國佛羅里達州外海',lat:27.6,lon:-82.4,rough:330,land:'US'},meg={...offFlorida,sci:'Otodus megalodon',age:'中新世至上新世（物種生存年代，這一件的地層未定）'}
 const exampleItems=[
@@ -51,7 +55,7 @@ function riverMend(o){if(!o||typeof o!=='object')return;if(o.type==='era'&&o.sce
 function lakeMend(s){const g=s.items?.find(i=>i.id==='g5'&&i.model?.wild==='raptor'&&i.name===wildOf('raptor').name);if(g)Object.assign(g,wildItem('psitta','','g5'),{hang:g.hang});for(const m of [s.museum,...(s.shows||[])])for(const w of m?.walls||[])if(w.id==='t1'&&w.text==='水裡有魚和螯蝦，岸上有長羽毛的恐龍。')w.text=lakeText}
 const lakeText='水裡有魚和螯蝦，鸚鵡嘴龍在岸邊吃植物。'
 const eraWall=(id,name,scene,ma,text)=>({id,type:'era',name,text,scene,ma,film:'/welcome/assets/era/'+scene+'.mp4',still:'/welcome/assets/era/'+scene+'.jpg'}),textWall=(id,name,text)=>({id,type:'text',name,text})
-const officialBones=()=>['cryolo','torvo','camara','niger','carno','citipati','ankylo','lambeo','stygi','diplo','secodonto','estemmeno','dicyno','inostran','moschops','trexskull'].map(id=>({...wildItem(id,'','b'+id),hang:false}))
+const officialBones=()=>['cryolo','torvo','camara','niger','carno','citipati','ankylo','lambeo','stygi','diplo','secodonto','estemmeno','dicyno','inostran','moschops','trexskull','shortbear'].map(id=>({...wildItem(id,'','b'+id),hang:false}))
 // The official exhibition: room by room, in the order of the visit.
 const officialRooms={
  a:['w2','e2','i8783','g1'],b:['w3','i8693','g2','e3','i8978','i8979','i8980'],c:['w4','e4','i8977','i8994','g5','e5','i8694','g3','i8688','i8687','i8690','i8685','i8689'],
@@ -91,5 +95,5 @@ function reseed(){if(untouched()){state=freshState();return save()}const was={i1
  state.seed=6;save()}
 // index.html?official shows the official exhibition as published and leaves what is kept on this device alone.
 const officialOnly=new URLSearchParams(location.search).has('official')
-async function load(){if(officialOnly)return;try{const s=await kv('readonly',s=>s.get('state'));if(s?.v===1){state=s;lakeMend(s);riverMend(s.museum);riverMend(s.shows);if(s.seed!==6)reseed()}
+async function load(){if(officialOnly)return;try{const s=await kv('readonly',s=>s.get('state'));if(s?.v===1){state=s;stillMend(s);lakeMend(s);riverMend(s.museum);riverMend(s.shows);if(s.seed!==6)reseed()}
  const need=new Set();JSON.stringify(state,(k,v)=>{if(typeof v==='string'&&v.startsWith('kv:'))need.add(v);return v});for(const u of need){const b=await kv('readonly',s=>s.get(u.slice(3)));if(b)blobURL[u]=URL.createObjectURL(b)}}catch{}}

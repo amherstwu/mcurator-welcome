@@ -6,10 +6,10 @@ const filmKey=pic=>pic.k==='title'?'title':pic.k+':'+pic.id
 function filmChoices(f,ids){
  const out=[];for(const id of ids){const it=itemOf(id);if(!it||!filmFree(it.credit))continue;out.push([ 'item:'+id,it.name+(isSolid(it)?'，3D 模型慢慢轉動':it.film?'，標本影片':'，標本照片')],['card:'+id,it.name+'的護照卡，列出學名、年代、產地']);if(it.lat!=null)out.push(['map:'+id,'世界地圖推近到'+(it.place||'產地')]);if(ageOf(it)!=null)out.push(['time:'+id,'時間從今天倒數到'+ageText(ageOf(it))])}
  for(const m of [...(f?.files||[]),...(state.media||[]).filter(m=>m.ok&&(m.film||m.still)&&!f?.files?.some(x=>x.of===m.id))])out.push(['file:'+m.id,m.name+(m.film?'，影片':'，圖片')])
- for(const s of filmStock)out.push(['stock:'+s.id,(s.plan?'示意動畫：':'真實影片：')+s.name+'，'+s.where]);for(const e of filmEras())out.push(['era:'+e.id,'復原影片：'+e.name+(e.t>.001?'，'+ageText(e.t):'')+'，'+e.note+(filmEraAt[e.id]?'；畫面是'+filmEraAt[e.id]:'')]);out.push(['title','只有文字的畫面，文字寫在 head']);return out
+ for(const s of filmStock)out.push(['stock:'+s.id,(s.ai?'情境示意：':s.plan?'示意動畫：':'真實影片：')+s.name+'，'+s.where]);for(const e of filmEras())out.push(['era:'+e.id,'復原影片：'+e.name+(e.t>.001?'，'+ageText(e.t):'')+'，'+e.note+(filmEraAt[e.id]?'；畫面是'+filmEraAt[e.id]:'')]);out.push(['title','只有文字的畫面，文字寫在 head']);return out
 }
 function filmBrief(o,f){
- const its=o.items.map(itemOf).filter(Boolean),facts=its.map(it=>'- id '+it.id+'\n  名稱：'+it.name+'\n  學名：'+(it.sci||'待確認')+'\n  年代：'+(it.age||'未知')+'\n  產地：'+(it.place||'未知')+'\n  尺寸：'+(it.size||'未知')+'\n  說明：'+(it.story||'無')+(isWild(it)?'\n  注意：這是 AI 展示模型，不是真實標本':'')).join('\n'),count=Math.round(+o.long/14)
+ const its=o.items.map(itemOf).filter(Boolean),facts=its.map(it=>'- id '+it.id+'\n  名稱：'+it.name+'\n  學名：'+(it.sci||'待確認')+'\n  年代：'+(it.age||'未知')+'\n  產地：'+(it.place||'未知')+'\n  尺寸：'+(it.size||'未知')+'\n  說明：'+(it.story||'無')+(isWild(it)?'\n  注意：這是展示模型，不是真實標本':'')).join('\n'),count=Math.round(+o.long/14)
  const now=f?.parts.length?{title:f.title,parts:f.parts.map(p=>({text:p.text,pic:filmKey(p.pic),move:p.move,...(p.head?{head:p.head}:{})}))}:null
  return ['你是博物館紀錄片的編劇。請寫一支旁白影片的分段腳本。',
   '主題：'+(o.topic||'介紹下面的標本'),now?'這支影片已經有一版，請依主題的要求修改，沒有要改的段落原文照抄。\n目前的版本：\n'+JSON.stringify(now):'',

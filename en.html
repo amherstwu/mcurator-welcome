@@ -917,6 +917,7 @@ body{background:#000}
 #picks{position:absolute;inset:0;pointer-events:none;z-index:24;transition:opacity .2s}
 .pickRail{position:absolute;top:calc(var(--head,64px) + 140px);bottom:96px;width:118px;display:flex;flex-direction:column;gap:10px;overflow-y:auto;overscroll-behavior:contain;pointer-events:auto;padding:6px;scrollbar-width:thin;scrollbar-color:#ffffff33 transparent;mask:linear-gradient(transparent,#000 22px,#000 calc(100% - 22px),transparent)}
 #pickL{left:18px}#pickR{right:18px}
+.pickRail button{position:relative}.pickRail .pickMany{position:absolute;top:10px;right:10px;padding:2px 6px;border-radius:9px;background:#0b1a1acc;color:#dff3ec;font:600 11px/1.3 system-ui,sans-serif}
 .pickRail button{flex:none;display:grid;gap:5px;padding:6px;border-radius:12px;background:#08141399;border:1px solid #ffffff1f;color:#dfe9e6;text-align:center;transition:transform .2s,border-color .2s,box-shadow .2s;transform:perspective(500px) rotateY(var(--ry,0deg))}
 #pickL button{--ry:8deg}#pickR button{--ry:-8deg}
 .pickRail button:hover{transform:perspective(500px) rotateY(0) translateZ(14px);border-color:#9df2db88;box-shadow:0 10px 26px #000a}
@@ -2411,7 +2412,7 @@ function atlasMap(host,o){
  }
  // Specimens stand on the map with their own picture; those that would touch are gathered and part again on zooming in.
  function gather(){
-  const ids=o.ids(),gap=w<520?46:58,out=[],deep=v.s>=maxS*.7
+  const seen=new Set,ids=o.ids().filter(i=>{if(i<100||i===o.active)return true;const k=sitePoint(i).join()+kindOf(finds[i-100].i);return !seen.has(k)&&seen.add(k)}),gap=w<520?46:58,out=[],deep=v.s>=maxS*.7
   for(const i of ids){const [la,lo]=sitePoint(i);if(!Number.isFinite(la))continue;const x=mercX(lo),y=mercY(la),q=out.find(a=>{let d=a.x-x;d-=Math.round(d);return Math.hypot(d,a.y-y)*v.s<gap});q?q.ids.push(i):out.push({x,y,ids:[i]})}
   const fan=[];for(const a of out){
    const spread=a.ids.length>1&&a.ids.length<9&&(deep||a.ids.every(i=>{const p=sitePoint(i);return Math.hypot(mercX(p[1])-a.x,mercY(p[0])-a.y)*maxS<gap*.6})&&(land||ids.length<9))
@@ -2719,7 +2720,7 @@ function openSites(subset=null,local=false){
   for(const b of areas)b.setAttribute('aria-pressed',String(b.textContent===area))
   const count={};if(scope==='world')for(const i of hit){const c=siteLand(i);if(c)count[c]=(count[c]||0)+1}
   lands.replaceChildren(...Object.entries(count).sort((x,y)=>y[1]-x[1]).map(([c,n])=>{const b=makeButton('',()=>map.setLand(c));b.innerHTML=esc(landName(c))+'<small>'+n+'</small>';return b}))
-  results.replaceChildren(...rows.map(row));if(!rows.length)results.textContent="No matching specimens."
+  results.replaceChildren(...onePerKind(rows,i=>i<100?-1:finds[i-100].i,shown>=100?finds[shown-100].i:-1).map(row));if(!rows.length)results.textContent="No matching specimens."
   results.scrollTop=0
   caption.textContent=local&&scope==='near'?(ownPick()?ownNote():regions[selected][8]):"Points show the region, not the collecting site."
   const spots=new Set(rows.map(i=>sitePoint(i).join())).size
@@ -3103,7 +3104,7 @@ function catalog(){
    b.innerHTML='<img alt=""><span>'+c.type+' · '+c.place+'<em>'+c.name+'</em></span>';b.firstChild.src=photo(i);b.firstChild.className=fullFit(i).trim();list.append(b)
   })
   // Then the library specimens and reconstructions that stand on the globe.
-  const q=input.value.trim().toLowerCase();if(realDom)finds.forEach((f,j)=>{if(q&&!siteText(100+j).includes(q))return;const r=picks[f.i],b=makeButton('',()=>{pop.close();if(progress>.2)jump(0);showFind(j)});b.innerHTML='<img alt="" loading="lazy"'+(pickWhole(f.i)?'':' class="fullFit"')+' src="'+pickSrc(f.i,1)+'"><span>'+esc(findKind(j)+' · '+r[5])+'<em>'+esc(r[3])+'</em></span>';list.append(b)})
+  const q=input.value.trim().toLowerCase();if(realDom)onePerKind(finds.map((f,j)=>j).filter(j=>!q||siteText(100+j).includes(q)),j=>finds[j].i).forEach(j=>{const f=finds[j],r=picks[f.i],b=makeButton('',()=>{pop.close();if(progress>.2)jump(0);showFind(j)});b.innerHTML='<img alt="" loading="lazy"'+(pickWhole(f.i)?'':' class="fullFit"')+' src="'+pickSrc(f.i,1)+'"><span>'+esc(findKind(j)+' · '+r[5])+'<em>'+esc(r[3])+'</em></span>';list.append(b)})
   if(!list.children.length)list.textContent="No matching specimens."
  }
  input.oninput();input.focus()
@@ -5572,14 +5573,20 @@ function thumbsLoad(){
 // Photos on white (picks[i][8]) are shown whole; photos with a scene behind them fill the frame.
 const pickWhole=i=>!!picks[i][8],pickStamp=mc=>mc==='—'?"Specimen label · not yet numbered":mc?"Collection code MC-GEO-"+mc.replace(/^MC\s*-\s*/,''):"Reconstruction · not a collection specimen"
 const pickOverride=c=>photoPick&&photoPick.k===selected?Object.assign({},c,photoPick.o):c
+// One species stands once in every list (a subspecies counts with its species). The others stay in the record: choosing the same picture again shows the next one.
+const kindOf=i=>{const r=picks[i],n=r[3].trim().toLowerCase();return r[0]+'|'+(r[0]==='Mineralogy'?n:n.split(/\s+/).slice(0,2).join(' '))}
+let kindSets=null
+const kindAll=i=>{if(!kindSets){kindSets=new Map;picks.forEach((r,n)=>{const k=kindOf(n);kindSets.has(k)?kindSets.get(k).push(n):kindSets.set(k,[n])})}return kindSets.get(kindOf(i))}
+// keep: the pick now on show stands for its species.
+function onePerKind(list,pickIn=x=>x,keep=-1){const at=new Map,out=[];for(const x of list){const i=pickIn(x);if(i==null||i<0){out.push(x);continue}const k=kindOf(i);if(!at.has(k)){at.set(k,out.length);out.push(x)}else if(i===keep)out[at.get(k)]=x}return out}
 function picksFill(){
- const d=activeField,list=picks.map((r,i)=>[r,i]).filter(([r])=>pickField(r)===d&&(r[1]||d===5))
+ const d=activeField,every=picks.map((r,i)=>[r,i]).filter(([r])=>pickField(r)===d&&(r[1]||d===5)),list=onePerKind(every,x=>x[1],photoPick&&photoPick.k===selected?photoPick.i:-1)
  if(pickFor===d+'/'+selected)return;pickFor=d+'/'+selected
  const half=Math.ceil(list.length/2)
- const html=part=>part.map(([r,i])=>'<button data-i="'+i+'" aria-label="'+esc(r[3]+' · '+r[4])+'"'+(photoPick&&photoPick.i===i&&photoPick.k===selected?' class="on"':'')+'><img alt=""'+(pickWhole(i)?' class="whole"':'')+' loading="lazy" decoding="async" src="'+pickSrc(i,1)+'"><span>'+esc(r[3])+'</span></button>').join('')
+ const html=part=>part.map(([r,i])=>'<button data-i="'+i+'" aria-label="'+esc(r[3]+' · '+r[4])+'"'+(photoPick&&photoPick.i===i&&photoPick.k===selected?' class="on"':'')+'><img alt=""'+(pickWhole(i)?' class="whole"':'')+' loading="lazy" decoding="async" src="'+pickSrc(i,1)+'"><span>'+esc(r[3])+'</span>'+(kindAll(i).length>1?'<i class="pickMany">×'+kindAll(i).length+'</i>':'')+'</button>').join('')
  $('pickL').innerHTML=html(list.slice(0,half));$('pickR').innerHTML=html(list.slice(half))
- for(const b of [...$('pickL').children,...$('pickR').children])b.onclick=()=>choosePick(+b.dataset.i)
- put('pickCount',d===5?"Virology · 1 scientific reconstruction":classes[d][0]+' · '+list.length+" photos")
+ for(const b of [...$('pickL').children,...$('pickR').children])b.onclick=()=>{const i=+b.dataset.i,l=kindAll(i);if(l.length<2||!b.classList.contains('on'))return choosePick(i);const n=l[(l.indexOf(i)+1)%l.length],m=b.querySelector('img');b.dataset.i=n;m.src=pickSrc(n,1);m.className=pickWhole(n)?'whole':'';b.querySelector('span').textContent=picks[n][3];choosePick(n)}
+ put('pickCount',d===5?"Virology · 1 scientific reconstruction":classes[d][0]+' · '+every.length+" photos")
 }
 function choosePick(i){
  stopTour()
@@ -5990,7 +5997,7 @@ function openFindPop(p){
  const first=picks[finds[p.items[0]].i],same=p.items.every(j=>picks[finds[j].i][5]===first[5])
  el.classList.toggle('one',p.items.length===1)
  el.innerHTML='<header><b>'+esc(same?first[5]:"This area")+'</b><span>'+counted(p.items.length," specimens")+"</span><button aria-label=\"Close\">×</button></header><div class=\"findList\">"+
-  p.items.map(j=>{const r=picks[finds[j].i];return '<button data-j="'+j+'"'+(j===findSel?' class="on"':'')+'><img alt=""'+(pickWhole(finds[j].i)?' class="whole"':'')+' loading="lazy" src="'+pickSrc(finds[j].i,1)+'"><span><b>'+esc(r[3])+'</b><small>'+esc(findKind(j)+(r[4]?' · '+r[4]:''))+'</small><small>'+esc(finds[j].a>=1?r[6]+" (c. "+Math.round(finds[j].a)+" million years ago)":r[5])+'</small></span></button>'}).join('')+"</div><footer><button class=\"findGo\">View this Specimen Passport ↓</button></footer>"
+  onePerKind(p.items,j=>finds[j].i,findSel>=0?finds[findSel].i:-1).map(j=>{const r=picks[finds[j].i];return '<button data-j="'+j+'"'+(j===findSel?' class="on"':'')+'><img alt=""'+(pickWhole(finds[j].i)?' class="whole"':'')+' loading="lazy" src="'+pickSrc(finds[j].i,1)+'"><span><b>'+esc(r[3])+'</b><small>'+esc(findKind(j)+(r[4]?' · '+r[4]:''))+'</small><small>'+esc(finds[j].a>=1?r[6]+" (c. "+Math.round(finds[j].a)+" million years ago)":r[5])+'</small></span></button>'}).join('')+"</div><footer><button class=\"findGo\">View this Specimen Passport ↓</button></footer>"
  el.hidden=false
  el.querySelector('header button').onclick=closeFindPop
  // On the globe the passport is still off-screen, so the list is where a pick shows; the button goes to the card.
@@ -6008,8 +6015,8 @@ let eraFindsKey=''
 function eraFinds(t){
  const el=$('eraFinds');if(!el||!realDom)return
  el.onwheel||=e=>{if(el.scrollWidth<=el.clientWidth+2)return;e.preventDefault();e.stopPropagation();el.scrollLeft+=e.deltaY||e.deltaX}
- const list=t<.5?[]:fossilFinds.map(([a,j])=>[Math.abs(eraPos(a)-eraPos(t)),j]).filter(([d])=>d<.075).sort((x,y)=>x[0]-y[0]).slice(0,24).map(q=>q[1])
- const key=list.join()+'/'+findSel
+ const list=t<.5?[]:fossilFinds.map(([a,j])=>[Math.abs(eraPos(a)-eraPos(t)),j]).filter(([d])=>d<.075).sort((x,y)=>x[0]-y[0]).map(q=>q[1])
+ list.splice(0,list.length,...onePerKind(list,j=>finds[j].i).slice(0,24));const key=list.join()+'/'+findSel
  if(key===eraFindsKey)return;eraFindsKey=key
  el.hidden=!list.length
  el.innerHTML=list.length?"<span>Fossils of this age</span>"+list.map(j=>{const r=picks[finds[j].i];return '<button data-j="'+j+'"'+(j===findSel?' class="on"':'')+' title="'+esc(r[3]+' · '+r[6]+' · '+r[5])+'" aria-label="'+esc(r[3]+", "+r[6])+'"><img alt=""'+(pickWhole(finds[j].i)?' class="whole"':'')+' src="'+pickSrc(finds[j].i,1)+'"><i>'+esc(r[3].split(' ')[0])+'</i></button>'}).join(''):''
@@ -6620,15 +6627,15 @@ const storyOwn=[
 "But the tooth stayed.",
 "And now, it's in front of you."]
 const storyNotes=[
-[0.0,15.08,"AI reconstruction, illustrative"],
+[0.0,15.08,"Illustrative reconstruction"],
 [31.25,36.5,"Spinosaurus tooth, real footage"],
 [36.92,48.67,"3D display model, not a real specimen"],
-[53.58,57.62,"AI re-enactment"],
+[53.58,57.62,"Re-enactment"],
 [57.62,65.92,"Palaeogeography: PALEOMAP, Scotese & Wright 2018 (CC BY 4.0); rivers are schematic"],
-[65.92,98.96,"AI reconstruction, illustrative"],
+[65.92,98.96,"Illustrative reconstruction"],
 [98.96,118.67,"3D display model, not a real specimen"],
-[118.67,158.62,"AI reconstruction, illustrative"],
-[158.62,166.83,"AI re-enactment"],
+[118.67,158.62,"Illustrative reconstruction"],
+[158.62,166.83,"Re-enactment"],
 [166.83,170.29,"Archive: Stromer, plate of Spinosaurus"],
 [170.29,175.42,"Archive: Stromer's reconstruction of Spinosaurus"],
 [175.42,178.04,"Archive: photograph of the lower jaw"],
@@ -6640,20 +6647,20 @@ const storyNotes=[
 [199.21,201.83,"Archive: Stromer, plate of Spinosaurus"],
 [201.83,206.21,"Archive: photograph of the lower jaw"],
 [206.21,216.08,"Archive: Stromer's reconstruction of Spinosaurus"],
-[216.08,230.46,"AI re-enactment"],
+[216.08,230.46,"Re-enactment"],
 [230.46,242.46,"Archive film: Morocco, about 1936, 'Wheels Across Africa'"],
-[242.46,261.71,"AI re-enactment"],
-[262.96,271.92,"AI re-enactment"],
-[271.92,286.17,"AI reconstruction, illustrative"],
+[242.46,261.71,"Re-enactment"],
+[262.96,271.92,"Re-enactment"],
+[271.92,286.17,"Illustrative reconstruction"],
 [286.17,294.04,"3D display model, not a real specimen"],
-[294.04,341.75,"AI reconstruction, illustrative"],
+[294.04,341.75,"Illustrative reconstruction"],
 [341.75,352.25,"3D illustration, not real specimens"],
 [352.25,360.46,"3D display model, not a real specimen"],
 [360.46,366.08,"Illustration"],
 [366.08,369.75,"Spinosaurus tooth, real footage"],
-[369.75,371.5,"AI reconstruction, illustrative"],
-[371.5,372.92,"AI re-enactment"],
-[372.92,374.67,"AI reconstruction, illustrative"],
+[369.75,371.5,"Illustrative reconstruction"],
+[371.5,372.92,"Re-enactment"],
+[372.92,374.67,"Illustrative reconstruction"],
 [374.67,379.0,"Archive: Stromer's reconstruction of Spinosaurus"]]
 const storyCaps=[
 [57.86,64.28,19.5,"million years ago"],
@@ -6763,23 +6770,23 @@ own:[
 "Two teeth, from the last great lizards of the ocean."],
 notes:[
 [18.2,25.4,"Palaeogeography: PALEOMAP"],
-[25.4,27.9,"AI re-enactment"],
-[27.9,32.1,"AI re-enactment · North America"],
+[25.4,27.9,"Re-enactment"],
+[27.9,32.1,"Re-enactment · North America"],
 [32.1,35.0,"Mosasaur skull · 3D model"],
-[35.0,41.3,"AI re-enactment · Triassic, not a mosasaur"],
-[41.3,71.4,"AI re-enactment"],
+[35.0,41.3,"Re-enactment · Triassic, not a mosasaur"],
+[41.3,71.4,"Re-enactment"],
 [71.4,84.2,"Engraving, 1799 · Faujas de Saint-Fond"],
 [84.2,94.7,"Mosasaur skull · 3D model"],
 [97.2,110.4,"Fossil mosasaur teeth · filmed"],
-[110.4,113.8,"AI re-enactment · Globidens"],
-[113.8,117.85,"AI re-enactment"],
+[110.4,113.8,"Re-enactment · Globidens"],
+[113.8,117.85,"Re-enactment"],
 [117.85,122.5,"Imagined scene, no fossil evidence"],
 [122.5,132.25,"A living finned octopus · NOAA Ocean Exploration"],
-[132.25,141.3,"AI illustration · octopus jaw"],
+[132.25,141.3,"Illustration · octopus jaw"],
 [141.3,145.25,"Imagined scene, no fossil evidence"],
 [145.25,152.2,"Imagined scene"],
 [152.2,160.1,"Imagined scene, no fossil evidence"],
-[160.1,175.75,"AI re-enactment"],
+[160.1,175.75,"Re-enactment"],
 [175.75,179.9,"Fossil mosasaur teeth · filmed"]],
 caps:[
 [18.67,21.77,46,"Two Teeth, One Sea","font:600 4.6cqw/1.2 Georgia,\"Songti TC\",\"Noto Serif TC\",serif"],
@@ -6899,23 +6906,23 @@ own:[
 notes:[
 [0.0,15.05,"Burmese amber · MCurator collection, filmed under the microscope"],
 [18.75,22.6,"Morning mist · Jeffrey Beach"],
-[22.6,36.4,"AI re-enactment"],
+[22.6,36.4,"Re-enactment"],
 [36.4,41.32,"Burmese amber · MCurator collection, filmed under the microscope"],
 [41.32,45.9,"Fossil mosasaur teeth · filmed"],
 [45.9,62.25,"Burmese amber · MCurator collection, filmed under the microscope"],
 [62.25,67.0,"Illustrative animation"],
-[67.0,82.12,"AI re-enactment"],
+[67.0,82.12,"Re-enactment"],
 [82.12,85.9,"Morning mist · Jeffrey Beach"],
-[85.9,96.7,"AI re-enactment"],
+[85.9,96.7,"Re-enactment"],
 [96.7,99.5,"Illustration"],
 [99.5,105.7,"Illustration · a young bird's wing in amber"],
-[105.7,111.72,"AI re-enactment"],
+[105.7,111.72,"Re-enactment"],
 [111.72,123.3,"Illustrative animation"],
-[123.3,142.9,"AI re-enactment"],
+[123.3,142.9,"Re-enactment"],
 [142.9,147.02,"Mist and birds today · Jeffrey Beach"],
 [147.02,158.4,"Burmese amber · MCurator collection, filmed under the microscope"],
 [158.4,162.0,"Morning mist · Jeffrey Beach"],
-[162.0,165.2,"AI re-enactment"],
+[162.0,165.2,"Re-enactment"],
 [165.2,169.9,"Burmese amber · MCurator collection, filmed under the microscope"]],
 caps:[
 [15.09,18.83,46,["The Tree Remembered"],"font:600 4.6cqw/1.2 Georgia,\"Songti TC\",\"Noto Serif TC\",serif"],
@@ -7160,65 +7167,65 @@ notes:[
 [7.8,10.0,"Ammonoid · Morocco · MCurator collection"],
 [10.0,15.8,"Two stones · MCurator collection"],
 [15.8,17.7,"Present day · U.S. National Park Service"],
-[17.7,28.4,"AI re-enactment"],
+[17.7,28.4,"Re-enactment"],
 [28.4,32.7,"Present day · U.S. National Park Service"],
 [32.7,34.55,"Ammonoid · Morocco · MCurator collection"],
-[39.3,114.75,"AI re-enactment"],
+[39.3,114.75,"Re-enactment"],
 [114.75,123.5,"Trilobite Calymene sp. · Morocco, Ordovician · MCurator collection"],
 [123.5,130.9,"Present day · glacier calving"],
-[130.9,148.7,"AI re-enactment"],
+[130.9,148.7,"Re-enactment"],
 [148.7,153.1,"Present day · U.S. National Park Service"],
-[153.1,168.9,"AI re-enactment"],
+[153.1,168.9,"Re-enactment"],
 [168.9,173.1,"Trilobite Gerastos granulosus · Morocco, Middle Devonian · MCurator collection"],
-[173.1,188.7,"AI re-enactment"],
+[173.1,188.7,"Re-enactment"],
 [188.7,191.8,"Present day · U.S. National Park Service"],
-[191.8,202.6,"AI re-enactment"],
+[191.8,202.6,"Re-enactment"],
 [202.6,205.25,"Trilobite Gerastos granulosus · Morocco, Middle Devonian · MCurator collection"],
 [205.25,210.95,"Ammonoid · Morocco · MCurator collection"],
-[210.95,221.9,"AI re-enactment"],
+[210.95,221.9,"Re-enactment"],
 [221.9,225.8,"Present day · U.S. National Park Service"],
 [225.8,230.0,"Present day · USGS"],
-[230.0,236.2,"AI re-enactment"],
+[230.0,236.2,"Re-enactment"],
 [236.2,240.1,"Present day · USGS"],
 [240.1,251.0,"Present day · U.S. National Park Service"],
 [251.0,263.0,"Present day · USGS"],
 [263.0,267.8,"Volcanic ash cloud · illustration"],
 [267.8,277.3,"Present day · NOAA"],
-[277.3,283.05,"AI re-enactment"],
+[277.3,283.05,"Re-enactment"],
 [283.05,287.2,"Present day · USGS"],
-[287.2,293.4,"AI re-enactment"],
+[287.2,293.4,"Re-enactment"],
 [293.4,302.2,"Horn coral Lophophyllidium plummeri · Texas, USA, Late Carboniferous · MCurator collection"],
-[302.2,318.8,"AI re-enactment"],
+[302.2,318.8,"Re-enactment"],
 [318.8,322.9,"Present day · U.S. National Park Service"],
-[322.9,343.7,"AI re-enactment"],
+[322.9,343.7,"Re-enactment"],
 [343.7,351.75,"Ammonoid · Morocco · MCurator collection"],
 [351.75,362.3,"Present day · U.S. National Park Service"],
 [362.3,364.7,"Ammonoid Trachyceras aon · Triassic · MCurator collection"],
-[364.7,376.4,"AI re-enactment"],
+[364.7,376.4,"Re-enactment"],
 [376.4,388.9,"Present day · U.S. National Park Service"],
-[388.9,403.35,"AI re-enactment"],
+[388.9,403.35,"Re-enactment"],
 [403.35,409.0,"Ammonoid · Morocco · MCurator collection"],
-[409.0,421.45,"AI re-enactment"],
+[409.0,421.45,"Re-enactment"],
 [421.45,425.4,"Ammonite Aioloceras besairiei · Madagascar, Early Cretaceous · MCurator collection"],
 [425.4,429.45,"Ammonite Douvilleiceras · Madagascar, Early Cretaceous · MCurator collection"],
-[429.45,440.7,"AI re-enactment"],
+[429.45,440.7,"Re-enactment"],
 [440.7,442.45,"Present day · USGS"],
 [442.45,444.4,"Present day · U.S. National Park Service"],
-[444.4,447.4,"AI re-enactment"],
+[444.4,447.4,"Re-enactment"],
 [447.4,452.1,"Volcanic ash cloud · illustration"],
-[452.1,485.2,"AI re-enactment"],
-[485.2,489.55,"Nautilus · AI reconstruction"],
+[452.1,485.2,"Re-enactment"],
+[485.2,489.55,"Nautilus · Reconstruction"],
 [489.55,494.6,"Ammonoid · Morocco · MCurator collection"],
-[494.6,505.8,"AI re-enactment"],
+[494.6,505.8,"Re-enactment"],
 [505.8,509.4,"Present day · glacier calving"],
-[509.4,518.9,"AI re-enactment"],
+[509.4,518.9,"Re-enactment"],
 [518.9,524.9,"Mammoth molar · Heilongjiang, China · MCurator collection"],
-[524.9,528.3,"AI re-enactment"],
+[524.9,528.3,"Re-enactment"],
 [528.3,531.1,"Mammoth molar · Heilongjiang, China · MCurator collection"],
-[531.1,537.0,"AI re-enactment"],
+[531.1,537.0,"Re-enactment"],
 [537.0,547.05,"Thylacine, 1935 · public-domain film"],
 [547.05,556.0,"Present day · NOAA"],
-[556.0,563.3,"AI re-enactment"],
+[556.0,563.3,"Re-enactment"],
 [563.3,567.5,"Present day · Jeffrey Beach"],
 [567.5,570.9,"Ammonoid Trachyceras aon · Triassic · MCurator collection"],
 [570.9,574.6,"Ammonite Douvilleiceras · Madagascar, Early Cretaceous · MCurator collection"],
@@ -7226,7 +7233,7 @@ notes:[
 [577.6,583.9,"Trilobite Gerastos granulosus · Morocco, Middle Devonian · MCurator collection"],
 [583.9,592.2,"Two stones · MCurator collection"],
 [592.2,598.4,"Present day · Jeffrey Beach"],
-[598.4,603.1,"AI re-enactment"]],
+[598.4,603.1,"Re-enactment"]],
 caps:[
 [34.69,39.1,46,["Two Stones"],"font:600 4.6cqw/1.2 Georgia,\"Songti TC\",\"Noto Serif TC\",serif"],
 [42.4,48.2,19,"End of the Ediacaran · about 550 million years ago","left:3%;right:auto;text-align:left;color:#ffe8be;font-size:max(13px,1.75cqw)"],
@@ -7743,7 +7750,7 @@ function voiceBuild(){
  const el=voice.el=document.createElement('div');el.id='tour';el.hidden=true;el.setAttribute('role','region');el.setAttribute('aria-label',"Specimen story tour")
  el.innerHTML='<button class="tPlay"></button><div class="tMid"><div class="tSay"><p lang="en"></p>'+(pageLang==='en'?'':'<p lang="'+storyLang+'"></p>')+"</div><div class=\"tEnd\" hidden><b></b><div><button class=\"primary\" data-e=\"next\"></button><button data-e=\"card\">See this passport</button><button data-e=\"start\">Create a Specimen Passport</button></div></div><ol></ol></div>"
  +"<button class=\"tNow\" aria-expanded=\"false\" aria-controls=\"tPick\"><img alt=\"\"><span><b></b><small></small></span></button><div class=\"tPick\" id=\"tPick\" role=\"group\" aria-label=\"Choose a specimen's story\" hidden>"+tourPlan.map((p,i)=>'<button data-k="'+i+'" aria-label="'+p.name+": "+p.ask+'"><img alt="" src="'+tourPhoto(p)+'"><span><b>'+p.name+'</b><small>'+p.ask+'</small></span></button>').join('')+'</div>'
- +"<div class=\"tTools\"><button class=\"tSound\"></button><button class=\"tClose\" aria-label=\"Close the tour\">×</button><small>AI voice</small></div>"
+ +"<div class=\"tTools\"><button class=\"tSound\"></button><button class=\"tClose\" aria-label=\"Close the tour\">×</button><small>Synthetic voice</small></div>"
  document.body.append(el);voice.q=s=>el.querySelector(s)
  const pic=voice.pic=document.createElement('div');pic.id='tourPic';pic.innerHTML='<img alt=""><span></span>';$('eraScene').append(pic)
  voiceFilmBuild()
@@ -7798,7 +7805,7 @@ function voiceFilmBuild(){
 // ---- AI scenes (wire.py)
 // General scenery made with AI (docs/stock-footage): it shows no real place, and the window says so.
 const tourScene={'sea-floor':"A bright, shallow sandy sea floor",'water-surface':"The sea surface seen from below",'open-blue':"Open blue water",'deep-floor':"The dark deep-sea floor",'coral-reef':"A shallow coral reef",'storm-sea':"The sea in a storm",'tidal-flat':"A mudflat at low tide",'ripple-sand':"Sand ripples under shallow water",'lagoon':"A calm lagoon",'sea-ice':"Broken sea ice",'salt-flat':"A salt flat left by dried-up water",'river-mouth':"A river carrying mud into the sea",'ancient-forest':"A damp forest with tree ferns",'river-plain':"A great river crossing a plain",'coal-swamp':"A Carboniferous swamp forest",'ash-lake':"Volcanic ash falling on a lake",'ice-age-plain':"A cold plain of the ice age",'resin':"Resin running slowly down a trunk",'preparation':"Cleaning a fossil out of rock",'cabinets':"Specimen drawers in a collection",'dry-riverbed':"A dried-up riverbed",'sand-dunes':"Wind over sand dunes",'volcano-far':"A smoking volcano far away",'glacier-front':"The front of a glacier at the sea",'night-stars':"Stars over wild land",'snow-conifers':"Conifers in the snow"}
-for(const [k,v] of Object.entries({49:[['ancient-forest',21,22]],48:[['volcano-far',19,20]],31:[['sand-dunes',20,21],['night-stars',22,23]],28:[['ancient-forest',19,20]],23:[['sand-dunes',18,20]],13:[['ancient-forest',23,24]],11:[['dry-riverbed',21,22]],1:[['snow-conifers',24,25]],0:[['coal-swamp',22,23],['open-blue',24,25]],2:[['river-plain',22,23]],3:[['tidal-flat',12,13]],5:[['cabinets',27,28]],6:[['water-surface',14,15]],7:[['water-surface',22,23],['sea-floor',23,24]],8:[['deep-floor',22,24]],10:[['cabinets',26,27]],12:[['ancient-forest',14,16]],14:[['open-blue',22,23],['sea-floor',25,26]],15:[['open-blue',21,23]],16:[['ash-lake',22,23]],17:[['ash-lake',12,14]],18:[['river-plain',22,23]],19:[['river-plain',23,24]],26:[['resin',20,21]],30:[['storm-sea',19,20]],33:[['ice-age-plain',21,22],['glacier-front',19,20]],36:[['ash-lake',12,13]],37:[['preparation',15,16],['river-plain',21,22]],38:[['coal-swamp',21,22]],39:[['sea-floor',21,22]],40:[['ripple-sand',21,22]],41:[['sea-ice',19,20]],42:[['river-mouth',21,22]],43:[['coral-reef',21,22]],44:[['lagoon',21,22],['salt-flat',22,23]],45:[['ancient-forest',21,22]],50:[['resin',19,20]]}))(tourFilms[k]??=[]).push(...v.map(([id,a,z])=>['ai-'+id,15,a,z,tourScene[id],"Scene made with AI, not a real place",'MCurator','',4]))
+for(const [k,v] of Object.entries({49:[['ancient-forest',21,22]],48:[['volcano-far',19,20]],31:[['sand-dunes',20,21],['night-stars',22,23]],28:[['ancient-forest',19,20]],23:[['sand-dunes',18,20]],13:[['ancient-forest',23,24]],11:[['dry-riverbed',21,22]],1:[['snow-conifers',24,25]],0:[['coal-swamp',22,23],['open-blue',24,25]],2:[['river-plain',22,23]],3:[['tidal-flat',12,13]],5:[['cabinets',27,28]],6:[['water-surface',14,15]],7:[['water-surface',22,23],['sea-floor',23,24]],8:[['deep-floor',22,24]],10:[['cabinets',26,27]],12:[['ancient-forest',14,16]],14:[['open-blue',22,23],['sea-floor',25,26]],15:[['open-blue',21,23]],16:[['ash-lake',22,23]],17:[['ash-lake',12,14]],18:[['river-plain',22,23]],19:[['river-plain',23,24]],26:[['resin',20,21]],30:[['storm-sea',19,20]],33:[['ice-age-plain',21,22],['glacier-front',19,20]],36:[['ash-lake',12,13]],37:[['preparation',15,16],['river-plain',21,22]],38:[['coal-swamp',21,22]],39:[['sea-floor',21,22]],40:[['ripple-sand',21,22]],41:[['sea-ice',19,20]],42:[['river-mouth',21,22]],43:[['coral-reef',21,22]],44:[['lagoon',21,22],['salt-flat',22,23]],45:[['ancient-forest',21,22]],50:[['resin',19,20]]}))(tourFilms[k]??=[]).push(...v.map(([id,a,z])=>['ai-'+id,15,a,z,tourScene[id],"Illustrative scene, not a real place",'MCurator','',4]))
 // ---- end AI scenes
 // The films of one tour are made when it opens, so they are ready when their line comes.
 function voiceFilms(k){
@@ -7813,7 +7820,7 @@ function voiceFilm(){
  const t=voice.v.currentTime,n=voice.done?-1:voice.films.findIndex(o=>!o.off&&t>=o.from&&t<o.to&&o.v.readyState>1),o=voice.films[n]
  if(n!==voice.shown){voice.films[voice.shown]?.v.pause();voice.shown=n;const f=voice.film;f.classList.toggle('on',!!o)
   if(o){const home=voice.go==='deep'?$('eraScene'):$('screen');if(f.parentNode!==home)home.append(f);f.dataset.at=voice.go==='deep'?'era':voice.go
-   voice.films.forEach(x=>x.v.classList.toggle('on',x===o));f.style.setProperty('--ar',o.v.videoWidth/o.v.videoHeight);voice.fq('b').textContent=o.what;voice.fq('span').textContent=o.where;const a=voice.fq('a');a.textContent=o.by+(o.cc0===2?" · specimen film":o.cc0===3?" · explanatory animation":o.cc0===4?" · AI-made scene":o.cc0?' · CC0':" · public domain");if(o.page)a.href=o.page;else a.removeAttribute('href')}}
+   voice.films.forEach(x=>x.v.classList.toggle('on',x===o));f.style.setProperty('--ar',o.v.videoWidth/o.v.videoHeight);voice.fq('b').textContent=o.what;voice.fq('span').textContent=o.where;const a=voice.fq('a');a.textContent=o.by+(o.cc0===2?" · specimen film":o.cc0===3?" · explanatory animation":o.cc0===4?'':o.cc0?' · CC0':" · public domain");if(o.page)a.href=o.page;else a.removeAttribute('href')}}
  if(!o)return
  const at=Math.min(o.secs-.08,(t-o.from)*o.rate),run=auto&&!voice.v.paused&&at<o.secs-.1
  if(Math.abs(o.v.currentTime-at)>.4&&!o.v.seeking)o.v.currentTime=at
