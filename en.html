@@ -1715,7 +1715,7 @@ header{pointer-events:none}header>*{pointer-events:auto}
 #storyCard[data-at=line] .scText{padding:6px 10px}#storyCard[data-at=line] em{display:none}#storyCard[data-at=line] b{font-size:15.5px}#storyCard[data-at=line] u{margin:0;font-size:13px}
 #storyCard[data-at=line] .scTooth{height:50px;right:10px;bottom:calc(50% - 25px)}#storyCard[data-at=line] .scText{padding-right:42px}
 #home:has(#storyCard) #direct{display:none!important}
-.drilling :is(#storyCard,.storyRow){visibility:hidden}
+.drilling :is(#storyCard,.storyRow,.storyFar){visibility:hidden}
 /* The second film, one slim row under the first. */
 :is(#originUI,#home) .storyRow{position:absolute;z-index:5;display:grid;grid-template-columns:84px 1fr;align-items:center;text-align:left;padding:0;overflow:hidden;color:#f7f3ea;border-radius:14px;border-color:#ffffff33;pointer-events:auto;cursor:pointer;min-height:56px;width:clamp(196px,16.5vw,250px);transition:border-color .2s}
 :is(#originUI,#home) .storyRow:hover,:is(#originUI,#home) .storyRow:focus-visible{border-color:#ffdc98}
@@ -1723,13 +1723,26 @@ header{pointer-events:none}header>*{pointer-events:auto}
 :is(#originUI,#home) .storyRow .scPic i{position:absolute;left:50%;top:50%;width:28px;height:28px;margin:-14px;border-radius:50%;background:#071b24c9;display:grid;place-items:center}:is(#originUI,#home) .storyRow .scPic svg{width:14px;height:14px;fill:#ffdc98;stroke:none}
 :is(#originUI,#home) .storyRow .scText{display:grid;gap:1px;padding:6px 10px;line-height:1.35}:is(#originUI,#home) .storyRow b{font-size:14.5px;font-weight:600}html[lang=de] :is(#originUI,#home) .storyRow[data-at=side]{grid-template-columns:62px 1fr}html[lang=de] :is(#originUI,#home) .storyRow[data-at=side] b{font-size:13px}html[lang=de] :is(#originUI,#home) .storyRow[data-at=side] .scText{padding:6px 8px}:is(#originUI,#home) .storyRow u{text-decoration:none;font-size:13px;color:#a8f5db}
 :is(#originUI,#home) .storyRow[data-at=line]{position:relative;width:min(330px,calc(100vw - 40px));grid-template-columns:96px 1fr;min-height:46px;margin:2px 0 4px;background:#071b24e8;text-shadow:none}:is(#originUI,#home) .storyRow[data-at=line] .scPic{min-height:44px}:is(#originUI,#home) .storyRow[data-at=line] :is(b,u){white-space:nowrap}:is(#originUI,#home) .storyRow[data-at=line] .scText{display:flex;flex-wrap:wrap;justify-content:space-between;gap:0 8px;align-items:baseline}
+/* The amber film has its own frame at Myanmar. */
+#originUI .storyFar{position:absolute;z-index:5;display:grid;text-align:left;padding:0;overflow:hidden;color:#f7f3ea;border-radius:16px;border-color:#ffb84d80;background:#071b24e8;pointer-events:auto;cursor:pointer;transition:border-color .2s,box-shadow .2s,opacity .25s}
+#originUI .storyFar:hover,#originUI .storyFar:focus-visible{border-color:#ffb84d;box-shadow:0 10px 36px -10px #ffb35c66}
+#originUI .storyFar .scPic{position:relative;display:block;overflow:hidden;background:#111}#originUI .storyFar .scPic img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+#originUI .storyFar .scPic i{position:absolute;left:50%;top:50%;width:42px;height:42px;margin:-21px;border-radius:50%;background:#071b24c9;display:grid;place-items:center}#originUI .storyFar .scPic svg{width:20px;height:20px;fill:#ffdc98;stroke:none}
+#originUI .storyFar .scText{display:grid;gap:1px;padding:10px 13px 12px;line-height:1.4}#originUI .storyFar b{font-size:17px;font-weight:600}#originUI .storyFar em{font-style:normal;font-size:12.5px;color:#cfdedb}#originUI .storyFar u{text-decoration:none;font-size:13.5px;font-weight:600;color:#a8f5db;margin-top:4px}
+#originUI .storyFar[data-at=side]{width:clamp(180px,15vw,226px)}#originUI .storyFar[data-at=side] .scPic{aspect-ratio:16/9}
+#originUI .storyFar[data-at=line]{grid-template-columns:44px auto;align-items:center;border-radius:12px;max-width:190px;min-height:44px}#originUI .storyFar[data-at=line] .scPic{height:100%}#originUI .storyFar[data-at=line] .scPic i{width:24px;height:24px;margin:-12px}#originUI .storyFar[data-at=line] .scPic svg{width:12px;height:12px}
+#originUI .storyFar[data-at=line] .scText{padding:4px 10px 5px 8px;line-height:1.3}#originUI .storyFar[data-at=line] b{font-size:13px}#originUI .storyFar[data-at=line] em{font-size:12px}#originUI .storyFar[data-at=line] u{display:none}
+#originUI .storyFar.away[data-at=line]{opacity:0;visibility:hidden}
+/* The extinctions: the same frame in the red of their ten places. */
+#originUI #storyLost{border-color:#ff7a5990}#originUI #storyLost:hover,#originUI #storyLost:focus-visible{border-color:#ff7a59;box-shadow:0 10px 36px -10px #ff5a3680}#originUI #storyLost .scPic svg{fill:#ff9b80}
+#originUI .storyFar.slim[data-at=side]{grid-template-columns:62px 1fr;align-items:center;border-radius:14px}#originUI .storyFar.slim .scPic{aspect-ratio:auto;height:100%;min-height:58px}#originUI .storyFar.slim .scPic i{width:28px;height:28px;margin:-14px}#originUI .storyFar.slim .scPic svg{width:14px;height:14px}
+#originUI .storyFar.slim .scText{padding:7px 10px;line-height:1.35}#originUI .storyFar.slim b{font-size:14px}#originUI .storyFar.slim em{font-size:12px}#originUI .storyFar.slim u{font-size:12.5px;margin-top:1px}html[lang=de] #originUI .storyFar.slim b{font-size:12.5px}
+@media(max-width:1199px){html:not([lang^=zh]) #originUI .storyFar.slim em{display:none}}
+@media(max-width:420px){html:not([lang^=zh]) #originUI .storyFar[data-at=line] em{display:none}}@media(max-height:700px){#originUI .storyFar[data-at=line] em{display:none}}
 /* Most phones have no room for it; there the way to it is at the foot of the window of the first film (.sNext). */
 /* A small landscape screen: names on one line, so card and rows end above the three points. */
 @media(max-width:1199px){#originUI .storyRow[data-at=side]{grid-template-columns:56px 1fr;min-height:50px}#originUI .storyRow[data-at=side] .scPic{min-height:50px}#originUI .storyRow[data-at=side] b{font-size:13px;white-space:nowrap}#originUI .storyRow[data-at=side] .scText{padding:5px 8px}}
 @media(max-width:1099px){#storyCard[data-at=side] .scPic{aspect-ratio:2.4}#storyCard[data-at=side] em{display:none}#storyCard[data-at=side] .scText{min-height:92px;padding:7px 62px 8px 12px}#storyCard[data-at=side] .scTooth{height:70px}}
-@media(max-height:950px){#home #storyMore1[data-at=line]{display:none}}
-/* The extinction film: a row of its own on tall screens only; everywhere else the window leads on to it. */
-@media(max-height:1100px){#home #storyMore2[data-at=line]{display:none}}
 @media(max-height:890px){:is(#originUI,#home) .storyRow[data-at=line]{display:none}}
 @media(max-height:520px){#home #storyCard[data-at=line] .scPic{min-height:46px}#home #storyCard[data-at=line] small{display:none}}
 
@@ -2528,11 +2541,14 @@ function pinTitle(p){
 // Phones: labels end above the place name, wherever the words put it.
 let homeAt=-1,homeSeen=0
 function homeTop(){if(!realDom)return H-176;const now=performance.now();if(homeAt<0||now-homeSeen>400){homeSeen=now;homeAt=head+$('home').offsetTop}return homeAt}
+// Wide screens: labels keep clear of the locality menu, the age bar and the three points.
+let wallSeen=0,wallAt=[]
+function labelWalls(){if(!realDom)return [];const now=performance.now();if(!wallSeen||now-wallSeen>400){wallSeen=now;wallAt=['siteChip','eraBar','usp'].map(i=>$(i)?.getBoundingClientRect()).filter(b=>b&&b.width&&b.height)}return wallAt}
 function drawLeaders(c,cam,pins,alpha,hot){
  const roomy=wide&&W*.5-rad>255&&H>536
  const boxW=roomy?(pageLang==='zh'?134:172):(pageLang==='zh'?96:112),boxH=roomy?46:32,west=[],east=[]
  const used=typeof storyLeader==='function'?storyLeader(c,cam,alpha,roomy,boxW,boxH):[]
- leadPins=[]
+ leadPins=[];const walls=roomy?labelWalls():[]
  // Keep labels away from the globe on desktop and away from the touch targets on mobile.
  const show=alpha>.002&&progress<.234&&!(typeof rockOn!=='undefined'&&rockOn)
  const top=wide?head+8:Math.max(head,eraBottom+6),bottom=wide?H-(aside?44:H<535?105:149):homeTop()-8
@@ -2546,6 +2562,7 @@ function drawLeaders(c,cam,pins,alpha,hot){
     for(const sign of [eastFirst?1:-1,eastFirst?-1:1]){
      const bank=sign<0?west:east
      if(roomy&&bank.length>=3)continue
+     if(roomy&&sign!==(eastFirst?1:-1)&&Math.abs(p.x-cam.x)>rad*.3)continue // no line across the whole globe
      const x=roomy?clamp(cam.x+sign*(rad+68+boxW/2),boxW/2+W*.055,W-W*.055-boxW/2-52):clamp(p.x+sign*(boxW*.5+32),(aside?W*.485:0)+boxW*.5+10,W-boxW*.5-10)
      const y0=p.y+(p.selected?-30:0)
      for(const dy of [0,-1,1,-2,2,-3,3]){
@@ -2553,6 +2570,7 @@ function drawLeaders(c,cam,pins,alpha,hot){
        if(y<top+boxH/2||!roomy&&Math.abs(y-p.y)>118)continue
        if(used.some(a=>Math.abs(a.x-x)<boxW+10&&Math.abs(a.y-y)<boxH+10))continue
        if(pins.some(a=>Math.abs(a.x-x)<boxW/2+15&&Math.abs(a.y-y)<boxH/2+14))continue
+       if(walls.some(b=>x+boxW/2+6>b.left&&x-boxW/2-6<b.right&&y+boxH/2+6>b.top&&y-boxH/2-6<b.bottom))continue
        if(!roomy&&x>W-113&&Math.abs(y-H*.45)<96)continue
        chosen={x,y,bank,sign};break
      }
@@ -2580,6 +2598,8 @@ function drawLeaders(c,cam,pins,alpha,hot){
 }
 function constellation(c,cam,list,id,t,alpha,edgeX,edgeY,hot,quiet){
  const pins=makeClusters(cam,sites,id,wide?32:36)
+ // While a library specimen is on show, its own dot is the selected one, not the card behind it.
+ if(typeof findSel!=='undefined'&&findSel>=0&&photoPick)for(const a of pins)a.selected=false
  const focus=pins.find(a=>a.selected)
  const dot=(x,y,r,ink)=>{c.fillStyle=ink;c.beginPath();c.arc(x,y,r,0,TAU);c.fill()}
  c.save()
@@ -2616,6 +2636,7 @@ function constellation(c,cam,list,id,t,alpha,edgeX,edgeY,hot,quiet){
  }
  drawPaleoNames(c,cam,alpha,pins)
  if(typeof drawFinds==='function')drawFinds(c,cam,t,alpha,pins)
+ if(typeof lostDraw==='function')lostDraw(c,t,alpha*opening)
  if(typeof rockDraw==='function')rockDraw(c,cam,t,alpha)
  c.restore();return pins
 }
@@ -3126,6 +3147,7 @@ function bind(){
     drag.v=clamp((drag.lastX-e.clientX)*scale/Math.max(1,e.timeStamp-drag.t),-.25,.25);drag.t=e.timeStamp;drag.lastX=e.clientX
     tip.hidden=true;request();return
   }
+  const lx=lostPinAt(e.clientX,e.clientY);lost.hot=lx;if(lx>=0){hover=-1;findHot=-1;tip.hidden=false;surface.style.cursor='pointer';tip.textContent=lostTip(lx);tip.style.left=clamp(e.clientX+14,12,W-300)+'px';tip.style.top=(e.clientY-54)+'px';request();return}
   let p=findPin(e.clientX,e.clientY);hover=p?p.id:-1
   const fp=p?null:findPinAt(e.clientX,e.clientY);findHot=fp?fp.id:-1
   if(fp){tip.hidden=false;surface.style.cursor='pointer';tip.textContent=findTip(fp);tip.style.left=clamp(e.clientX+14,12,W-260)+'px';tip.style.top=(e.clientY-54)+'px';request();return}
@@ -3133,13 +3155,14 @@ function bind(){
   if(p){tip.textContent=p.matches.length>1?pinTitle(p)+' · '+p.matches.length+" specimens":regions[p.id][2]+' · '+cards[p.id].place;tip.style.left=clamp(e.clientX+14,12,W-260)+'px';tip.style.top=(e.clientY-54)+'px'}
   request()
  }
- surface.onpointerleave=()=>{tip.hidden=true;hover=-1;if(strataOn())st.hover=-1;findHot=-1;request()}
+ surface.onpointerleave=()=>{tip.hidden=true;hover=-1;if(strataOn())st.hover=-1;findHot=-1;lost.hot=-1;request()}
  surface.onpointercancel=()=>{down=null;drag=null;velocity=0}
  surface.onpointerup=e=>{if(down){landUp(e);return}
   if(!drag)return
   let tap=Math.hypot(e.clientX-drag.x,e.clientY-drag.y)<6,p=findPin(e.clientX,e.clientY)
   velocity=!tap&&!calm&&e.timeStamp-drag.t<90?drag.v:0;drag=null
   if(tap&&rockOn&&progress<.2){spinning=false;rockTap(e.clientX,e.clientY);request();return}
+  const lx=tap?lostPinAt(e.clientX,e.clientY):-1;if(lx>=0){spinning=false;closeFindPop();lostOpen(lx);return}
   const fp=tap&&!p?findPinAt(e.clientX,e.clientY):null
   if(tap&&p){spinning=false;closeFindPop();choosePin(p)}
   else if(fp){spinning=false;chooseFind(fp)}
@@ -7206,25 +7229,32 @@ const storyFind=finds.findIndex(f=>picks[f.i][1]==='MC - F10586')
 const storyFilms=[
  {file:'spinosaurus-story',length:storyLength,chapters:storyChapters,en:storyEn,own:storyOwn,notes:storyNotes,caps:storyCaps,find:storyFind,aria:"The story of a Spinosaurus tooth",pic:'welcome/assets/story/tooth.webp',end:"One tooth, one story",card:"See this tooth's passport",next:"Next: two mosasaur teeth"},
  {...storyMosa,find:finds.findIndex(f=>picks[f.i][1]==='MC - F10585'),aria:"The story of two mosasaur teeth",pic:'welcome/assets/story/two-teeth.webp',end:"Two Teeth, One Sea",card:"See the mosasaur fossil's passport",next:"Next: feathers in amber",row:['mosasaur',"Two mosasaur teeth"]},
- {...storyAmber,find:finds.findIndex(f=>picks[f.i][1]==='MC - F10584'),aria:"The story of feathers in amber",pic:'welcome/assets/story/amber.webp',end:"The Tree Remembered",card:"See a Burmese amber passport",next:"Next: the great extinctions",row:['amber',"Feathers in amber"]},
- {...storyLost,find:finds.findIndex(f=>picks[f.i][1]==='MC - F10579'),aria:"The story of the great extinctions",pic:'welcome/assets/story/two-stones.webp',end:"Two stones, one unbroken line",card:"See the trilobite's passport",next:"Next: the Spinosaurus tooth",long:true,row:['extinction',"The great extinctions"]}]
+ {...storyAmber,find:finds.findIndex(f=>picks[f.i][1]==='MC - F10584'),aria:"The story of feathers in amber",pic:'welcome/assets/story/amber.webp',end:"The Tree Remembered",card:"See a Burmese amber passport",next:"Next: the great extinctions",row:['amber',"Feathers in amber","About 99 million years old · Myanmar"]},
+ {...storyLost,find:finds.findIndex(f=>picks[f.i][1]==='MC - F10579'),aria:"The story of the great extinctions",pic:'welcome/assets/story/two-stones.webp',end:"Two stones, one unbroken line",card:"See the trilobite's passport",next:"Next: the Spinosaurus tooth",long:true,row:['extinction',"The great extinctions","10 places on the globe"]}]
+// Where each extinction of the film left its mark, in the order of storyLost.caps[1...]: today's latitude and longitude, what is there,
+// and whether the place is a cause (lava, impact) or a record (rock, ice). Sources: docs/story-extinction/SITES.md.
+const lostSites=[[-26.5,17,"Ediacaran rocks, Namibia",0],[-17,131,"Lava of northern Australia, possibly linked",1],[25.5,8.5,"Ancient glacier grooves, Algeria",0],[51.8,10.4,"Kellwasser beds, Harz, Germany",0],[26.5,102.5,"Emeishan lava, China",1],[66,100,"Siberian Traps lava, Russia",1],[61.8,-143,"Wrangellia lava, Alaska, possibly linked",1],[40.9,-73.9,"Lava from the opening Atlantic, New York",1],[21.3,-89.5,"Chicxulub crater, Mexico",1],[-68,76,"Record of the first ice, Prydz Bay, Antarctica",0]]
+const lost={film:3,pins:[],hot:-1,all:false,at:-1}
 const story={on:false,sound:true,film:storyFilms[0]}
 const storyLang=pageLang==='zh'?'zh-Hant':pageLang
 const storyIcon=p=>'<svg viewBox="0 0 24 24" aria-hidden="true">'+p+'</svg>'
 const storyPlay=storyIcon('<path d="M8 5l11 7-11 7z"/>'),storyHold=storyIcon('<path d="M8 5v14M16 5v14"/>')
 // ---- the recommendation on the globe ----
-// storyMore: one row under the card for every other film.
-let storyCard=null,storyMore=[]
+// storyMore: every other film. A film whose place is elsewhere on the globe (row[2]) gets a card of its own there, the rest a row under the first card.
+let storyCard=null,storyMore=[],storyRows=[],storyFar=null
 function storySetup(){
  if(!realDom||storyFind<0)return
  storyCard=document.createElement('button');storyCard.id='storyCard';storyCard.className='glass'
  storyCard.innerHTML='<span class="scPic"><img alt="" src="welcome/assets/films/spinosaurus.jpg"><video muted loop playsinline preload="none"></video><i>'+storyPlay+"</i></span><span class=\"scText\"><small>Featured specimen</small><b>Spinosaurus tooth</b><em>About 97 million years old · Morocco</em><u>Watch its story · 6 min</u></span><img class=\"scTooth\" alt=\"\" src=\"welcome/assets/story/tooth-up.webp\">"
  storyCard.onclick=()=>storyOpen();$('originUI').append(storyCard)
- storyMore=storyFilms.slice(1).map((f,i)=>{const b=document.createElement('button');b.id='storyMore'+(i||'');b.className='glass storyRow'
-  b.innerHTML='<span class="scPic"><img alt="" src="welcome/assets/films/'+f.row[0]+'.jpg"><i>'+storyPlay+'</i></span><span class="scText"><b>'+f.row[1]+'</b><u>'+(f.long?"Watch · 10 min":"Watch · 3 min")+'</u></span>'
+ storyMore=storyFilms.slice(1).map((f,i)=>{const b=document.createElement('button');b.id=!f.row[2]?'storyMore'+(i||''):f.file===storyLost.file?'storyLost':'storyFar';b.className='glass '+(f.row[2]?'storyFar':'storyRow')
+  b.innerHTML='<span class="scPic"><img alt="" src="welcome/assets/films/'+f.row[0]+'.jpg"><i>'+storyPlay+'</i></span><span class="scText"><b>'+f.row[1]+'</b>'+(f.row[2]?'<em>'+f.row[2]+'</em>':'')+'<u>'+(f.long?"Watch · 10 min":"Watch · 3 min")+'</u></span>'
   b.onclick=()=>storyOpen(i+1);$('originUI').append(b);return b})
- // The tooth is the specimen on show when the page opens, seen from the Atlantic so the globe turns a little toward it.
- showFind(storyFind,true);lat=16;lon=-32
+ storyFar=storyMore.find(b=>b.id==='storyFar');lost.card=storyMore.find(b=>b.id==='storyLost');storyRows=storyMore.filter(b=>b!==storyFar&&b!==lost.card)
+ // Pointing at the extinction card names every place on the globe.
+ for(const [k,on] of [['pointerenter',true],['focus',true],['pointerleave',false],['blur',false]])lost.card.addEventListener(k,()=>{lost.all=on;request()})
+ // The tooth is the specimen on show when the page opens. The globe turns from the Atlantic to a view that holds both Morocco and Myanmar.
+ showFind(storyFind,true);lat=16;lon=-20;storyView()
 }
 // The small film starts once the page is open and rests whenever the globe is out of sight.
 function storyCardFilm(){
@@ -7235,14 +7265,68 @@ function storyCardFilm(){
 // Beside the globe where there is room, joined to its place by a line; under the place name elsewhere. Returns the boxes labels must avoid.
 function storyLeader(c,cam,alpha,roomy,boxW,boxH){
  if(!storyCard||voice.on)return []
- const at=roomy?'side':'line';if(storyCard.dataset.at!==at){storyCard.dataset.at=at;storyMore.forEach(b=>{b.dataset.at=at});roomy?$('originUI').append(storyCard,...storyMore):$('home').querySelector('.placeSwitch').after(storyCard,...storyMore);homeAt=-1}
- if(!roomy)storyMore.forEach(b=>{b.style.visibility=''});if(!roomy)return []
- const w=storyCard.offsetWidth,h=storyCard.offsetHeight,foots=storyMore.map(b=>b.offsetHeight+8),room=(W<1200?H*.68:H-24)-h-2-head-10,rows=foots.length>2&&foots.reduce((a,b)=>a+b)>room?2:foots.length,all=h+2+foots.slice(0,rows).reduce((a,b)=>a+b),x=Math.max(16,Math.min(W*(H<800?.015:.055),cam.x-rad-24-w)),y=clamp(centerY-h/2+10,head+(W<1200?118:100),W<1200?H*.68-all:H-all-24),f=finds[storyFind],p=project(f.la,f.lo,cam)
- storyCard.style.left=Math.round(x)+'px';storyCard.style.top=Math.round(y)+'px';storyMore.forEach((b,i)=>{b.style.left=storyCard.style.left;b.style.top=Math.round(y+h+10+foots.slice(0,i).reduce((a,b)=>a+b,0))+'px';b.style.visibility=i<rows?'':'hidden'})
+ const at=roomy?'side':'line';if(storyCard.dataset.at!==at){storyCard.dataset.at=at;storyMore.forEach(b=>{b.dataset.at=at});roomy?$('originUI').append(storyCard,...storyRows):$('home').querySelector('.placeSwitch').after(storyCard,...storyRows);homeAt=-1}
+ const far=storyFarPlace(c,cam,alpha,roomy,boxW,boxH);if(!roomy)storyRows.forEach(b=>{b.style.visibility=''});if(!roomy)return far
+ const w=storyCard.offsetWidth,h=storyCard.offsetHeight,foots=storyRows.map(b=>b.offsetHeight+8),room=(W<1200?H*.68:H-24)-h-2-head-10,rows=foots.length>2&&foots.reduce((a,b)=>a+b)>room?2:foots.length,all=h+2+foots.slice(0,rows).reduce((a,b)=>a+b),x=Math.max(16,Math.min(W*(H<800?.015:.055),cam.x-rad-24-w)),y=clamp(centerY-h/2+10,head+(W<1200?118:100),W<1200?H*.68-all:H-all-24),f=finds[storyFind],p=project(f.la,f.lo,cam)
+ storyCard.style.left=Math.round(x)+'px';storyCard.style.top=Math.round(y)+'px';storyRows.forEach((b,i)=>{b.style.left=storyCard.style.left;b.style.top=Math.round(y+h+10+foots.slice(0,i).reduce((a,b)=>a+b,0))+'px';b.style.visibility=i<rows?'':'hidden'})
  if(p.z>.05&&deepAge<.5&&alpha>.01){c.save();c.globalAlpha=alpha*.9;c.strokeStyle='#ffdc98';c.lineWidth=1.2;c.beginPath();c.moveTo(p.x,p.y);c.lineTo(x+w+18,y+h*.5);c.lineTo(x+w,y+h*.5);c.stroke();c.restore()}
  // On a small landscape screen the three points stand right below: no label there either.
- const foot=y+all+(W<1200?H*.14:0),out=[];for(let q=y;q<=foot+boxH;q+=boxH)out.push({x:x+w/2,y:Math.min(q,foot)});return out
+ const foot=y+all+(W<1200?H*.14:0),out=far;for(let q=y;q<=foot+boxH;q+=boxH)out.push({x:x+w/2,y:Math.min(q,foot)});return out
 }
+// Two films have a place of their own on the globe: the amber at Myanmar, the extinctions at the ten places of lostSites.
+// Right of the globe with a line to the place, one above the other; where there is no room, on the map itself while the place is in sight.
+function storyFarPlace(c,cam,alpha,roomy,boxW,boxH){
+ const today=deepAge<.5&&alpha>.01,f=finds[storyFilms[storyMore.indexOf(storyFar)+1].find],p=project(f.la,f.lo,cam),walls=labelWalls(),out=[]
+ lost.pins=!today?[]:lostSites.map((q,i)=>({...project(q[0],q[1],cam),i})).filter(q=>q.z>.05&&q.x>4&&q.x<W-4&&q.y>head&&q.y<H&&!walls.some(b=>q.x>b.left-4&&q.x<b.right+4&&q.y>b.top-8&&q.y<b.bottom+8))
+ const put=(b,x,y)=>{b.style.left=Math.round(x)+'px';b.style.top=Math.round(y)+'px'}
+ const line=(ink,from,to)=>{c.save();c.globalAlpha=alpha*.9;c.strokeStyle=c.fillStyle=ink;c.lineWidth=1.3;c.beginPath();c.moveTo(from.x,from.y);for(const q of to)c.lineTo(q[0],q[1]);c.stroke();c.restore()}
+ const ring=q=>{c.save();c.globalAlpha=alpha*.9;c.strokeStyle=c.fillStyle='#ffb84d';c.lineWidth=1.2;c.beginPath();c.arc(q.x,q.y,4.2,0,TAU);c.fill();c.beginPath();c.arc(q.x,q.y,9,0,TAU);c.stroke();c.restore()}
+ // The line of the extinctions keeps its place while that is in sight, so it does not jump as the globe turns.
+ const pick=score=>{let q=lost.pins.find(a=>a.i===lost.at&&a.z>.12&&a.x>cam.x);if(!q){q=[...lost.pins].sort((a,b)=>score(b)-score(a))[0];lost.at=q?q.i:-1}return q}
+ if(roomy){
+  // Between the locality menu and the three points. Too low for two pictures: both cards become slim rows.
+  const full=clamp(W*.15,180,226),place=w=>Math.min(W-w-Math.max(126,W*.055),Math.max(cam.x+rad+58,W*.945-w-52)),over=place(full),reach=walls.filter(b=>b.right>over&&b.left<over+full),low=reach.filter(b=>b.top<H*.3).reduce((m,b)=>Math.max(m,b.bottom+12),head+(W<1200?64:96)),floor=reach.filter(b=>b.top>H*.5).reduce((m,b)=>Math.min(m,b.top-12),H-24),slim=2*(full*.5625+(pageLang==='zh'?90:112))+14>floor-low
+  storyFar.classList.toggle('slim',slim);lost.card.classList.toggle('slim',slim)
+  const w=storyFar.offsetWidth,h=storyFar.offsetHeight,lh=lost.card.offsetHeight,all=lh+14+h,x=place(w),y=clamp(centerY-all/2+10,low,Math.max(low,floor-all)),y2=y+lh+14
+  put(lost.card,x,y);put(storyFar,x,y2)
+  const q=pick(a=>(a.i===5?1:0)+(a.y<cam.y?.4:0)+(a.x-cam.x)/rad*3);if(q)line('#ff7a59',q,[[x-18,y+lh*.5],[x,y+lh*.5]])
+  if(today&&p.z>.05){line('#ffb84d',p,[[x-18,y2+h*.5],[x,y2+h*.5]]);ring(p)}
+  for(let k=y;k<=y+all+boxH;k+=boxH)out.push({x:x+w/2,y:Math.min(k,y+all)});return out
+ }
+ storyFar.classList.remove('slim');lost.card.classList.remove('slim')
+ const w=storyFar.offsetWidth,h=storyFar.offsetHeight,lw=lost.card.offsetWidth,lh=lost.card.offsetHeight,seen=today&&p.z>.05&&p.x>4&&p.x<W-4,left=(aside?W*.485:0)+10,top=Math.max(head,eraBottom+6)+4,floor=aside?Math.min(H-52,...walls.filter(b=>b.top>H*.5&&b.right>W*.5).map(b=>b.top))-8:homeTop()-6,foot=floor-lh,boxes=[]
+ storyFar.classList.toggle('away',!seen)
+ if(seen){const x=clamp(p.x-w*.62,left,W-w-10),y=p.y-h-16<top?p.y+16:p.y-h-16;put(storyFar,x,y);line('#ffb84d',p,[[clamp(p.x,x+14,x+w-14),y>p.y?y:y+h]]);ring(p);boxes.push([x,y,w,h])}
+ // The second card looks for a free spot: above or below its own place, or that of another extinction.
+ const free=(x,y)=>y>=top&&y<=foot&&!boxes.some(b=>x<b[0]+b[2]+8&&x+lw+8>b[0]&&y<b[1]+b[3]+8&&y+lh+8>b[1])
+ const spot=q=>{const x=clamp(q.x-lw*.5,left,W-lw-(aside?70:58));for(const y of [q.y-lh-18,q.y+18,q.y-lh-54,q.y+54])if(free(x,y))return [x,y]}
+ let q=lost.pins.find(a=>a.i===lost.at&&a.z>.12&&a.y<floor-12),at=q&&spot(q);if(!at){q=[...lost.pins].sort((a,b)=>Math.hypot(b.x-p.x,b.y-p.y)-Math.hypot(a.x-p.x,a.y-p.y)).find(a=>a.z>.15&&a.y<floor-12&&(at=spot(a)));lost.at=q?q.i:-1}
+ lost.card.classList.toggle('away',!q)
+ if(q){put(lost.card,...at);line('#ff7a59',q,[[clamp(q.x,at[0]+14,at[0]+lw-14),at[1]>q.y?at[1]:at[1]+lh]]);boxes.push([...at,lw,lh])}
+ return boxes.flatMap(b=>[{x:b[0]+b[2]/2-boxW*.3,y:b[1]+b[3]/2},{x:b[0]+b[2]/2+boxW*.3,y:b[1]+b[3]/2}])
+}
+// The ten places, over the other pins: a filled diamond where the cause lies, a hollow one where the rock keeps the record.
+const lostName=i=>String([].concat(storyLost.caps[i+1][3])[0]),lostTip=i=>lostName(i)+' · '+lostSites[i][2]
+function lostDraw(c,t,alpha){
+ if(!lost.pins.length||!lost.card||voice.on)return
+ c.save();c.textBaseline='middle';c.font='600 12.5px "Segoe UI","Microsoft JhengHei",sans-serif';const named=[]
+ for(const q of lost.pins){
+  const hot=lost.hot===q.i,on=hot||lost.all||lost.at===q.i,a=alpha*fade(.03,.12,q.z),r=on?8:6.5,u=calm?.4:(t*.45+q.i*.17)%1
+  c.globalAlpha=a*.75*(1-u);c.strokeStyle='#ff7a59';c.lineWidth=1.6;c.beginPath();c.arc(q.x,q.y,r+3+15*u,0,TAU);c.stroke()
+  const g=c.createRadialGradient(q.x,q.y,0,q.x,q.y,20);g.addColorStop(0,'#ff5a36b0');g.addColorStop(1,'#ff5a3600');c.globalAlpha=a;c.fillStyle=g;c.beginPath();c.arc(q.x,q.y,20,0,TAU);c.fill()
+  c.beginPath();c.moveTo(q.x,q.y-r);c.lineTo(q.x+r,q.y);c.lineTo(q.x,q.y+r);c.lineTo(q.x-r,q.y);c.closePath();c.fillStyle=lostSites[q.i][3]?'#ff5a36':'#2a0d08';c.fill();c.strokeStyle=lostSites[q.i][3]?'#fff1e8':'#ff8a6b';c.lineWidth=1.7;c.stroke()
+  if(on)named.push(q)
+ }
+ for(const q of named.sort((a,b)=>(lost.at===b.i)-(lost.at===a.i))){
+  const s=lostName(q.i).split(/　| · /)[0],w=c.measureText(s).width+14,edge=lost.card.dataset.at==='side'?lost.card.offsetLeft:W,side=q.x+16+w>edge-8?-1:1,x=side>0?q.x+14:q.x-14-w,y=q.y
+  if(named.some(o=>o.tag&&x<o.tag[0]+o.tag[2]+4&&x+w+4>o.tag[0]&&Math.abs(y-o.tag[1])<23))continue
+  q.tag=[x,y,w];c.globalAlpha=alpha*.92;c.fillStyle='#1a0a07e6';c.beginPath();c.roundRect(x,y-10.5,w,21,10);c.fill();c.fillStyle='#ffd9cc';c.textAlign='left';c.fillText(s,x+7,y+.5)
+ }
+ c.restore()
+}
+function lostPinAt(x,y){const m=wide?12:17;let best=-1,far=m;if(progress<.2&&!voice.on)for(const q of lost.pins){const d=Math.hypot(x-q.x,y-q.y);if(d<far){far=d;best=q.i}}return best}
+// A place opens the film at its own extinction.
+function lostOpen(i){tip.hidden=true;lost.hot=-1;storyOpen(lost.film);storyTo(Math.max(0,storyLost.caps[i+1][0]-.3))}
 // ---- the film ----
 // Full HD everywhere, except on small phones and where the visitor saves data.
 const storyFile=f=>f.file+(Math.min(screen.width,screen.height)<500||navigator.connection?.saveData?'-720.mp4':'.mp4')
@@ -7288,9 +7372,10 @@ function storyOpen(n=0){
  window.scrollTo({top:0,behavior:'instant'});snapStage=0;snapTarget=-1
  showFind(story.film.find,true);storyTo(0);story.q('[data-a=play]').focus({preventScroll:true})
 }
+const storyView=()=>{latGoal=35;lonGoal=46}
 function storyClose(){
  if(!story.on)return;story.on=false;story.v.pause();story.el.hidden=true;document.body.classList.remove('storying');story.outside.forEach(n=>{n.inert=false})
- showFind(story.film.find,true);[storyCard,...storyMore][storyFilms.indexOf(story.film)]?.focus({preventScroll:true});request()
+ showFind(story.film.find,true);storyView();[storyCard,...storyMore][storyFilms.indexOf(story.film)]?.focus({preventScroll:true});request()
 }
 function storyTo(t){story.q('.sEnd').hidden=true;story.el.classList.remove('ended');story.v.currentTime=t;story.v.play().catch(()=>{});storyLine()}
 function storyToggle(){if(!story.q('.sEnd').hidden)return storyTo(0);story.v.paused?story.v.play().catch(()=>{}):story.v.pause()}
