@@ -24,8 +24,30 @@ const filmPlans=[
  ['strata-folded','地層怎麼變彎','擠壓、抬升、侵蝕'],
  ['sea-falls','海面下降','海底變成陸地'],
  ['sea-rises','海面上升','高地變成島'],
- ['continents','大陸怎麼移動','從今天回到兩億五千萬年前']
-].map(([id,name,where])=>({id,name,where,plan:true,by:id==='continents'?'MCurator；古地理資料 PALEOMAP，C. R. Scotese':'MCurator',page:'',film:'/welcome/assets/tour/'+id+'.mp4',still:'stock/'+id+'.jpg',lic:id==='continents'?'示意動畫；資料 CC BY 4.0':'示意動畫'}))
+ ['continents','大陸怎麼移動','從今天回到兩億五千萬年前'],
+ // how-*: the 21 teaching animations of docs/stock-animations (the prefix keeps them apart from the tour films); the number is the length, so a part without words shows the whole process
+ ['how-cast','貝殼怎麼留下印模與鑄型','貝殼溶掉，礦物填進空洞',17],
+ ['how-concretion','結核怎麼形成','礦物把遺骸包成一顆硬球',19],
+ ['how-amber','琥珀怎麼形成','樹脂包住螞蟻，再變成琥珀',20],
+ ['how-wood','矽化木怎麼形成','火山灰掩埋，礦物填進樹幹',18],
+ ['how-bone','骨頭怎麼變成化石','放大看，礦物填滿孔洞',16],
+ ['how-leaf','葉子怎麼變成碳化薄膜','壓扁、變黑，留在岩板上',17],
+ ['how-tracks','足跡怎麼變成化石','走過軟泥，掩埋後再露出',18],
+ ['how-fault-normal','正斷層','地殼拉開，岩塊往下滑',10],
+ ['how-fault-reverse','逆斷層','地殼擠壓，岩塊往上推',10],
+ ['how-fault-strike','平移斷層','兩側水平錯開，這是左移',10],
+ ['how-unconformity','不整合','傾斜、削平，再堆上新地層',16],
+ ['how-rift','大陸怎麼裂開成海洋','從裂谷到新的海底',18],
+ ['how-subduction','隱沒帶與火山','板塊下沉，岩漿上升',16],
+ ['how-collision','海底化石怎麼到山頂','兩塊大陸碰撞，抬高成山',18],
+ ['how-volcano','火山與破火山口','層層堆高，噴發後塌陷',18],
+ ['how-glacier','冰川怎麼刻出 U 形谷','河谷被冰挖寬、挖深',18],
+ ['how-canyon','河流怎麼切出峽谷','硬岩成陡壁，軟岩成緩坡',15],
+ ['how-meander','曲流與牛軛湖','河彎變大，最後被截斷',18],
+ ['how-karst','石灰岩洞與落水洞','溶蝕、鐘乳石、塌陷',19],
+ ['how-arch','海蝕拱門與海蝕柱','海浪穿洞，拱頂塌落',17],
+ ['how-atoll','環礁怎麼形成','火山島下沉，珊瑚往上長',16]
+].map(([id,name,where,secs])=>({id,name,where,secs,plan:true,by:id==='continents'?'MCurator；古地理資料 PALEOMAP，C. R. Scotese':'MCurator',page:'',film:'/welcome/assets/tour/'+id+'.mp4',still:'stock/'+id+'.jpg',lic:id==='continents'?'示意動畫；資料 CC BY 4.0':'示意動畫'}))
 filmStock.push(...filmPlans)
 // Where a scene shows the animals of one part of the world, it may not stand for another part.
 const filmEraAt={'era-miocene':'非洲的動物','era-cretaceous-late':'北美洲的動物',spinosaurus:'北非，頭冠不是埃及棘龍確定的樣貌'}
@@ -39,7 +61,7 @@ function filmPic(f,pic){
  const k=pic?.k,no=why=>({kind:'none',why,name:why})
  if(k==='title')return {kind:'title',name:'文字'}
  if(k==='era'){const e=filmEras().find(e=>e.id===pic.id);return e?{kind:'video',film:e.film,still:e.still,name:e.name,label:'情境復原，不是實景',era:true}:no('沒有這個年代場景')}
- if(k==='stock'){const s=filmStock.find(s=>s.id===pic.id);return s?{kind:'video',film:s.film,still:s.still,name:s.name,label:s.ai?'情境示意，不是實景':s.plan?'示意動畫，不是實景':s.name+'，'+s.where,credit:{from:s.plan?'plan':/archive/.test(s.page)?'archive':'commons',name:s.name,by:s.by,lic:s.lic,licUrl:'',page:s.page}}:no('沒有這段影片')}
+ if(k==='stock'){const s=filmStock.find(s=>s.id===pic.id);return s?{kind:'video',film:s.film,still:s.still,hold:!!s.secs,name:s.name,label:s.ai?'情境示意，不是實景':s.plan?'示意動畫，不是實景':s.name+'，'+s.where,credit:{from:s.plan?'plan':/archive/.test(s.page)?'archive':'commons',name:s.name,by:s.by,lic:s.lic,licUrl:'',page:s.page}}:no('沒有這段影片')}
  if(k==='file'){const m=(f.files||[]).find(m=>m.id===pic.id);if(!m)return no('這個檔案已經移除');if(!filmFree(m.credit))return no('授權不允許剪進影片');return {kind:m.film?'video':'image',film:m.film,still:m.still,name:m.name,credit:m.credit}}
  const it=itemOf(pic?.id);if(!it||it.type)return no('這件標本已經移除');if(!filmFree(it.credit))return no('授權不允許剪進影片')
  const own={it,still:it.still,name:it.name,credit:it.credit}
@@ -51,7 +73,7 @@ function filmPic(f,pic){
 }
 // ---- time
 const filmRead=t=>{const c=(t.match(/[\u3040-\u30ff\u3400-\u9fff]/g)||[]).length,w=(t.replace(/[\u3040-\u30ff\u3400-\u9fff]/g,' ').match(/[A-Za-z0-9À-ÿ'’-]+/g)||[]).length;return c/4.6+w/2.5+(t.match(/[。！？.!?]/g)||[]).length*.25}
-const partSecs=p=>p.secs>0?Math.max(p.secs,p.voice?p.voice.secs+.3:0):p.voice?.file?p.voice.secs+.7:p.text.trim()?Math.max(3,filmRead(p.text)+.8):p.pic.k==='title'?filmTitleSecs:4
+const partSecs=p=>p.secs>0?Math.max(p.secs,p.voice?p.voice.secs+.3:0):p.voice?.file?p.voice.secs+.7:p.text.trim()?Math.max(3,filmRead(p.text)+.8):p.pic.k==='title'?filmTitleSecs:p.pic.k==='stock'&&filmStock.find(s=>s.id===p.pic.id)?.secs||4
 function filmTimes(f){let t=0;const at=f.parts.map(p=>{const a=t;t+=partSecs(p);return [a,t]}),lines=f.cred?filmCredits(f):[];const end=lines.length?Math.max(4,2.5+lines.length*1.1):0;return {at,body:t,total:t+end,lines}}
 // Subtitles: short lines cut at the punctuation, each shown for its share of the voice.
 function filmCues(p,secs){
@@ -119,11 +141,11 @@ function filmPlayer(canvas,film,{tick=()=>{},ended=()=>{},out=null}={}){
  const c=canvas.getContext('2d',{alpha:false}),off=document.createElement('canvas'),P={t:0,on:false,busy:false,canvas,film,dead:false},clips=new Map(),pics=new Map();let base=0,t0=0,T=filmTimes(film),raf=0,sounds=[],run=0,musicGain=null,master=null
  const need=()=>{if(!P.dead)P.dirty=true}
  const pic=u=>{if(!u)return null;let r=pics.get(u);if(!r){r={im:new Image(),w:0,h:0,ok:false};r.wait=new Promise(d=>{r.im.onload=()=>{r.ok=true;r.w=r.im.naturalWidth;r.h=r.im.naturalHeight;need();d()};r.im.onerror=()=>{r.bad=true;need();d()}});if(/^https?:/.test(u)&&!u.startsWith(location.origin))r.im.crossOrigin='anonymous';r.im.src=src(u);pics.set(u,r)}return r}
- const clip=p=>{const s=filmPic(P.film,p.pic);if(s.kind!=='video')return null;const key=p.id+'|'+s.film;let r=clips.get(key);if(!r){const v=document.createElement('video');v.muted=v.defaultMuted=true;v.playsInline=true;v.preload='auto';v.disableRemotePlayback=true;r={v,p,ok:false};r.wait=new Promise(d=>{v.onloadeddata=()=>{r.ok=true;need();d()};v.onerror=()=>{r.bad=true;need();d()}});v.onseeked=need;v.src=src(s.film);clips.set(key,r)}r.p=p;r.key=key;return r}
+ const clip=p=>{const s=filmPic(P.film,p.pic);if(s.kind!=='video')return null;const key=p.id+'|'+s.film;let r=clips.get(key);if(!r){const v=document.createElement('video');v.muted=v.defaultMuted=true;v.playsInline=true;v.preload='auto';v.disableRemotePlayback=true;r={v,p,ok:false};r.wait=new Promise(d=>{v.onloadeddata=()=>{r.ok=true;need();d()};v.onerror=()=>{r.bad=true;need();d()}});v.onseeked=need;v.src=src(s.film);clips.set(key,r)}r.p=p;r.key=key;r.hold=s.hold;return r}
  const drop=r=>{r.v.pause();r.v.removeAttribute('src');r.v.load();clips.delete(r.key)}
  const near=i=>{const keep=new Set();for(const j of [i-1,i,i+1]){const p=P.film.parts[j];if(!p)continue;const r=clip(p);if(r)keep.add(r.key);const s=filmPic(P.film,p.pic);if(s.still)pic(s.still)}for(const r of [...clips.values()])if(!keep.has(r.key))drop(r)}
  const at=t=>{const a=T.at;let i=a.findIndex(x=>t<x[1]);return i<0?a.length:i}
- function place(r,local,len,live){const v=r.v;if(!r.ok||!v.duration)return;const from=Math.min(r.p.from||0,Math.max(0,v.duration-.3)),have=v.duration-from,rate=r.p.hear?1:Math.min(1,Math.max(.65,have/len)),want=from+(local*rate)%Math.max(.2,have-.04)
+ function place(r,local,len,live){const v=r.v;if(!r.ok||!v.duration)return;const from=Math.min(r.p.from||0,Math.max(0,v.duration-.3)),have=v.duration-from,rate=r.p.hear?1:Math.min(1,Math.max(.65,have/len)),span=Math.max(.2,have-.04),want=from+(r.hold?Math.min(local*rate,span):(local*rate)%span);if(r.hold&&local*rate>=span)live=false // a process stops at its result instead of starting over
   if(live){v.playbackRate=rate;if(v.ended||Math.abs(v.currentTime-want)>.4&&!v.seeking)v.currentTime=want;if(v.paused)v.play().catch(()=>{})}else{if(!v.paused)v.pause();if(!v.seeking&&Math.abs(v.currentTime-want)>.045)v.currentTime=want}}
  function part(x,i,local,W,H,u){const p=P.film.parts[i],len=T.at[i][1]-T.at[i][0],k=Math.min(1,Math.max(0,local/len)),s=filmPic(P.film,p.pic),still=s.still?pic(s.still):null,im=still?.ok?still:null,move=calm&&!out?'still':p.move
   if(s.kind==='title')filmTitle(x,W,H,u,p.head||P.film.title,k,len)
