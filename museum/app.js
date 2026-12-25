@@ -7,7 +7,7 @@ const me=()=>state.role==='owner'?'示範收藏家':'示範研究者'
 const kinds=['化石','礦物','植物','動物','昆蟲','海洋生物','微生物','醫學','其他'],kindOf={Paleontology:'化石',Dinosaurs:'化石',Entomology:'昆蟲',Zoology:'動物',Mineralogy:'礦物','Marine biology':'海洋生物',Botany:'植物',Microbiology:'微生物',Virology:'微生物'}
 const tint={化石:'#e8c987',礦物:'#c3b8f2',植物:'#8fdc8c',動物:'#ffb06b',昆蟲:'#ffd766',海洋生物:'#7cc8ff',微生物:'#ff9db4',醫學:'#ff9d9d',其他:'#cfe3da'}
 const editable=[['sci','學名'],['place','產地'],['age','年代或日期'],['size','尺寸'],['story','說明']]
-const pickPic=i=>'/welcome/assets/picks/p'+String(i).padStart(3,'0')+(i<154?'.jpg':'.webp')
+const pickPic=i=>'/welcome/assets/picks/p'+String(i).padStart(3,'0')+(i<154||i>=499?'.jpg':'.webp')
 // ---- moving between rooms
 // A tap that comes before the page is ready is kept and followed as soon as it is.
 let started=false,wanted=''

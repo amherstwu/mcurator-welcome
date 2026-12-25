@@ -15,6 +15,18 @@ const filmStock=[
  ['horseshoe-shore','美洲鱟上岸','美國火島國家海岸','美國國家公園管理局','https://archive.org/details/nps-video-fiis-horseshoe-crabs-and-citizen-science-on-fire-island-82488a'],
  ['horseshoe-turn','扶正翻倒的鱟','美國','美國魚類及野生動物管理局','https://commons.wikimedia.org/wiki/File:Flipping_Horseshoe_Crabs_(43194752962).webm']
 ].map(([id,name,where,by,page])=>({id,name,where,by,page,film:'/welcome/assets/tour/'+id+'.mp4',still:'stock/'+id+'.jpg',lic:/turn/.test(id)?'公有領域（Commons）；CC BY 2.0（archive.org）':'公有領域'}))
+// Animations MCurator made (tools/stock-films). They explain a process; they show no real place, and every film says so.
+const filmPlans=[
+ ['fossil-whole','化石怎麼形成','從沉到海底到露出地面'],
+ ['fossil-burial','生物怎麼被泥沙埋住','化石形成的前半段'],
+ ['fossil-exposed','化石怎麼露出地面','海底升起，再被侵蝕'],
+ ['strata-laid','地層怎麼堆積','泥沙一層層蓋上去'],
+ ['strata-folded','地層怎麼變彎','擠壓、抬升、侵蝕'],
+ ['sea-falls','海面下降','海底變成陸地'],
+ ['sea-rises','海面上升','高地變成島'],
+ ['continents','大陸怎麼移動','從今天回到兩億五千萬年前']
+].map(([id,name,where])=>({id,name,where,plan:true,by:id==='continents'?'MCurator；古地理資料 PALEOMAP，C. R. Scotese':'MCurator',page:'',film:'/welcome/assets/tour/'+id+'.mp4',still:'stock/'+id+'.jpg',lic:id==='continents'?'示意動畫；資料 CC BY 4.0':'示意動畫'}))
+filmStock.push(...filmPlans)
 // Where a scene shows the animals of one part of the world, it may not stand for another part.
 const filmEraAt={'era-miocene':'非洲的動物','era-cretaceous-late':'北美洲的動物',spinosaurus:'北非，頭冠不是埃及棘龍確定的樣貌'}
 const filmEras=()=>[...eraAll().map(e=>({id:e.file,name:e.name,note:e.note,t:e.t,film:eraPath+e.file+'.mp4',still:eraPath+e.file+'.jpg'})),{id:'spinosaurus',name:riverEra.name,note:riverEra.note,t:95,film:riverEra.at+'spinosaurus.mp4',still:riverEra.at+'spinosaurus.jpg'}].sort((a,b)=>a.t-b.t)
@@ -27,7 +39,7 @@ function filmPic(f,pic){
  const k=pic?.k,no=why=>({kind:'none',why,name:why})
  if(k==='title')return {kind:'title',name:'文字'}
  if(k==='era'){const e=filmEras().find(e=>e.id===pic.id);return e?{kind:'video',film:e.film,still:e.still,name:e.name,label:'情境復原，不是實景',era:true}:no('沒有這個年代場景')}
- if(k==='stock'){const s=filmStock.find(s=>s.id===pic.id);return s?{kind:'video',film:s.film,still:s.still,name:s.name,label:s.name+'，'+s.where,credit:{from:/archive/.test(s.page)?'archive':'commons',name:s.name,by:s.by,lic:s.lic,licUrl:'',page:s.page}}:no('沒有這段影片')}
+ if(k==='stock'){const s=filmStock.find(s=>s.id===pic.id);return s?{kind:'video',film:s.film,still:s.still,name:s.name,label:s.plan?'示意動畫，不是實景':s.name+'，'+s.where,credit:{from:s.plan?'plan':/archive/.test(s.page)?'archive':'commons',name:s.name,by:s.by,lic:s.lic,licUrl:'',page:s.page}}:no('沒有這段影片')}
  if(k==='file'){const m=(f.files||[]).find(m=>m.id===pic.id);if(!m)return no('這個檔案已經移除');if(!filmFree(m.credit))return no('授權不允許剪進影片');return {kind:m.film?'video':'image',film:m.film,still:m.still,name:m.name,credit:m.credit}}
  const it=itemOf(pic?.id);if(!it||it.type)return no('這件標本已經移除');if(!filmFree(it.credit))return no('授權不允許剪進影片')
  const own={it,still:it.still,name:it.name,credit:it.credit}
@@ -59,7 +71,7 @@ function filmSources(f){
 }
 const filmFrom=c=>mediaFrom[c.from]||(c.from==='inat'?'iNaturalist':'')
 function filmCredits(f){const {list,era,wild}=filmSources(f),out=list.map(c=>[c.name,c.by+'　'+c.lic+(filmFrom(c)?'　'+filmFrom(c):'')]);if(era)out.push(['年代場景','MCurator 情境復原，不是實景']);if(wild.length)out.push(['AI 展示模型',wild.slice(0,4).join('、')+(wild.length>4?'等':'')]);if(f.music)out.push(['配樂',f.music.name?'《'+f.music.name+'》':'自備音檔']);return out}
-const filmCreditText=f=>{const {list,era,wild}=filmSources(f);return [...list.map(c=>'《'+c.name+'》，'+c.by+'，'+c.lic+(/^http/.test(c.licUrl||'')?'（'+c.licUrl+'）':'')+'，'+filmFrom(c)+'，'+c.page),era?'年代場景：MCurator 情境復原影像，不是實景。':'',wild.length?'AI 展示模型：'+wild.join('、')+'。':'',f.music?'配樂：'+(f.music.name?'《'+f.music.name+'》':'自備音檔')+'。':''].filter(Boolean).join('\n')}
+const filmCreditText=f=>{const {list,era,wild}=filmSources(f);return [...list.map(c=>'《'+c.name+'》，'+c.by+'，'+c.lic+(/^http/.test(c.licUrl||'')?'（'+c.licUrl+'）':'')+(filmFrom(c)?'，'+filmFrom(c):'')+(c.page?'，'+c.page:'')),era?'年代場景：MCurator 情境復原影像，不是實景。':'',wild.length?'AI 展示模型：'+wild.join('、')+'。':'',f.music?'配樂：'+(f.music.name?'《'+f.music.name+'》':'自備音檔')+'。':''].filter(Boolean).join('\n')}
 const filmShareAlike=f=>filmSources(f).list.some(c=>/SA/i.test(c.lic))
 const filmHidden=f=>[...new Set(f.parts.map(p=>filmPic(f,p.pic).it).filter(i=>i&&!i.open).map(i=>i.name))]
 // ---- drawing. Everything is measured in u, a hundredth of the short side, so every shape and size of film looks alike.
