@@ -1975,7 +1975,7 @@ body.touring #rewind .head{opacity:0}
 
 <section id="rewind" class="band" aria-labelledby="rewindTitle">
  <div class="head rise"><p class="kicker">時光回溯 · Deep time</p><h2 id="rewindTitle">回到每件標本的年代</h2>
- <p class="lead">拖動畫面或時間軸，穿過 38 個地質年代，看標本的產地當時漂在哪裡。</p></div>
+ <p class="lead">拖動畫面或時間軸，穿過 39 個地質年代，看標本的產地當時漂在哪裡。</p></div>
  <div class="dt rise">
   <div class="dtRead"><p class="dtAge"><small>距今約</small><b id="mya">今天</b><small>百萬年</small></p><h3 id="eraName"></h3><p id="eraNote"></p></div>
   <div class="dtGlobe"><canvas id="deepGlobe" tabindex="0" role="img" aria-label="古地球，可用方向鍵或拖曳旋轉"></canvas><b id="deepThen"></b><span id="deepNow"></span><small id="deepClimate"></small></div>
@@ -5153,27 +5153,34 @@ function tiltCards(){
 
 function rewindGlobe(){$('rewindGlobe').onclick=()=>{stopPlay();stopTour();jump(0);setEraGoal(deepT)}}
 
-// Deep time (時光回溯): a tunnel of 39 scenes and five extinctions, a palaeo-globe that shows where the rock lay,
+// Deep time (時光回溯): a tunnel of 40 scenes and five extinctions, a palaeo-globe that shows where the rock lay,
 // the passport of the age, and a time line with temperature and the five mass extinctions.
 //  * Everything follows one number, deepT, in millions of years. x = sqrt(age) spreads out recent time.
 //  * Ages are approximate public values; 0 means living or recent.
 //  * Relief, palaeo-positions and temperature come from the same open data as the main globe (paleo.js).
-const periods=[[0,2.58,'第四紀','人類出現，冰期反覆。','#3a4a46'],[2.58,23.04,'新近紀','現代海洋與草原成形。','#3d4636'],[23.04,66,'古近紀','恐龍滅絕後，哺乳類興起。','#4a3f33'],[66,143.1,'白堊紀','開花植物出現，有羽恐龍繁盛。','#4d3a2c'],[143.1,201.4,'侏羅紀','巨型恐龍與早期鳥類。','#3d3a2c'],[201.4,251.9,'三疊紀','大滅絕後，恐龍登場。','#4a332c'],[251.9,298.9,'二疊紀','盤古大陸成形。','#4a2e2a'],[298.9,358.9,'石炭紀','巨木森林與古代鯊魚。','#2e3a2c'],[358.9,419.6,'泥盆紀','魚類時代，甲冑魚稱霸。','#2c3640'],[419.6,443.1,'志留紀','維管束植物在濕地擴散。','#2c3a40'],[443.1,486.9,'奧陶紀','三葉蟲與海百合遍布淺海。','#2e3340'],[486.9,538.8,'寒武紀','動物門類大爆發。','#33304a']]
-// The five mass extinctions, newest first: [age, name, caption, scene file, % of species lost, why, who was lost, who came through, second scene and its caption].
+const periods=[[0,2.58,'第四紀','人類出現，冰期反覆。','#3a4a46'],[2.58,23.04,'新近紀','現代海洋與草原成形。','#3d4636'],[23.04,66,'古近紀','恐龍滅絕後，哺乳類興起。','#4a3f33'],[66,143.1,'白堊紀','開花植物出現，有羽恐龍繁盛。','#4d3a2c'],[143.1,201.4,'侏羅紀','巨型恐龍與早期鳥類。','#3d3a2c'],[201.4,251.9,'三疊紀','大滅絕後，恐龍登場。','#4a332c'],[251.9,298.9,'二疊紀','盤古大陸成形。','#4a2e2a'],[298.9,358.9,'石炭紀','巨木森林與古代鯊魚。','#2e3a2c'],[358.9,419.6,'泥盆紀','魚類時代，甲冑魚稱霸。','#2c3640'],[419.6,443.1,'志留紀','維管束植物在濕地擴散。','#2c3a40'],[443.1,486.9,'奧陶紀','三葉蟲與海百合遍布淺海。','#2e3340'],[486.9,538.8,'寒武紀','動物門類大爆發。','#33304a'],[538.8,560,'埃迪卡拉紀','柔軟的早期生物鋪滿海底。','#2c4244']]
+// The five mass extinctions, newest first: [age, name, caption, scene file, % of species lost, why, who was lost, who came through, more scenes of it as [file, caption]].
 // Losses are the estimates in Barnosky et al. (2011), Nature 471:51-57.
 const extinctions=[
- [66,'白堊紀末','小行星撞上地球的那一刻','end-cretaceous',76,'直徑約 10 到 15 公里的小行星撞上今天的墨西哥猶加敦半島。塵埃遮住陽光，模型估計光合作用停擺將近兩年。','非鳥類恐龍、翼龍、滄龍、菊石','鳥類、小型哺乳類、鱷類與龜類','end-cretaceous-2','撞擊之後，塵埃遮蔽陽光的寒冬'],
+ [66,'白堊紀末','小行星撞上地球的那一刻','end-cretaceous',76,'直徑約 10 到 15 公里的小行星撞上今天的墨西哥猶加敦半島。塵埃遮住陽光，模型估計光合作用停擺將近兩年。','非鳥類恐龍、翼龍、滄龍、菊石','鳥類、小型哺乳類、鱷類與龜類',[['end-cretaceous-2','撞擊之後，塵埃遮蔽陽光的寒冬'],['end-cretaceous-3','三角龍在沒有食物的寒冬裡倒下'],['end-cretaceous-4','最後的菊石沉入黑暗']]],
  [201.4,'三疊紀末','乾裂的河床，植龍倒在水窪旁','end-triassic',80,'盤古大陸開始裂解，中大西洋火山群大量噴發，二氧化碳讓氣候升溫、海水變質。','植龍、堅蜥、牙形石動物，珊瑚大減','恐龍、翼龍、小型鱷形類與哺乳類'],
- [251.9,'二疊紀末','枯死的森林與最後的水窪','end-permian',96,'西伯利亞火山大規模噴發，氣候急遽升溫，海洋酸化又缺氧。這是五次裡最嚴重的一次。','三葉蟲全部消失，陸上脊椎動物大減','水龍獸等少數獸孔類，以及恐龍的遠祖'],
+ [251.9,'二疊紀末','枯死的森林與最後的水窪','end-permian',96,'西伯利亞火山大規模噴發，氣候急遽升溫，海洋酸化又缺氧。這是五次裡最嚴重的一次。','三葉蟲全部消失，陸上脊椎動物大減','水龍獸等少數獸孔類，以及恐龍的遠祖',[['end-permian-2','最後的三葉蟲停在海底，再也沒有動']]],
  [372,'泥盆紀晚期','缺氧海底，礁體成片死去','end-devonian',75,'海洋大範圍缺氧，危機分成好幾波，一直延續到約 3.59 億年前。陸生植物擴張帶來的養分與火山活動都是可能原因，至今沒有定論。','珊瑚與層孔蟲礁、許多三葉蟲；盾皮魚在最後一波消失','鯊魚、硬骨魚，以及四足動物的祖先'],
- [445,'奧陶紀末','冰期來臨，淺海露出海面','end-ordovician',86,'南方大陸的冰川擴張，海平面下降，淺海棲地消失。後續的海水缺氧可能又帶來第二波。','許多三葉蟲、腕足類、筆石與珊瑚','倖存的類群在志留紀重新擴散']]
-const oldest=538.8,toX=a=>Math.sqrt(a/oldest),fromX=x=>oldest*x*x
+ [445,'奧陶紀末','冰期來臨，淺海露出海面','end-ordovician',86,'南方大陸的冰川擴張，海平面下降，淺海棲地消失。後續的海水缺氧可能又帶來第二波。','許多三葉蟲、腕足類、筆石與珊瑚','倖存的類群在志留紀重新擴散',[['end-ordovician-2','海水退去，露出成片死去的三葉蟲']]]]
+const oldest=560,toX=a=>Math.sqrt(a/oldest),fromX=x=>oldest*x*x
 let deepT=0,playing=0,focusFor=-2,deepFor='',deepPick=null,deepItem=null,deepMove=null,deepGlobe=null,deepBusy=false,deepSeen=false,deepWas=0
 let tunnelAt=0,tunnelTo=0,tunnelLean=0,tunnelLeanTo=0
 // The scenes, oldest first: every epoch, with the extinctions cut in at their own moment. Each needs
 // assets/era/<file>.mp4 and its first frame as <file>.jpg. a..b is the span in millions of years, ev the extinction.
+// More films of an epoch, played after its first: [file, caption]. Without a caption the first one stays.
+const filmMore={'era-cretaceous-late':[['era-cretaceous-late-2']],
+ 'era-triassic-early':[['era-triassic-early-2','大滅絕之後，菊石重新布滿海洋']],
+ 'era-triassic-late':[['era-triassic-late-2','約 2.33 億年前的多雨時期，恐龍開始擴散']],
+ 'era-cretaceous-late-sea':[['era-cretaceous-late-sea-2','和車輪一樣大的巨型菊石']]}
 const deepFrames=(()=>{
- const span=.003;let list=eraFrames.map((f,k)=>({a:f[0],b:eraFrames[k+1]?.[0]??0,name:f[1],note:f[2],file:f[3],from:f[0]}))
+ const span=.003;let list=eraFrames.map((f,k)=>({a:f[0],b:eraFrames[k+1]?.[0]??0,name:f[1],note:f[2],file:f[3],from:f[0],more:filmMore[f[3]]}))
+ // The one scene before the Cambrian; the main globe's own era list starts at the Cambrian.
+ list.unshift({a:oldest,b:538.8,name:'埃迪卡拉紀晚期',note:'狄更遜蟲的海底花園；約 5.5 億年前，大多消失',file:'era-ediacaran',from:oldest})
  extinctions.forEach((e,ev)=>{
   const hi=fromX(toX(e[0])+span),lo=fromX(toX(e[0])-span)
   // An epoch is one scene, so its film never plays twice: when an extinction falls inside it (the Late Devonian),
@@ -5184,13 +5191,11 @@ const deepFrames=(()=>{
    if(p.a>hi){if(p.b<lo)end=p.b;return[{...p,b:hi}]}
    return p.b<lo?[{...p,a:lo}]:[]
   })
-  list.push({a:hi,b:end,name:e[1]+'大滅絕',note:e[2],file:e[3],next:e[8],nextNote:e[9],ev})
+  list.push({a:hi,b:end,name:e[1]+'大滅絕',note:e[2],file:e[3],more:e[8],ev})
  })
  return list.sort((p,q)=>q.a-p.a)
 })()
 const deepAt=t=>{let k=0;for(let i=1;i<deepFrames.length;i++)if(deepFrames[i].a>=t-1e-6)k=i;return k}
-// A second film of the same scene, played after the first.
-const filmNext={'era-cretaceous-late':'era-cretaceous-late-2'}
 const eraStill=k=>eraSrc(deepFrames[k].file)
 function stillInto(img,k){if(lateDone){img.removeAttribute('data-late');img.src=eraStill(k)}else img.dataset.late=eraStill(k)}
 let filmsOn=[]
@@ -5205,8 +5210,8 @@ function rewindSetup(){
  Array.from($('eraPins').children).forEach(b=>b.onclick=()=>{const k=+b.dataset.k;deepGo(ages[k],'c'+k)})
  $('timeScrub').oninput=e=>{stopPlay();deepPick=null;setDeep(fromX(+e.target.value/1000))}
  $('rewindPlay').onclick=()=>{if(playing){stopPlay();return}
-  deepPick=null;if(calm){setDeep(deepT>=538?0:oldest);stopPlay();return}
-  if(deepT>=538)setDeep(0)
+  deepPick=null;if(calm){setDeep(deepT>=oldest-.8?0:oldest);stopPlay();return}
+  if(deepT>=oldest-.8)setDeep(0)
   playing=1;deepMove={play:true,k:deepAt(deepT)};playDial();deepWake()}
  if(realDom)deepSetup()
  setDeep(0)
@@ -5214,7 +5219,7 @@ function rewindSetup(){
 function stopPlay(){playing=0;deepMove=null;playDial()}
 // The rewind button is an ammonite: the coil fills inwards as the trip goes back, the outer ring follows the film on screen.
 function playDial(){
- const n=deepFrames.length,k=deepAt(deepT),film=playing&&filmsOn[n-1-k]?filmsOn[n-1-k].part():0,end=deepT>=538
+ const n=deepFrames.length,k=deepAt(deepT),film=playing&&filmsOn[n-1-k]?filmsOn[n-1-k].part():0,end=deepT>=oldest-.8
  $('rewindPlay').classList.toggle('on',!!playing)
  $('dialTrip').style.strokeDashoffset=(1-(end&&!playing?1:(n-1-k+film)/n)).toFixed(4)
  $('dialFilm').style.strokeDashoffset=(1-film).toFixed(4)
@@ -5394,10 +5399,11 @@ function deepFrame(now){
 }
 // A film plays only while its scene is in front. At the end it fades back to the first frame, so the loop has no jump.
 function filmSetup(v){
- const b=v.parentNode,k=+b.dataset.k,f=deepFrames[k],i=deepFrames.length-1-k,need=f.ev!==undefined&&!f.next?2:1
+ const b=v.parentNode,k=+b.dataset.k,f=deepFrames[k],i=deepFrames.length-1-k,need=f.ev!==undefined&&!f.more?2:1
  // A lone extinction film runs twice, to leave time to read the explanation.
  let on=false,part=0,plays=0,done=false,idle=0,stall=0,last=-1,blocked=false
- const list=[f.file,f.next||filmNext[f.file]].filter(Boolean),still=p=>{if(f.next&&b.firstChild.getAttribute('src'))b.firstChild.src=eraSrc(list[p])}
+ const list=[f.file,...(f.more||[]).map(m=>m[0])],still=p=>{if(list[1]&&b.firstChild.getAttribute('src'))b.firstChild.src=eraSrc(list[p])}
+ const nextPart=()=>(part+1)%list.length,noteOf=p=>p&&f.more[p-1][1]||f.note
  const fetchPart=()=>{v.preload='auto';v.src='welcome/assets/era/'+list[part]+'.mp4'}
  const show=s=>v.classList.toggle('on',s)
  const play=()=>v.play().catch(e=>{if(e.name==='NotAllowedError')blocked=true})
@@ -5406,14 +5412,15 @@ function filmSetup(v){
  v.addEventListener('playing',()=>{if(on)show(true)})
  // Data still arriving: a slow connection is waited for.
  v.addEventListener('progress',()=>{idle=0})
- v.addEventListener('timeupdate',()=>{if(v.duration-v.currentTime<.7&&!final()&&v.classList.contains('on')){show(false);still(1-part)}})
+ v.addEventListener('timeupdate',()=>{if(v.duration-v.currentTime<.7&&!final()&&v.classList.contains('on')){show(false);still(nextPart())}})
  v.addEventListener('ended',()=>{
   if(final()){done=true;deepWake();return}
   if(part===list.length-1)plays++
-  if(list[1]){part=1-part;fetchPart();if(f.next&&on)deepType('eraSceneNote',part?f.nextNote:f.note)}else v.currentTime=0;if(on)play()})
+  if(list[1]){part=nextPart();fetchPart();if(on)deepType('eraSceneNote',noteOf(part))}else v.currentTime=0;if(on)play()})
  const run=s=>{if(s===on)return;on=s;if(!s){v.pause();return}
   plays=idle=stall=0;done=false
-  if(playing){if(part){part=0;fetchPart();still(0)}else if(v.readyState)v.currentTime=0}
+  // Every visit starts with the first film, so the picture and its caption agree.
+  if(part){part=0;fetchPart();still(0)}else if(playing&&v.readyState)v.currentTime=0
   play()}
  return {run,
   step(){const d=Math.abs(i-tunnelAt)

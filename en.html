@@ -1975,7 +1975,7 @@ body.touring #rewind .head{opacity:0}
 
 <section id="rewind" class="band" aria-labelledby="rewindTitle">
  <div class="head rise"><p class="kicker">Deep time · A journey back</p><h2 id="rewindTitle">Return to each specimen’s own time</h2>
- <p class="lead">Drag the picture or the timeline through 38 geological ages and see where each specimen’s locality lay at the time.</p></div>
+ <p class="lead">Drag the picture or the timeline through 39 geological ages and see where each specimen’s locality lay at the time.</p></div>
  <div class="dt rise">
   <div class="dtRead"><p class="dtAge"><small>About</small><b id="mya">Today</b><small>million years ago</small></p><h3 id="eraName"></h3><p id="eraNote"></p></div>
   <div class="dtGlobe"><canvas id="deepGlobe" tabindex="0" role="img" aria-label="Ancient globe; rotate with the arrow keys or by dragging"></canvas><b id="deepThen"></b><span id="deepNow"></span><small id="deepClimate"></small></div>
@@ -5153,27 +5153,34 @@ function tiltCards(){
 
 function rewindGlobe(){$('rewindGlobe').onclick=()=>{stopPlay();stopTour();jump(0);setEraGoal(deepT)}}
 
-// Deep time (時光回溯): a tunnel of 39 scenes and five extinctions, a palaeo-globe that shows where the rock lay,
+// Deep time (時光回溯): a tunnel of 40 scenes and five extinctions, a palaeo-globe that shows where the rock lay,
 // the passport of the age, and a time line with temperature and the five mass extinctions.
 //  * Everything follows one number, deepT, in millions of years. x = sqrt(age) spreads out recent time.
 //  * Ages are approximate public values; 0 means living or recent.
 //  * Relief, palaeo-positions and temperature come from the same open data as the main globe (paleo.js).
-const periods=[[0,2.58,"Quaternary","Humans appear; ice ages come and go.",'#3a4a46'],[2.58,23.04,"Neogene","Modern oceans and grasslands take shape.",'#3d4636'],[23.04,66,"Paleogene","Mammals rise after the dinosaurs die out.",'#4a3f33'],[66,143.1,"Cretaceous","Flowering plants appear; feathered dinosaurs flourish.",'#4d3a2c'],[143.1,201.4,"Jurassic","Giant dinosaurs and early birds.",'#3d3a2c'],[201.4,251.9,"Triassic","After the mass extinction, dinosaurs arrive.",'#4a332c'],[251.9,298.9,"Permian","Pangaea takes shape.",'#4a2e2a'],[298.9,358.9,"Carboniferous","Forests of giant trees and ancient sharks.",'#2e3a2c'],[358.9,419.6,"Devonian","The age of fishes, ruled by armoured fish.",'#2c3640'],[419.6,443.1,"Silurian","Vascular plants spread across wetlands.",'#2c3a40'],[443.1,486.9,"Ordovician","Trilobites and crinoids fill the shallow seas.",'#2e3340'],[486.9,538.8,"Cambrian","Animal phyla diversify rapidly.",'#33304a']]
-// The five mass extinctions, newest first: [age, name, caption, scene file, % of species lost, why, who was lost, who came through, second scene and its caption].
+const periods=[[0,2.58,"Quaternary","Humans appear; ice ages come and go.",'#3a4a46'],[2.58,23.04,"Neogene","Modern oceans and grasslands take shape.",'#3d4636'],[23.04,66,"Paleogene","Mammals rise after the dinosaurs die out.",'#4a3f33'],[66,143.1,"Cretaceous","Flowering plants appear; feathered dinosaurs flourish.",'#4d3a2c'],[143.1,201.4,"Jurassic","Giant dinosaurs and early birds.",'#3d3a2c'],[201.4,251.9,"Triassic","After the mass extinction, dinosaurs arrive.",'#4a332c'],[251.9,298.9,"Permian","Pangaea takes shape.",'#4a2e2a'],[298.9,358.9,"Carboniferous","Forests of giant trees and ancient sharks.",'#2e3a2c'],[358.9,419.6,"Devonian","The age of fishes, ruled by armoured fish.",'#2c3640'],[419.6,443.1,"Silurian","Vascular plants spread across wetlands.",'#2c3a40'],[443.1,486.9,"Ordovician","Trilobites and crinoids fill the shallow seas.",'#2e3340'],[486.9,538.8,"Cambrian","Animal phyla diversify rapidly.",'#33304a'],[538.8,560,"Ediacaran","Soft-bodied early life carpets the seabed.",'#2c4244']]
+// The five mass extinctions, newest first: [age, name, caption, scene file, % of species lost, why, who was lost, who came through, more scenes of it as [file, caption]].
 // Losses are the estimates in Barnosky et al. (2011), Nature 471:51-57.
 const extinctions=[
- [66,"End-Cretaceous","The moment the asteroid struck the Earth",'end-cretaceous',76,"An asteroid about 10 to 15 km across struck what is now Mexico’s Yucatán Peninsula. Dust blocked the sunlight; models estimate that photosynthesis stopped for almost two years.","Non-avian dinosaurs, pterosaurs, mosasaurs, ammonites","Birds, small mammals, crocodilians and turtles",'end-cretaceous-2',"After the impact: a cold winter as dust blocks the sunlight"],
+ [66,"End-Cretaceous","The moment the asteroid struck the Earth",'end-cretaceous',76,"An asteroid about 10 to 15 km across struck what is now Mexico’s Yucatán Peninsula. Dust blocked the sunlight; models estimate that photosynthesis stopped for almost two years.","Non-avian dinosaurs, pterosaurs, mosasaurs, ammonites","Birds, small mammals, crocodilians and turtles",[['end-cretaceous-2',"After the impact: a cold winter as dust blocks the sunlight"],['end-cretaceous-3',"A Triceratops collapses in a winter without food"],['end-cretaceous-4',"The last ammonites sink into the dark"]]],
  [201.4,"End-Triassic","A cracked riverbed, with phytosaurs fallen beside a pool",'end-triassic',80,"Pangaea began to break up. Huge eruptions in the Central Atlantic Magmatic Province released carbon dioxide that warmed the climate and changed seawater chemistry.","Phytosaurs, aetosaurs and conodonts; corals sharply reduced","Dinosaurs, pterosaurs, small crocodylomorphs and mammals"],
- [251.9,"End-Permian","A dead forest and the last pools",'end-permian',96,"Vast volcanic eruptions in Siberia warmed the climate rapidly, while the oceans acidified and lost oxygen. This was the most severe of the five.","All trilobites; land vertebrates sharply reduced","A few therapsids such as Lystrosaurus, and the distant ancestors of dinosaurs"],
+ [251.9,"End-Permian","A dead forest and the last pools",'end-permian',96,"Vast volcanic eruptions in Siberia warmed the climate rapidly, while the oceans acidified and lost oxygen. This was the most severe of the five.","All trilobites; land vertebrates sharply reduced","A few therapsids such as Lystrosaurus, and the distant ancestors of dinosaurs",[['end-permian-2',"The last trilobites come to rest on the seabed and never move again"]]],
  [372,"Late Devonian","An oxygen-starved seabed, with reefs dying across wide areas",'end-devonian',75,"Oxygen loss spread through the oceans. The crisis came in several pulses, lasting until about 359 million years ago. Nutrients released as land plants spread, and volcanic activity, are both possible causes; there is still no consensus.","Coral and stromatoporoid reefs and many trilobites; placoderms vanished in the last pulse","Sharks, bony fishes and the ancestors of tetrapods"],
- [445,"End-Ordovician","An ice age begins and shallow seabeds are exposed",'end-ordovician',86,"Glaciers spread over the southern continent, sea level fell and shallow-sea habitats vanished. Later oxygen loss in the sea may have brought a second pulse.","Many trilobites, brachiopods, graptolites and corals","Surviving groups spread again in the Silurian"]]
-const oldest=538.8,toX=a=>Math.sqrt(a/oldest),fromX=x=>oldest*x*x
+ [445,"End-Ordovician","An ice age begins and shallow seabeds are exposed",'end-ordovician',86,"Glaciers spread over the southern continent, sea level fell and shallow-sea habitats vanished. Later oxygen loss in the sea may have brought a second pulse.","Many trilobites, brachiopods, graptolites and corals","Surviving groups spread again in the Silurian",[['end-ordovician-2',"The sea draws back and leaves fields of dead trilobites"]]]]
+const oldest=560,toX=a=>Math.sqrt(a/oldest),fromX=x=>oldest*x*x
 let deepT=0,playing=0,focusFor=-2,deepFor='',deepPick=null,deepItem=null,deepMove=null,deepGlobe=null,deepBusy=false,deepSeen=false,deepWas=0
 let tunnelAt=0,tunnelTo=0,tunnelLean=0,tunnelLeanTo=0
 // The scenes, oldest first: every epoch, with the extinctions cut in at their own moment. Each needs
 // assets/era/<file>.mp4 and its first frame as <file>.jpg. a..b is the span in millions of years, ev the extinction.
+// More films of an epoch, played after its first: [file, caption]. Without a caption the first one stays.
+const filmMore={'era-cretaceous-late':[['era-cretaceous-late-2']],
+ 'era-triassic-early':[['era-triassic-early-2',"After the extinction, ammonoids fill the sea again"]],
+ 'era-triassic-late':[['era-triassic-late-2',"A rainy age about 233 million years ago: dinosaurs begin to spread"]],
+ 'era-cretaceous-late-sea':[['era-cretaceous-late-sea-2',"A giant ammonite as wide as a car wheel"]]}
 const deepFrames=(()=>{
- const span=.003;let list=eraFrames.map((f,k)=>({a:f[0],b:eraFrames[k+1]?.[0]??0,name:f[1],note:f[2],file:f[3],from:f[0]}))
+ const span=.003;let list=eraFrames.map((f,k)=>({a:f[0],b:eraFrames[k+1]?.[0]??0,name:f[1],note:f[2],file:f[3],from:f[0],more:filmMore[f[3]]}))
+ // The one scene before the Cambrian; the main globe's own era list starts at the Cambrian.
+ list.unshift({a:oldest,b:538.8,name:"Late Ediacaran",note:"Dickinsonia’s garden on the seabed; most of it vanished about 550 million years ago",file:'era-ediacaran',from:oldest})
  extinctions.forEach((e,ev)=>{
   const hi=fromX(toX(e[0])+span),lo=fromX(toX(e[0])-span)
   // An epoch is one scene, so its film never plays twice: when an extinction falls inside it (the Late Devonian),
@@ -5184,13 +5191,11 @@ const deepFrames=(()=>{
    if(p.a>hi){if(p.b<lo)end=p.b;return[{...p,b:hi}]}
    return p.b<lo?[{...p,a:lo}]:[]
   })
-  list.push({a:hi,b:end,name:e[1]+" mass extinction",note:e[2],file:e[3],next:e[8],nextNote:e[9],ev})
+  list.push({a:hi,b:end,name:e[1]+" mass extinction",note:e[2],file:e[3],more:e[8],ev})
  })
  return list.sort((p,q)=>q.a-p.a)
 })()
 const deepAt=t=>{let k=0;for(let i=1;i<deepFrames.length;i++)if(deepFrames[i].a>=t-1e-6)k=i;return k}
-// A second film of the same scene, played after the first.
-const filmNext={'era-cretaceous-late':'era-cretaceous-late-2'}
 const eraStill=k=>eraSrc(deepFrames[k].file)
 function stillInto(img,k){if(lateDone){img.removeAttribute('data-late');img.src=eraStill(k)}else img.dataset.late=eraStill(k)}
 let filmsOn=[]
@@ -5205,8 +5210,8 @@ function rewindSetup(){
  Array.from($('eraPins').children).forEach(b=>b.onclick=()=>{const k=+b.dataset.k;deepGo(ages[k],'c'+k)})
  $('timeScrub').oninput=e=>{stopPlay();deepPick=null;setDeep(fromX(+e.target.value/1000))}
  $('rewindPlay').onclick=()=>{if(playing){stopPlay();return}
-  deepPick=null;if(calm){setDeep(deepT>=538?0:oldest);stopPlay();return}
-  if(deepT>=538)setDeep(0)
+  deepPick=null;if(calm){setDeep(deepT>=oldest-.8?0:oldest);stopPlay();return}
+  if(deepT>=oldest-.8)setDeep(0)
   playing=1;deepMove={play:true,k:deepAt(deepT)};playDial();deepWake()}
  if(realDom)deepSetup()
  setDeep(0)
@@ -5214,7 +5219,7 @@ function rewindSetup(){
 function stopPlay(){playing=0;deepMove=null;playDial()}
 // The rewind button is an ammonite: the coil fills inwards as the trip goes back, the outer ring follows the film on screen.
 function playDial(){
- const n=deepFrames.length,k=deepAt(deepT),film=playing&&filmsOn[n-1-k]?filmsOn[n-1-k].part():0,end=deepT>=538
+ const n=deepFrames.length,k=deepAt(deepT),film=playing&&filmsOn[n-1-k]?filmsOn[n-1-k].part():0,end=deepT>=oldest-.8
  $('rewindPlay').classList.toggle('on',!!playing)
  $('dialTrip').style.strokeDashoffset=(1-(end&&!playing?1:(n-1-k+film)/n)).toFixed(4)
  $('dialFilm').style.strokeDashoffset=(1-film).toFixed(4)
@@ -5394,10 +5399,11 @@ function deepFrame(now){
 }
 // A film plays only while its scene is in front. At the end it fades back to the first frame, so the loop has no jump.
 function filmSetup(v){
- const b=v.parentNode,k=+b.dataset.k,f=deepFrames[k],i=deepFrames.length-1-k,need=f.ev!==undefined&&!f.next?2:1
+ const b=v.parentNode,k=+b.dataset.k,f=deepFrames[k],i=deepFrames.length-1-k,need=f.ev!==undefined&&!f.more?2:1
  // A lone extinction film runs twice, to leave time to read the explanation.
  let on=false,part=0,plays=0,done=false,idle=0,stall=0,last=-1,blocked=false
- const list=[f.file,f.next||filmNext[f.file]].filter(Boolean),still=p=>{if(f.next&&b.firstChild.getAttribute('src'))b.firstChild.src=eraSrc(list[p])}
+ const list=[f.file,...(f.more||[]).map(m=>m[0])],still=p=>{if(list[1]&&b.firstChild.getAttribute('src'))b.firstChild.src=eraSrc(list[p])}
+ const nextPart=()=>(part+1)%list.length,noteOf=p=>p&&f.more[p-1][1]||f.note
  const fetchPart=()=>{v.preload='auto';v.src='welcome/assets/era/'+list[part]+'.mp4'}
  const show=s=>v.classList.toggle('on',s)
  const play=()=>v.play().catch(e=>{if(e.name==='NotAllowedError')blocked=true})
@@ -5406,14 +5412,15 @@ function filmSetup(v){
  v.addEventListener('playing',()=>{if(on)show(true)})
  // Data still arriving: a slow connection is waited for.
  v.addEventListener('progress',()=>{idle=0})
- v.addEventListener('timeupdate',()=>{if(v.duration-v.currentTime<.7&&!final()&&v.classList.contains('on')){show(false);still(1-part)}})
+ v.addEventListener('timeupdate',()=>{if(v.duration-v.currentTime<.7&&!final()&&v.classList.contains('on')){show(false);still(nextPart())}})
  v.addEventListener('ended',()=>{
   if(final()){done=true;deepWake();return}
   if(part===list.length-1)plays++
-  if(list[1]){part=1-part;fetchPart();if(f.next&&on)deepType('eraSceneNote',part?f.nextNote:f.note)}else v.currentTime=0;if(on)play()})
+  if(list[1]){part=nextPart();fetchPart();if(on)deepType('eraSceneNote',noteOf(part))}else v.currentTime=0;if(on)play()})
  const run=s=>{if(s===on)return;on=s;if(!s){v.pause();return}
   plays=idle=stall=0;done=false
-  if(playing){if(part){part=0;fetchPart();still(0)}else if(v.readyState)v.currentTime=0}
+  // Every visit starts with the first film, so the picture and its caption agree.
+  if(part){part=0;fetchPart();still(0)}else if(playing&&v.readyState)v.currentTime=0
   play()}
  return {run,
   step(){const d=Math.abs(i-tunnelAt)
