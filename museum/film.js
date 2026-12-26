@@ -25,7 +25,7 @@ const filmPlans=[
  ['sea-falls','海面下降','海底變成陸地'],
  ['sea-rises','海面上升','高地變成島'],
  ['continents','大陸怎麼移動','從今天回到兩億五千萬年前'],
- // how-*: the 21 teaching animations of docs/stock-animations (the prefix keeps them apart from the tour films); the number is the length, so a part without words shows the whole process
+ // how-*: the teaching animations of docs/stock-animations (the prefix keeps them apart from the tour films); the number is the length, so a part without words shows the whole process
  ['how-cast','貝殼怎麼留下印模與鑄型','貝殼溶掉，礦物填進空洞',17],
  ['how-concretion','結核怎麼形成','礦物把遺骸包成一顆硬球',19],
  ['how-amber','琥珀怎麼形成','樹脂包住螞蟻，再變成琥珀',20],
@@ -46,7 +46,28 @@ const filmPlans=[
  ['how-meander','曲流與牛軛湖','河彎變大，最後被截斷',18],
  ['how-karst','石灰岩洞與落水洞','溶蝕、鐘乳石、塌陷',19],
  ['how-arch','海蝕拱門與海蝕柱','海浪穿洞，拱頂塌落',17],
- ['how-atoll','環礁怎麼形成','火山島下沉，珊瑚往上長',16]
+ ['how-atoll','環礁怎麼形成','火山島下沉，珊瑚往上長',16],
+ ['how-vein','熱液礦脈：石英與金','熱水沿裂縫上升，長出礦脈',17],
+ ['how-smoker','海底熱泉怎麼堆出礦','黑煙囪與金屬硫化物',17],
+ ['how-porphyry','斑岩銅礦怎麼形成','火山底下的細脈，最後露天開採',18],
+ ['how-supergene','銅礦的次生富集','鐵帽、孔雀石與藍銅礦',17],
+ ['how-placer','砂金怎麼形成','金粒沉在河床的凹處',17],
+ ['how-bif','條帶狀鐵礦怎麼形成','海裡的鐵生鏽，一層層沉下',17],
+ ['how-layered','岩漿分層與鉻鐵礦','重的晶體沉到底部',16],
+ ['how-kimberlite','鑽石怎麼到地面','岩漿從深處快速噴出',17],
+ ['how-pegmatite','偉晶岩與寶石晶洞','最後的岩漿長出大晶體',17],
+ ['how-geode','瑪瑙與紫水晶洞','熔岩氣泡裡長出水晶',18],
+ ['how-laterite','鋁土礦怎麼形成','雨水帶走其他成分，鋁留下',16],
+ ['how-evaporite','鹽礦怎麼形成','海水曬乾，鹽一層層加厚',17],
+ ['how-earth-all','地球形成完整版','從塵埃到板塊，金屬怎麼來、怎麼集中成礦',116],
+ ['how-earth-disk','太陽周圍的塵埃盤','塵埃與石粒聚成一顆顆小天體',12],
+ ['how-earth-grow','岩塊撞出地球','越撞越大，表面熔成岩漿海',14],
+ ['how-earth-core','鐵沉到地心，也帶走金','剖開地球，看金屬下沉成為地核',16],
+ ['how-earth-moon','大碰撞與月球','碎片繞著地球轉，聚成月球',14],
+ ['how-earth-veneer','遲來的隕石帶來新的金','金留在地函，沒有沉進地核',15],
+ ['how-earth-ocean','地殼、海洋與最早的陸地','熔岩冷卻，雲、海和陸地出現',15],
+ ['how-earth-oxygen','氧氣讓海裡的鐵沉下來','鐵遇到氧生鏽，沉成鐵礦',14],
+ ['how-earth-plates','板塊運動把金屬集中成礦','地函對流，標出銅、鑽石、鐵與熱泉',22]
 ].map(([id,name,where,secs])=>({id,name,where,secs,plan:true,by:id==='continents'?'MCurator；古地理資料 PALEOMAP，C. R. Scotese':'MCurator',page:'',film:'/welcome/assets/tour/'+id+'.mp4',still:'stock/'+id+'.jpg',lic:id==='continents'?'示意動畫；資料 CC BY 4.0':'示意動畫'}))
 filmStock.push(...filmPlans)
 // Where a scene shows the animals of one part of the world, it may not stand for another part.
