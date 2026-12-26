@@ -67,7 +67,22 @@ const filmPlans=[
  ['how-earth-veneer','遲來的隕石帶來新的金','金留在地函，沒有沉進地核',15],
  ['how-earth-ocean','地殼、海洋與最早的陸地','熔岩冷卻，雲、海和陸地出現',15],
  ['how-earth-oxygen','氧氣讓海裡的鐵沉下來','鐵遇到氧生鏽，沉成鐵礦',14],
- ['how-earth-plates','板塊運動把金屬集中成礦','地函對流，標出銅、鑽石、鐵與熱泉',22]
+ ['how-earth-plates','板塊運動把金屬集中成礦','地函對流，標出銅、鑽石、鐵與熱泉',22],
+ ['how-fossil-trex','暴龍的牙齒（模型）','粗厚的牙齒，能咬進骨頭',13],
+ ['how-fossil-spinosaurus','棘龍的長嘴（模型）','又窄又長的嘴與圓錐形牙齒',13],
+ ['how-fossil-smilodon','斯劍虎的犬齒（模型）','又長又扁的上犬齒',13],
+ ['how-fossil-styracosaurus','戟龍的頭盾（模型）','頭盾邊緣的長角',13],
+ ['how-fossil-ankylosaurus','甲龍的頭（模型）','蓋滿骨甲的頭',13],
+ ['how-fossil-nigersaurus','尼日龍的嘴（模型）','又寬又平、牙齒排成一線',13],
+ ['how-fossil-parasaurolophus','副櫛龍的頭冠（模型）','往後伸的中空頭冠',13],
+ ['how-fossil-cryolophosaurus','冰脊龍的頭冠（模型）','橫著長的皺摺頭冠',13],
+ ['how-fossil-camarasaurus','圓頂龍的牙齒（模型）','湯匙形的粗牙',13],
+ ['how-fossil-mosasaurus','滄龍的頭骨（模型）','海裡的大型爬行動物',13],
+ ['how-fossil-nyctosaurus','夜翼龍的頭冠（模型）','細長分叉的頭冠',13],
+ ['how-fossil-pterodaustro','南方翼龍怎麼吃東西（模型）','像刷子的細牙',13],
+ ['how-fossil-stegosaurus-tail','劍龍的尾刺（模型）','尾巴末端的兩對尖刺',13],
+ ['how-fossil-dig-trex','化石出土：暴龍（模型）','風化讓骨頭慢慢露出來',12],
+ ['how-fossil-dig-styracosaurus','化石出土：戟龍（模型）','從露出一小角到整個頭骨',12]
 ].map(([id,name,where,secs])=>({id,name,where,secs,plan:true,by:id==='continents'?'MCurator；古地理資料 PALEOMAP，C. R. Scotese':'MCurator',page:'',film:'/welcome/assets/tour/'+id+'.mp4',still:'stock/'+id+'.jpg',lic:id==='continents'?'示意動畫；資料 CC BY 4.0':'示意動畫'}))
 filmStock.push(...filmPlans)
 // Where a scene shows the animals of one part of the world, it may not stand for another part.
