@@ -1,7 +1,7 @@
 // Films a member makes from the collection: the data of a film, the drawing of one moment of it, playing and saving it.
 // A film is plain data, so it can be written by hand (film-desk.js), by an AI as text (film-ai.js), or later through a connector:
 // {id,title,ratio,subs,cred,music,files:[{id,film,still,name,credit}],notes:[],parts:[{id,text,head,pic:{k,id},move,from,secs,hear,voice}]}
-// pic.k: item, card, map, time (a specimen); era, stock, file (a film or picture); title (words only).
+// pic.k: item, card, map, time (a specimen); era, stock, photo, file (a film or picture); title (words only).
 'use strict'
 const filmRatios={wide:['橫式 16:9',16/9],tall:['直式 9:16',9/16],square:['方形 1:1',1]},filmMoves={in:'慢慢推近',out:'慢慢拉遠',side:'橫向移動',still:'不動'}
 const filmTitleSecs=3.2,filmMix=.5
@@ -96,6 +96,7 @@ function filmPic(f,pic){
  const k=pic?.k,no=why=>({kind:'none',why,name:why})
  if(k==='title')return {kind:'title',name:'文字'}
  if(k==='era'){const e=filmEras().find(e=>e.id===pic.id);return e?{kind:'video',film:e.film,still:e.still,name:e.name,label:'情境復原，不是實景',era:true}:no('沒有這個年代場景')}
+ if(k==='photo'){const s=filmPhotos.find(s=>s.id===pic.id);return s?{kind:'image',still:s.still,name:s.name,label:s.model?'展示模型，不是標本':s.name+'，'+s.where,credit:{from:s.model?'plan':'photo',name:s.model?s.name:s.name+'，'+s.where,by:'MCurator',lic:s.model?'展示模型的照片':'自行拍攝',licUrl:'',page:s.page}}:no('沒有這張照片')}
  if(k==='stock'){const s=filmStock.find(s=>s.id===pic.id);return s?{kind:'video',film:s.film,still:s.still,hold:!!s.secs,name:s.name,label:s.ai?'情境示意，不是實景':s.plan?'示意動畫，不是實景':s.name+'，'+s.where,credit:{from:s.plan?'plan':/archive/.test(s.page)?'archive':'commons',name:s.name,by:s.by,lic:s.lic,licUrl:'',page:s.page}}:no('沒有這段影片')}
  if(k==='file'){const m=(f.files||[]).find(m=>m.id===pic.id);if(!m)return no('這個檔案已經移除');if(!filmFree(m.credit))return no('授權不允許剪進影片');return {kind:m.film?'video':'image',film:m.film,still:m.still,name:m.name,credit:m.credit}}
  const it=itemOf(pic?.id);if(!it||it.type)return no('這件標本已經移除');if(!filmFree(it.credit))return no('授權不允許剪進影片')
