@@ -6223,7 +6223,18 @@ function rocksSetup(){
 
 // Section links for the long page below the journey.
 const moreParts=['rewind','origin','gate']
-function moreGo(id){stopTour();byId(id).scrollIntoView({behavior:calm?'auto':'smooth',block:'start'})}
+// A long smooth scroll can stop part way when the page is busy or grows above the target: carry on until it is there,
+// unless the visitor scrolls, taps or types.
+let moreTimer=0
+function moreGo(id){
+ stopTour();clearInterval(moreTimer)
+ const el=byId(id),go=smooth=>el.scrollIntoView({behavior:smooth&&!calm?'smooth':'instant',block:'start'}),away=['wheel','touchstart','pointerdown','keydown']
+ let last=-1,tries=0;const end=()=>{clearInterval(moreTimer);for(const e of away)removeEventListener(e,end,true)}
+ for(const e of away)addEventListener(e,end,{capture:true,passive:true})
+ go(true)
+ moreTimer=setInterval(()=>{const y=window.scrollY;if(Math.abs(y-last)>1){last=y;return}
+  if(Math.abs(el.getBoundingClientRect().top)<3||tries>3)return end()
+  go(++tries<3)},250)}
 function valueSetup(){
  if(!realDom)return
  const nav=$('secNav'),links=[...nav.querySelectorAll('button[data-to]')]
