@@ -79,7 +79,6 @@ const filmPlans=[
  ['how-fossil-camarasaurus','圓頂龍的牙齒（模型）','湯匙形的粗牙',13],
  ['how-fossil-mosasaurus','滄龍的頭骨（模型）','海裡的大型爬行動物',13],
  ['how-fossil-nyctosaurus','夜翼龍的頭冠（模型）','細長分叉的頭冠',13],
- ['how-fossil-pterodaustro','南方翼龍怎麼吃東西（模型）','像刷子的細牙',13],
  ['how-fossil-stegosaurus-tail','劍龍的尾刺（模型）','尾巴末端的兩對尖刺',13],
  ['how-fossil-dig-trex','化石出土：暴龍（模型）','風化讓骨頭慢慢露出來',12],
  ['how-fossil-dig-styracosaurus','化石出土：戟龍（模型）','從露出一小角到整個頭骨',12]
