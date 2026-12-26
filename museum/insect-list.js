@@ -464,7 +464,7 @@ const insectList=[
 {"id":"n461","no":"昆蟲 461","file":"","order":"鞘翅目","guess":"Cetoniinae","fam":"花金龜亞科 Cetoniinae","sure":"科","gzh":"花金龜亞科"},
 {"id":"n462","no":"昆蟲 462","file":"","sci":"Cyclommatus lunifer","order":"鞘翅目","note":"已去背。原檔損壞，畫面已救回","place":"馬來西亞、印尼（婆羅洲、蘇門答臘）","cb":1,"nat":1},
 {"id":"n463","no":"昆蟲 463","file":"","sci":"Cyclommatus lunifer","order":"鞘翅目","note":"已去背。原檔損壞，畫面已救回","place":"馬來西亞、印尼（婆羅洲、蘇門答臘）","cb":1,"nat":1},
-{"id":"n464","no":"昆蟲 464","file":"","sci":"Bandar pascei formosae","note":"已去背。原檔損壞，最上面一段沒救回，缺一側的腳","place":"台灣","cb":1,"nat":1},
+{"id":"n464","no":"昆蟲 464","file":"","sci":"Bandar pascei formosae","note":"已去背。原檔損壞，改用 Flickr 上的完整照片","place":"台灣","cb":1,"nat":1},
 {"id":"n465","no":"昆蟲 465","file":"","sci":"Megopis sinica White, 1853","note":"已去背。原檔損壞，最上面一小段沒救回","place":"中國","cb":1,"nat":1},
 {"id":"n466","no":"昆蟲 466","file":"","note":"已去背。原檔損壞，前腳末端沒救回；原照有兩隻，取其中一隻","order":"鞘翅目","guess":"Cetoniinae","fam":"花金龜亞科 Cetoniinae","sure":"科","gzh":"花金龜亞科"},
 {"id":"n467","no":"昆蟲 467","file":"","note":"已去背。原檔損壞，頭部最前端沒救回","order":"鞘翅目","guess":"Cetoniinae","fam":"花金龜亞科 Cetoniinae","sure":"科","gzh":"花金龜亞科"},
