@@ -222,3 +222,8 @@ input::file-selector-button{display:none}.check,.radio{align-items:center;paddin
 @media(prefers-reduced-motion:reduce){#flat{transition:none}#flat:before,#flat:after{animation:none!important}}
 /* the classic halls drawn by the graphics card: the page keeps only what can be clicked */
 #flat>canvas{position:absolute;inset:0;width:100%!important;height:100%!important}#flat.gl #scene>:not(.case){display:none!important}#flat.gl .case{opacity:0!important;box-shadow:none!important;backdrop-filter:none}#flat.gl .case>*{visibility:hidden}#flat.gl .case:focus-visible{opacity:1!important;background:none!important;outline:4px solid var(--lamp);outline-offset:6px}
+/* Close buttons: the cross is drawn, not typed, so it sits in the middle; in every window that scrolls the button stays in its corner. */
+.x{display:grid;place-content:center;gap:0;padding:0;font-size:0!important}.x::before,.x::after{content:"";grid-area:1/1;width:18px;height:2px;border-radius:1px;background:currentColor;rotate:45deg}.x::after{rotate:-45deg}.x:hover{background:#2b2d31}
+#form .x,#sheet .x{position:sticky;top:10px;right:auto;float:right;margin:-16px -16px -28px 0;background:#0e0f11e6}#sheet .x{margin:-8px -8px -36px 0}#sheet h2{padding-right:44px}
+@media(max-width:860px){#form .x{margin:-12px -8px -32px 0}}
+#form.gallery .formTabs{padding-right:48px}

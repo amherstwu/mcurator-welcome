@@ -1867,7 +1867,18 @@ body.touring #rewind .head{opacity:0}
 @media(max-height:520px){#tourFilm[data-at="8"]{--w:min(22vw,calc((100dvh - var(--tourH) - 160px)*var(--ar,1.5)));left:49.5%;top:54%}#tourFilm{--w:min(36vw,calc((100dvh - var(--tourH) - 160px)*var(--ar,1.5)));left:63%;top:56%;font-size:12px;line-height:1.3}#tourFilm[data-at="5"]{left:66%}#tourFilm[data-at="3"]{--w:min(24vw,calc((100dvh - var(--tourH) - 160px)*var(--ar,1.5)));left:75%;top:52%}#tourFilm figcaption{padding:4px 10px 6px}
  #tourFilm a{font-size:11.5px}#tourFilm[data-at=era]{--w:calc(100% - 12px);left:6px;top:6px;bottom:auto;display:flex;align-items:center}#tourFilm[data-at=era]>div{flex:0 0 40%}#tourFilm[data-at=era] figcaption{flex:1;min-width:0;padding-right:34px}#tourFilm button{width:34px;height:34px}}
 
-#tour .tNow b{overflow-wrap:anywhere;hyphens:auto}</style>
+#tour .tNow b{overflow-wrap:anywhere;hyphens:auto}
+/* Close buttons. The cross is drawn, not typed, so it sits in the middle; every window that scrolls keeps its button in place. */
+:is(#close,#exFullClose,#rockClose,#tuneClose,.pclose,#findPop header button,#tour .tClose,#tourFilm>button,.popX){font-size:0!important;place-content:center;gap:0!important;padding:0}
+:is(#close,#exFullClose,#rockClose,#tuneClose,.pclose,#findPop header button,#tour .tClose,#tourFilm>button,.popX)::before,:is(#close,#exFullClose,#rockClose,#tuneClose,.pclose,#findPop header button,#tour .tClose,#tourFilm>button,.popX)::after{content:"";grid-area:1/1;width:16px;height:2px;border-radius:1px;background:currentColor;rotate:45deg}
+:is(#close,#exFullClose,#rockClose,#tuneClose,.pclose,#findPop header button,#tour .tClose,#tourFilm>button,.popX)::after{rotate:-45deg}
+:is(#close,#exFullClose,#rockClose,#tuneClose,#findPop header button,#tour .tClose,#tourFilm>button,.popX),#provBox.sheet .pclose{display:grid}
+#pop .pophead{z-index:3;box-shadow:0 -24px 0 #081d21}#pop .pophead #close,.popTop .popX{flex:none;width:44px;min-width:44px;height:44px;border:0;border-radius:8px;background:#ffffff14;color:inherit;cursor:pointer}#pop .pophead #close:hover,.popTop .popX:hover{background:#ffffff2b}
+#lightBox .panelHead{position:sticky;top:-15px;z-index:2;margin:-15px -20px 0;padding:10px 20px 6px;background:#0b2228}#lightBox #tuneClose{width:40px;height:40px;margin-right:-10px;border-radius:8px}
+.popTop{position:sticky;z-index:2;display:flex;align-items:center;justify-content:space-between;gap:12px;background:inherit}.popTop b{font-size:16px}
+#storyList .popTop{top:-6px;margin:-6px -6px 4px;padding:4px 4px 4px 12px;background:#06171f}
+#tour .tPick .popTop{top:-12px;grid-column:1/-1;margin:-12px -12px 0;padding:6px 8px 6px 16px;background:#071a22}#tour .tPick .popTop .popX{display:grid;padding:0;border:0;border-radius:8px}
+</style>
 </head>
 <body><noscript>Please download this page and open it in Chrome, Edge or Safari with JavaScript allowed.<style>#boot{display:none}</style></noscript>
 <div id="boot" role="status" aria-label="MCurator is loading">
@@ -7963,7 +7974,7 @@ const voiceNext=()=>{let k=-1;try{k=+(localStorage.getItem('MC_TOUR')??-1)}catch
 function voiceBuild(){
  const el=voice.el=document.createElement('div');el.id='tour';el.hidden=true;el.setAttribute('role','region');el.setAttribute('aria-label',"Specimen story tour")
  el.innerHTML='<button class="tPlay"></button><div class="tMid"><div class="tSay"><p lang="en"></p>'+(pageLang==='en'?'':'<p lang="'+storyLang+'"></p>')+"</div><div class=\"tEnd\" hidden><b></b><div><button class=\"primary\" data-e=\"next\"></button><button data-e=\"card\">See this passport</button><button data-e=\"start\">Create a Specimen Passport</button></div></div><ol></ol></div>"
- +"<button class=\"tNow\" aria-expanded=\"false\" aria-controls=\"tPick\"><img alt=\"\"><span><b></b><small></small></span></button><div class=\"tPick\" id=\"tPick\" role=\"group\" aria-label=\"Choose a specimen's story\" hidden>"+tourPlan.map((p,i)=>'<button data-k="'+i+'" aria-label="'+p.name+": "+p.ask+'"><img alt="" src="'+tourPhoto(p)+'"><span><b>'+p.name+'</b><small>'+p.ask+'</small></span></button>').join('')+'</div>'
+ +"<button class=\"tNow\" aria-expanded=\"false\" aria-controls=\"tPick\"><img alt=\"\"><span><b></b><small></small></span></button><div class=\"tPick\" id=\"tPick\" role=\"group\" aria-label=\"Choose a specimen's story\" hidden><div class=\"popTop\"><b>Choose a specimen's story</b><button class=\"popX\" aria-label=\"Close\">×</button></div>"+tourPlan.map((p,i)=>'<button data-k="'+i+'" aria-label="'+p.name+": "+p.ask+'"><img alt="" src="'+tourPhoto(p)+'"><span><b>'+p.name+'</b><small>'+p.ask+'</small></span></button>').join('')+'</div>'
  +"<div class=\"tTools\"><button class=\"tSound\"></button><button class=\"tClose\" aria-label=\"Close the tour\">×</button><small>Synthetic voice</small></div>"
  document.body.append(el);voice.q=s=>el.querySelector(s)
  const pic=voice.pic=document.createElement('div');pic.id='tourPic';pic.innerHTML='<img alt=""><span></span>';$('eraScene').append(pic)
@@ -7974,7 +7985,8 @@ function voiceBuild(){
  voice.q('.tPlay').onclick=()=>voice.done?voiceOpen(voice.k):auto?stopTour():voiceGo()
  voice.q('.tSound').onclick=()=>{voice.sound=!voice.sound;v.muted=!voice.sound;voiceMarks()}
  voice.q('.tClose').onclick=()=>{voiceClose();$('auto').focus({preventScroll:true})}
- el.querySelectorAll('.tPick button').forEach(b=>b.onclick=()=>{voicePick(false);voiceOpen(+b.dataset.k)})
+ el.querySelector('.popX').onclick=()=>{voicePick(false);voice.q('.tNow').focus()}
+ el.querySelectorAll('.tPick [data-k]').forEach(b=>b.onclick=()=>{voicePick(false);voiceOpen(+b.dataset.k)})
  voice.q('.tNow').onclick=()=>voicePick(voice.q('.tPick').hidden)
  addEventListener('pointerdown',e=>{if(!voice.q('.tPick').hidden&&!el.contains(e.target))voicePick(false)},true)
  el.querySelectorAll('[data-e]').forEach(b=>b.onclick=()=>{const k=b.dataset.e,p=tourPlan[voice.k];if(k==='next')return voiceOpen((voice.k+1)%tourPlan.length);voiceClose();if(k==='start'){$('heroStart').click();return}if(tourPick(p)<0)selectCard(p.card);else tourShow(p);jump(9)})
@@ -7995,7 +8007,7 @@ function voiceOpen(k){
  document.body.classList.add('touring');measure()
  voice.q('ol').innerHTML=L[1].map((a,i)=>'<li style="flex-grow:'+Math.round((L[1][i+1]??L[0])-a)+'"><button data-t="'+a+'" aria-label="'+(i+1)+' / '+L[1].length+'"><i></i></button></li>').join('')
  voice.q('ol').querySelectorAll('button').forEach(b=>b.onclick=()=>{v.currentTime=+b.dataset.t+.02;voice.line=-1;voiceGo()})
- voice.el.querySelectorAll('.tPick button').forEach((b,i)=>b.setAttribute('aria-pressed',String(i===k)))
+ voice.el.querySelectorAll('.tPick [data-k]').forEach((b,i)=>b.setAttribute('aria-pressed',String(i===k)))
  const now=voice.q('.tNow');now.querySelector('img').src=tourPhoto(p);now.querySelector('b').textContent=p.name;now.querySelector('small').textContent=(k+1)+' / '+tourPlan.length;now.setAttribute('aria-label',"Choose a specimen's story")
  const im=voice.pic.querySelector('img');im.src=tourPhoto(p);voice.pic.classList.toggle('cut',!!tourCut(p));voice.pic.classList.toggle('small',tourSmall.has('p'+tourPick(p)));voice.pic.classList.remove('on');voice.pic.querySelector('span').textContent=tourPick(p)<0&&cards[p.card].remade?"Reconstruction":''
  setZoom(1);hideTuning();deepFor='';tourShow(p);tourFace(p);issuedFor=-1;stopPlay();setDeep(0);window.scrollTo({top:0,behavior:'instant'});snapStage=0;snapTarget=-1
