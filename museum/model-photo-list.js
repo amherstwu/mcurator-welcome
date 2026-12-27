@@ -1,7 +1,7 @@
 // Photographs of fossil models, one set for each species; always labelled as models, never as specimens.
 // Written by docs/fossil-photos-print/make.py.
 'use strict'
-const modelViews={white:'白底',dark:'深色背景',near:'近拍'}
+const modelViews={white:'白底',dark:'深色背景',near:'近拍',angle:'斜前方'}
 const filmPhotos=[
  ['ankylosaurus','甲龍','white dark near'],
  ['austroraptor','南方盜龍','white dark near'],
@@ -15,6 +15,11 @@ const filmPhotos=[
  ['cutleria','卡特勒獸','white dark near'],
  ['dicynodon','二齒獸','white dark near'],
  ['dimetrodon','異齒龍','white dark near'],
+ ['dimetrodon-angelensis','異齒龍 Dimetrodon angelensis','white dark angle'],
+ ['dimetrodon-limbatus','異齒龍 Dimetrodon limbatus','white dark angle'],
+ ['dimetrodon-loomisi','異齒龍 Dimetrodon loomisi','white dark angle'],
+ ['dimetrodon-milleri','異齒龍 Dimetrodon milleri','white dark angle'],
+ ['dimetrodon-natalis','異齒龍 Dimetrodon natalis','white dark angle'],
  ['dimetrodon-skeleton','異齒龍骨架','white dark near'],
  ['dimorphodon','雙型齒翼龍','white dark near'],
  ['diplocaulus','笠頭螈','white dark near'],
