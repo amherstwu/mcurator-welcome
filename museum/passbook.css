@@ -21,3 +21,7 @@
 .pbKin button{flex:none;width:52px;height:60px;padding:3px;border:1px solid #ffffff2b;border-radius:8px;background:#f6f3ec}
 .pbKin button[aria-pressed=true]{border-color:#efc98a;box-shadow:0 0 0 2px #efc98a}
 .pbKin img{width:100%;height:100%;object-fit:contain}
+/* insects or minerals */
+.pbBooks{padding:3px;border-radius:10px;background:#ffffff0f}.pbBooks+.pbTabs{margin-left:4px}.pbRow+.pbRow{margin-top:8px}
+.pbGrid>button{align-self:start}
+#passbook .mf b{overflow-wrap:anywhere}
