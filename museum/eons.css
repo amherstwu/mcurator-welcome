@@ -1,0 +1,14 @@
+/* the hall of geological time */
+#eonCard{position:absolute;inset:0;z-index:4;display:grid;place-content:center;justify-items:center;gap:6px;background:#0b0a09;color:#f4efe4;opacity:0;transition:opacity .4s;pointer-events:none;text-align:center;padding:0 24px}#eonCard.on{opacity:1;pointer-events:auto}#eonCard[hidden]{display:none}#eonCard p{margin:0;font-size:18px;color:#e3c48c}#eonCard b{font:600 clamp(38px,6vw,76px)/1.2 var(--serif)}#eonCard.red{background:#1c0806}#eonCard.red p{color:#ff9a80}
+#tourBar.eon{flex-wrap:nowrap;padding:4px 8px 13px;max-width:min(1240px,calc(100% - 360px))}#tourBar.eon ol{min-width:0;overflow-x:auto;scrollbar-width:none;align-items:center}#tourBar.eon ol::-webkit-scrollbar{display:none}#tourBar.eon li button{white-space:nowrap}#tourBar.eon li i{display:block;width:9px;height:9px;border-radius:50%;background:var(--c)}#tourBar.eon .now{box-shadow:inset 0 -2px var(--c,#f0cf95)}
+#tourBar.eon .ext button{width:20px;min-width:20px;padding:0;justify-content:center}#tourBar.eon .ext button::after{content:"";width:3px;height:20px;border-radius:2px;background:#d9593f}#tourBar.eon .pass button::after{background:#6f8f9c}#tourBar.eon .ext .now{box-shadow:none}#tourBar.eon .ext .now::after{height:30px;width:5px}
+#tourBar.eon [data-next]{flex:none;display:flex;align-items:center;gap:4px;white-space:nowrap;color:#14110c;background:#f0cf95;border-radius:8px;padding:0 8px 0 14px;font-weight:600}#tourBar.eon [data-next][hidden]{display:none}
+.eScale{position:absolute;left:14px;right:14px;bottom:5px;height:4px;display:flex;border-radius:2px}.eScale i{display:block;height:4px;min-width:0}.eScale s{position:absolute;top:-1px;width:1.5px;height:6px;background:#ff5a3c}.eScale u{position:absolute;top:-4px;width:3px;height:12px;margin-left:-1px;border-radius:2px;background:#fff;transition:left .25s linear}
+@media(min-width:861px){#gate .gRoute:has(li:nth-child(12)){width:calc(100vw - 130px)}}#gate .gRoute:has(li:nth-child(12)) button{padding-right:16px;font-size:14.5px}
+@media(max-width:1180px){#tourBar.eon{max-width:calc(100% - 200px)}}
+@media(max-width:860px){#tourBar.eon{max-width:calc(100% - 20px);width:calc(100% - 20px)}#tourBar.eon ol{max-width:none!important;flex:1}#tourBar.eon [data-t=play] span{display:none}}
+
+/* the bar, the small map and the edit button never lie on one another; the opening words stand alone */
+@media(min-width:861px) and (max-width:1400px){#museum:has(#tourBar.eon:not([hidden])) #map{bottom:92px}#museum:has(#tourBar.eon:not([hidden])).guest #guest{bottom:92px}#tourBar.eon{max-width:calc(100% - 36px)}}
+#museum:has(#plate2:not([hidden])) #hint{display:none}#museum:has(#tourBar.eon:not([hidden])) #plate2{padding:14px 22px;border-radius:12px;background:#0e0f11c9;bottom:96px}
+#museum:has(#tourBar.eon) #map svg{height:auto;max-height:70px}

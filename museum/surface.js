@@ -32,6 +32,15 @@ uniform sampler2D lm;uniform float lmK;
 #ifdef MIRROR
 uniform sampler2D mirror;
 #endif
+#ifdef BAKED
+uniform float lmR;
+#endif
+#ifdef PAT
+uniform sampler2D pat;uniform vec4 patS;uniform vec3 patC;
+#endif
+#ifdef CEIL
+uniform vec4 rect;uniform vec3 cove;uniform float under;
+#endif
 varying vec3 vW,vN;varying vec2 vU,vL;
 float hash(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5);}
 float blot(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(hash(i),hash(i+vec2(1,0)),f.x),mix(hash(i+vec2(0,1)),hash(i+vec2(1,1)),f.x),f.y);}
@@ -52,9 +61,16 @@ void main(){
  vec2 u2=mat2(.8,.6,-.6,.8)*uv*.37+.31;A*=mix(vec3(1.),texture2D(map,u2).rgb/.36,.5*ink);
 #endif
  A*=color*joint;
+#ifdef PAT
+ // a carved band in the wall (eons-look.js): patS = length, foot, height, depth; the lamps light its slopes
+ float inB=step(patS.y,vU.y)*step(vU.y,patS.y+patS.z);vec3 rel=texture2D(pat,vec2(vU.x/patS.x,(vU.y-patS.y)/patS.z)).rgb;A=mix(A,A/max(color,vec3(.02))*patC*mix(1.,rel.b,inB),step(patS.y,vU.y));
+#endif
  vec2 big=vW.xz*.55+vW.y*vec2(.4,.7);A*=.93+.14*blot(big)*.6+.14*blot(big*2.3+7.)*.4;
  vec2 t2=(q.xy*2.-1.)*relief;vec3 nt=vec3(t2,sqrt(max(.05,1.-dot(t2,t2))));
  vec3 d1=dFdx(vW),d2=dFdy(vW);vec2 e1=dFdx(uv),e2=dFdy(uv);vec3 p2=cross(d2,N),p1=cross(N,d1),T=p2*e1.x+p1*e2.x,B=p2*e1.y+p1*e2.y;float iv=inversesqrt(max(max(dot(T,T),dot(B,B)),1e-20));vec3 n=normalize(T*iv*nt.x+B*iv*nt.y+N*nt.z);
+#ifdef PAT
+ vec2 rs=(rel.xy*2.-1.)*patS.w*inB;n=normalize(n+cross(vec3(0.,1.,0.),N)*rs.x+vec3(0.,rs.y,0.));
+#endif
  float r=clamp(q.b,.06,1.),sh=exp2(1.+9.*(1.-r)),F0=.04;vec3 E,S=vec3(0.);
  float ao=1.;
 #ifdef BOX
@@ -65,9 +81,19 @@ void main(){
 #endif
 #ifdef LM
  // The painted light says how much, the lamps up in the room say from where.
+ #ifdef BAKED
+ // light computed in Blender (tools/eon-bake.py), stored as a square root
+ vec3 Lb=texture2D(lm,vL).rgb;Lb*=Lb*lmR;vec3 K=abs(N.y)>.7?normalize(vec3(.3,1.,.2)*sign(N.y)):normalize(N*.8+vec3(0.,.6,0.));E=Lb*clamp(mix(1.,dot(n,K)/max(.2,dot(N,K)),.85),.3,1.7);
+ #else
  vec3 K=abs(N.y)>.7?normalize(vec3(.35,1.,.25)*sign(N.y)):normalize(N*.62+vec3(0.,.78,0.));E=texture2D(lm,vL).rgb*lmK*clamp(dot(n,K)/max(.2,dot(N,K)),.25,1.9);
+ #endif
+#else
+#ifdef CEIL
+ // a ceiling is lit from below and from the light strip along the walls; what lies deeper gets less
+ float ed=min(min(vW.x-rect.x,rect.z-vW.x),min(vW.z-rect.y,rect.w-vW.z));E=amb*(.5+.22*abs(n.x)+.5*max(-n.y,0.))*(1.-.42*smoothstep(0.,.75,vW.y-under))+cove*exp(-max(ed,0.)*1.05)*(.45+.55*max(-n.y,0.));
 #else
  E=amb*(.62+.38*n.y)*ao;
+#endif
 #endif
  for(int i=0;i<LIGHTS;i++){if(lc[i].a<.002)continue;vec3 d=lp[i]-vW;float D=dot(d,d);d*=inversesqrt(D);float c=smoothstep(.50,.93,dot(-d,ld[i]))*lc[i].a/(1.+D*.16);if(c<.001)continue;
 #ifndef LM
@@ -77,12 +103,25 @@ void main(){
  vec3 w=vW-cameraPosition;float far=length(w);w/=far;float c=smoothstep(.915,.995,dot(w,torch))/(1.+far*.13);if(c>.001){vec3 d=normalize(cameraPosition+side-vW);E+=torchC*c*(max(dot(n,d),0.)*1.25-.12);S+=torchC*c*pow(max(dot(n,normalize(d+V)),0.),sh)*(sh+8.)*.012;}
  vec3 col=A*max(E,0.);float fr=F0+(1.-F0)*pow(1.-max(dot(n,V),0.),5.);col+=S*(F0*6.+fr)*gloss;
 #ifdef MIRROR
- vec2 s=gl_FragCoord.xy/res;s.y=1.-s.y;s+=n.xz*.035;float l=1.2+r*5.;vec3 R=(textureLod(mirror,s,l).rgb*2.+textureLod(mirror,s+vec2(.006,.01),l).rgb+textureLod(mirror,s-vec2(.006,-.014),l).rgb)*.25;R=pow(max(R,0.),vec3(2.2));col=mix(col,R,clamp((fr*2.6+.13)*gloss*(1.25-r),0.,.8));
+ vec2 s=gl_FragCoord.xy/res;s.y=1.-s.y;s+=n.xz*.035;float l=1.2+r*5.;vec3 R=(textureLod(mirror,s,l).rgb*2.+textureLod(mirror,s+vec2(.006,.01),l).rgb+textureLod(mirror,s-vec2(.006,-.014),l).rgb)*.25;R=pow(max(R,0.),vec3(2.2));
+ #ifdef BAKED
+ // varnish: the reflection lies over the wood instead of replacing it
+ float sheen=clamp((fr*4.+.24)*(.35+gloss)*(1.35-r),0.,.85);col=col*(1.-sheen*.75)+R*sheen;
+ #else
+ col=mix(col,R,clamp((fr*2.6+.13)*gloss*(1.25-r),0.,.8));
+ #endif
 #endif
 #ifdef FADE
  col=mix(col,amb*color*.25,smoothstep(14.,30.,far)*.8);
 #endif
- vec3 k=max(col-.62,0.);col=min(col,.62)+.38*(1.-exp(-k/.38));gl_FragColor=vec4(col,1.);
+ #ifdef BAKED
+ col*=.86;col=clamp(col*(2.51*col+.03)/(col*(2.43*col+.59)+.14),0.,1.);
+ #endif
+ vec3 k=max(col-.62,0.);
+ #ifndef BAKED
+ col=min(col,.62)+.38*(1.-exp(-k/.38));
+ #endif
+ gl_FragColor=vec4(col,1.);
  #include <colorspace_fragment>
 }`
 // o: color, boost, lm (light map), box, flow, mirror, amb, tex size factor

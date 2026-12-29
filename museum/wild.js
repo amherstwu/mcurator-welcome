@@ -21,7 +21,7 @@ function wildShot(T,M,w,h,yaw,pitch=.16,zoom=1){
  M.o.rotation.y=yaw;E.s.add(M.o);E.c.position.set(0,Math.sin(pitch)*D/zoom,Math.cos(pitch)*D/zoom);E.c.lookAt(0,0,0);E.c.near=D/zoom*.05;E.c.far=D*4;E.c.updateProjectionMatrix();E.r.render(E.s,E.c);E.s.remove(M.o);return E.r.domElement}
 // Animals turn a little to and fro, still pieces go round.
 // Slabs and shells show the side with the fossil.
-const wildTurn={trilobite:-1.2,footprint:-1.25,fernrock:-1.25,ammonite2:-1.2}
+const wildTurn={trilobite:-1.2,footprint:-1.25,fernrock:-1.25,ammonite2:-1.2,dickin:.18,charnia:.18,grapto:.15,halys:.15,stroma:.35,bif:.35,crinoid:5.13,trilo:5.13,meiolania:5.13,platybelo:5.13,placodus:5.13,orthoalive:5.13,uinta:-.4,megacerops:.3,basilo:.3,atopo:3.9}
 const wildSide=M=>wildTurn[M.wild]??(M.w>=M.d?.42:1.15),wildYaw=(M,t)=>M.mixer?wildSide(M)+Math.sin(t*.55)*.42:t
 // A square picture of any solid piece; false until its model is there.
 function solidPaint(cv,it,t){const r=show3dGet(it);if(!r.M)return false;show3d.square=true;show3dDraw(r.M,t);show3d.square=false;const c=cv.getContext('2d'),o=show3d.out;c.clearRect(0,0,cv.width,cv.height);r.M.wild?c.drawImage(o,0,0,cv.width,cv.height):c.drawImage(o,0,123,594,594,0,0,cv.width,cv.height);return true}
