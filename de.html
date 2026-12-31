@@ -8545,13 +8545,14 @@ caps:[
 [1465.85,1468.55,43.0,"Dinosaurier","left:50.8%;right:auto;width:50%;color:#78cdff;font-size:max(8px,1.88cqw);line-height:1.2;font-weight:600"],
 [1538.01,1564.29,50,["Datenquellen","Academy of Natural Sciences of Philadelphia (2015) · University of Toronto Mississauga · Harvard Museum of Natural History · US National Park Service · University of Maryland · Museum of Evolution · Texas Observer","Canoville et al. 2026, Scientific Reports · Brink & Reisz 2014, Nature Communications · Brink et al. 2015, Can. J. Earth Sci. · Bazzana et al. 2023, iScience","Huttenlocker et al. 2010 · Tomkins et al. 2010 · Whitney et al. 2020 (Zähnelung) · Internationale Kommission für Zoologische Nomenklatur 2019 · Übersicht zum Alter permischer Landwirbeltiere Nordamerikas, 2022","Fotos, Filme und Karten","Gemeinfreie Filme: Voice of America (VOA) · US National Park Service (NPS) · US Fish and Wildlife Service (USFWS) · US Bureau of Land Management (BLM)","Gemeinfreie Fotos: Schädel von D. grandis, Daderot · Prince Edward Island, NASA · Stromer 1910. Museumsfotos: vom Autor, Naturhistorische Museen in Wien und London","Kieferabguss: Daderot (CC0) · D. borealis: LittleLazyLass (CC0) · Porträts von Leidy und Cope (gemeinfrei) · Paläogeographie: PALEOMAP, Scotese & Wright 2018 (CC BY 4.0)","Zu den Bildern","Lebende Tiere, Lebensräume, Jagd und Szenen mit Menschen wurden mit KI erzeugt und an Skelette und veröffentlichte Rekonstruktionen angepasst. Für Haut, Farbe, Segelrand und Stimme gibt es keine direkten Belege.","Skelett und Schädel: 3D-Modelle des Autors; die Schädel von fünf Dimetrodon-Arten nach Romer & Price 1940. Zahnschnitte, Wirbel, Innenohr, Knochenschliff und Umrisse sind Illustrationen, keine Bilder von Fundstücken. Die englische Erzählstimme ist synthetisch."],"left:7%;right:7%;font-size:max(7px,1.12cqw);line-height:1.75"]]}
 
-// The four music videos under the documentaries in the film list (story.js). Subtitles are in the picture: Chinese and English on the Chinese page, English only elsewhere.
+// The music videos under the documentaries in the film list (story.js). Subtitles are in the picture: Chinese and English on the Chinese page, English only elsewhere.
 // Files assets/films/mv-<id>-<zh|en>[-720].mp4 are made by MCurator-App/docs/mv-web/encode.py. A new one: one line here, its files and its picture.
 const mvs=[
  ['wizard','T. Rex Was a Wizard',"Tyrannosaurus, der Zauberer · Pixel-Abenteuer","Ansehen · 2 Min."],
  ['copied','Who Copied Who?',"Konvergente Evolution · Nadelfilz","Ansehen · 4 Min."],
  ['meat','Put Some Meat on My Bones!',"Mehr als Knochen · Origami","Ansehen · 3 Min."],
- ['tiktaalik','Get Back in the Water, Tiktaalik!',"Tiktaalik · Schwarz-Weiß-Cartoon mit kurzer Einführung","Ansehen · 7 Min."]]
+ ['tiktaalik','Get Back in the Water, Tiktaalik!',"Tiktaalik · Schwarz-Weiß-Cartoon mit kurzer Einführung","Ansehen · 7 Min."],
+ ['stillhere','Still Here! (Last Homo Standing)',"Homo sapiens · Puppentrick mit schwarzem Humor","Ansehen · 5 Min."]]
 const mvBase=n=>'welcome/assets/films/mv-'+mvs[n][0]
 const mvRows=()=>"<div class=\"mvHead\"><b>Musikvideos</b></div>"+mvs.map((m,n)=>'<button class="sq" data-mv="'+n+'"><span class="scPic"><img alt="" loading="lazy" src="'+mvBase(n)+'.jpg"><i>'+storyPlay+'</i></span><span class="scText"><b lang="en">'+m[1]+'</b><em>'+m[2]+'</em><u>'+m[3]+'</u></span></button>').join('')
 const mv={el:null,outside:[]}
@@ -8841,8 +8842,8 @@ function storyLine(){
 
 // The picture cards beside the globe: three films and one music video of all there are, those whose places face the visitor.
 // Turning the globe brings others. The whole list stays behind the small button (story.js, #storyHint).
-//  * mvPlace: where a music video belongs. [longitude it comes up at, and the find spot for its line, if it has one: Hell Creek for T. rex, Ellesmere Island for Tiktaalik]
-const mvPlace=[[-130,47.5,-107],[15],[100],[-55,77.2,-86]]
+//  * mvPlace: where a music video belongs. [longitude it comes up at, and the find spot for its line, if it has one: Hell Creek for T. rex, Ellesmere Island for Tiktaalik, Omo Kibish in Ethiopia for Homo sapiens]
+const mvPlace=[[-130,47.5,-107],[15],[100],[-55,77.2,-86],[36,5.4,36]]
 const reel={box:null,at:null,film:null,slots:{},from:null,time:0,first:true}
 const deckHover=matchMedia('(hover:hover)').matches
 const deckSpan=(la,lo,b,l)=>{const r=Math.PI/180;return Math.acos(clamp(Math.sin(la*r)*Math.sin(b*r)+Math.cos(la*r)*Math.cos(b*r)*Math.cos((l-lo)*r),-1,1))/r}

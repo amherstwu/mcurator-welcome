@@ -8545,13 +8545,14 @@ caps:[
 [1465.85,1468.55,43.0,"恐龍","left:50.8%;right:auto;width:50%;color:#78cdff;font-size:max(8px,1.88cqw);line-height:1.2;font-weight:600"],
 [1538.01,1564.29,50,["資料來源","費城自然科學院（2015）　多倫多大學密西沙加分校　哈佛自然史博物館　美國國家公園管理局　馬里蘭大學　Museum of Evolution　Texas Observer","Canoville 等人 2026, Scientific Reports　Brink & Reisz 2014, Nature Communications　Brink 等人 2015, Can. J. Earth Sci.　Bazzana 等人 2023, iScience","Huttenlocker 等人 2010　Tomkins 等人 2010　Whitney 等人 2020（鋸齒構造）　國際動物命名委員會 2019　北美二疊紀陸生脊椎動物年代綜述 2022","照片、影片與地圖","公有領域影片：美國之音（VOA）　美國國家公園管理局（NPS）　美國魚類及野生動物管理局（USFWS）　美國土地管理局（BLM）","公有領域照片：D. grandis 頭骨 Daderot　愛德華王子島 NASA　Stromer 1910　　博物館照片：作者自攝，維也納、倫敦自然史博物館","顎骨複製品 Daderot（CC0）　D. borealis LittleLazyLass（CC0）　Leidy、Cope 肖像（公有領域）　古地理 PALEOMAP，Scotese & Wright 2018（CC BY 4.0）","畫面說明","活體、生境、捕獵與人物場景以 AI 製作，依骨架與已發表復原調整。皮膚、體色、帆緣與叫聲沒有直接證據。","骨架與頭骨為作者的 3D 模型；五種異齒龍頭骨依 Romer & Price 1940 復原；牙齒切面、脊椎、內耳、骨切片與剪影為示意，並非標本影像。英文旁白為合成語音。"],"left:7%;right:7%;font-size:max(7px,1.12cqw);line-height:1.75"]]}
 
-// The four music videos under the documentaries in the film list (story.js). Subtitles are in the picture: Chinese and English on the Chinese page, English only elsewhere.
+// The music videos under the documentaries in the film list (story.js). Subtitles are in the picture: Chinese and English on the Chinese page, English only elsewhere.
 // Files assets/films/mv-<id>-<zh|en>[-720].mp4 are made by MCurator-App/docs/mv-web/encode.py. A new one: one line here, its files and its picture.
 const mvs=[
  ['wizard','T. Rex Was a Wizard','暴龍是個巫師 · 像素冒險','看 MV · 2 分鐘'],
  ['copied','Who Copied Who?','誰抄襲誰？趨同演化 · 羊毛氈','看 MV · 4 分鐘'],
  ['meat','Put Some Meat on My Bones!','骨頭不是全部 · 摺紙','看 MV · 3 分鐘'],
- ['tiktaalik','Get Back in the Water, Tiktaalik!','提塔利克魚 · 黑白卡通，附介紹短片','看 MV · 7 分鐘']]
+ ['tiktaalik','Get Back in the Water, Tiktaalik!','提塔利克魚 · 黑白卡通，附介紹短片','看 MV · 7 分鐘'],
+ ['stillhere','Still Here! (Last Homo Standing)','最後站著的人類 · 黑色幽默偶動畫','看 MV · 5 分鐘']]
 const mvBase=n=>'welcome/assets/films/mv-'+mvs[n][0]
 const mvRows=()=>'<div class="mvHead"><b>音樂錄影帶</b></div>'+mvs.map((m,n)=>'<button class="sq" data-mv="'+n+'"><span class="scPic"><img alt="" loading="lazy" src="'+mvBase(n)+'.jpg"><i>'+storyPlay+'</i></span><span class="scText"><b lang="en">'+m[1]+'</b><em>'+m[2]+'</em><u>'+m[3]+'</u></span></button>').join('')
 const mv={el:null,outside:[]}
@@ -8841,8 +8842,8 @@ function storyLine(){
 
 // The picture cards beside the globe: three films and one music video of all there are, those whose places face the visitor.
 // Turning the globe brings others. The whole list stays behind the small button (story.js, #storyHint).
-//  * mvPlace: where a music video belongs. [longitude it comes up at, and the find spot for its line, if it has one: Hell Creek for T. rex, Ellesmere Island for Tiktaalik]
-const mvPlace=[[-130,47.5,-107],[15],[100],[-55,77.2,-86]]
+//  * mvPlace: where a music video belongs. [longitude it comes up at, and the find spot for its line, if it has one: Hell Creek for T. rex, Ellesmere Island for Tiktaalik, Omo Kibish in Ethiopia for Homo sapiens]
+const mvPlace=[[-130,47.5,-107],[15],[100],[-55,77.2,-86],[36,5.4,36]]
 const reel={box:null,at:null,film:null,slots:{},from:null,time:0,first:true}
 const deckHover=matchMedia('(hover:hover)').matches
 const deckSpan=(la,lo,b,l)=>{const r=Math.PI/180;return Math.acos(clamp(Math.sin(la*r)*Math.sin(b*r)+Math.cos(la*r)*Math.cos(b*r)*Math.cos((l-lo)*r),-1,1))/r}
