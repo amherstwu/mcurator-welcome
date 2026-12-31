@@ -438,7 +438,7 @@ const insectList=[
 {"id":"n435","no":"昆蟲 435","file":"","order":"鞘翅目","sci":"Lamprima adolphinae","sex":"雌","zh":"巴布亞金鍬形蟲","ok":"2026-12-25","cb":1,"place":"新幾內亞","nat":1},
 {"id":"n436","no":"昆蟲 436","file":"","order":"鞘翅目","sci":"Lamprima adolphinae","zh":"巴布亞金鍬形蟲","ok":"2026-12-25","cb":1,"place":"新幾內亞","nat":1},
 {"id":"n437","no":"昆蟲 437","file":"","order":"鞘翅目","sci":"Campsosternus auratus","ok":"2026-12-25","cb":1,"place":"中國","nat":1},
-{"id":"n438","no":"昆蟲 438","file":"","order":"鞘翅目","sci":"Carabus lafossei","zh":"拉步甲","ok":"2026-12-25","cb":1,"place":"中國","nat":1},
+{"id":"n438","no":"昆蟲 438","file":"","order":"鞘翅目","sci":"Carabus lafossei","ok":"2026-12-25","cb":1,"place":"中國","nat":1},
 {"id":"n439","no":"昆蟲 439","file":"","order":"鞘翅目","sci":"Euchroma gigantea","zh":"巨大吉丁蟲","ok":"2026-12-25","cb":1,"place":"南美洲","nat":1},
 {"id":"n440","no":"昆蟲 440","file":"","order":"鞘翅目","sci":"Dicronocephalus sp.","zh":"鹿角花金龜屬","ok":"2026-12-25","cb":1},
 {"id":"n441","no":"昆蟲 441","file":"","order":"鞘翅目","sci":"Lamprima adolphinae","sex":"雌","zh":"巴布亞金鍬形蟲","ok":"2026-12-25","cb":1,"place":"新幾內亞","nat":1},
