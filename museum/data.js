@@ -70,6 +70,9 @@ const freshState=()=>({v:1,seed:6,items:[...structuredClone([...exampleItems,...
 let state=freshState()
 const dbOpen=()=>new Promise((r,j)=>{const q=indexedDB.open('mcurator-origin-museum',1);q.onupgradeneeded=()=>q.result.createObjectStore('kv');q.onsuccess=()=>r(q.result);q.onerror=()=>j(q.error)})
 const kv=async(mode,fn)=>{const d=await dbOpen();return new Promise((r,j)=>{const t=d.transaction('kv',mode),q=fn(t.objectStore('kv'));t.oncomplete=()=>{r(q.result);d.close()};t.onerror=t.onabort=()=>{j(t.error);d.close()}})}
+// A copy kept on a device still says Florida: the seven example teeth get the corrected place, unless the visitor changed any part of it.
+const teethIds=['i1555','i1556','i1777','i1778','i1779','i1780','i1781'],offFlorida={place:'美國佛羅里達州外海',lat:27.6,lon:-82.4,rough:330,land:'US'}
+function teethMend(s){for(const i of s.items||[])if(teethIds.includes(i.id)&&Object.keys(offFlorida).every(k=>i[k]===offFlorida[k]))Object.assign(i,offCarolina)}
 const blobURL={}
 // Films and pictures the visitor adds are kept as files beside the state; items hold "blob:<key>".
 async function keepBlob(blob){const k='m'+Date.now().toString(36)+Math.random().toString(36).slice(2,6);await kv('readwrite',s=>s.put(blob,k));blobURL['kv:'+k]=URL.createObjectURL(blob);return 'kv:'+k}
@@ -95,5 +98,5 @@ function reseed(){if(untouched()){state=freshState();return save()}const was={i1
  state.seed=6;save()}
 // index.html?official shows the official exhibition as published and leaves what is kept on this device alone.
 const officialOnly=new URLSearchParams(location.search).has('official')
-async function load(){if(officialOnly)return;try{const s=await kv('readonly',s=>s.get('state'));if(s?.v===1){state=s;stillMend(s);lakeMend(s);riverMend(s.museum);riverMend(s.shows);if(s.seed!==6)reseed()}
+async function load(){if(officialOnly)return;try{const s=await kv('readonly',s=>s.get('state'));if(s?.v===1){state=s;stillMend(s);lakeMend(s);teethMend(s);riverMend(s.museum);riverMend(s.shows);if(s.seed!==6)reseed()}
  const need=new Set();JSON.stringify(state,(k,v)=>{if(typeof v==='string'&&v.startsWith('kv:'))need.add(v);return v});for(const u of need){const b=await kv('readonly',s=>s.get(u.slice(3)));if(b)blobURL[u]=URL.createObjectURL(b)}}catch{}}
