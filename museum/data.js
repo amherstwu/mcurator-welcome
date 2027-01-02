@@ -1,20 +1,20 @@
 // Example collection of the ORIGIN page and the store on this device. Nothing here is sent anywhere.
 'use strict'
 // Names say what can be seen or what the holder told us. The holder gave species and place of the teeth on 2026-12-24:
-// megalodon, off Florida. Which coast is not known, so the globe shows an area (rough, in km), never a point.
+// megalodon; on 2027-01-02 the holder corrected the place from Florida to off North Carolina. The globe shows an area (rough, in km), never a point.
 // The still on the wall has a clean background (tools/still-clean.py); the film behind it is what the camera saw.
 const rawStill=/^films\/(1555|1556|177[789]|178[0134]|86(8[5-9]|9[034])|89(7[6-9]|80|94))\.jpg$/,cleanOf=u=>typeof u==='string'&&rawStill.test(u)?u.replace('films/','films/c-').replace('.jpg','.webp'):u,wallFilm=it=>it.film&&!/^films\/c-/.test(it.still||'')
 const filmOf=n=>({film:'films/'+n+'.mp4',still:cleanOf('films/'+n+'.jpg')})
 // What is kept on a device gets the clean stills and any official model it does not have yet.
 function stillMend(s){for(const i of s.items||[])i.still=cleanOf(i.still);for(const n of officialBones())if(!s.items.some(i=>i.id===n.id))s.items.push(n)}
 const blank={sci:'',place:'',lat:null,lon:null,rough:0,age:'',size:'',got:'',papers:'',story:'',open:false,study:[],edit:'me',sat:false,talk:[],edits:[],ai:[]}
-const offFlorida={place:'美國佛羅里達州外海',lat:27.6,lon:-82.4,rough:330,land:'US'},meg={...offFlorida,sci:'Otodus megalodon',age:'中新世至上新世（物種生存年代，這一件的地層未定）'}
+const offCarolina={place:'美國北卡羅來納州外海',lat:34.3,lon:-76.8,rough:200,land:'US'},meg={...offCarolina,sci:'Otodus megalodon',age:'中新世至上新世（物種生存年代，這一件的地層未定）'}
 const exampleItems=[
  ['i1555','灰藍色巨齒鯊牙齒','齒冠幾乎完整，牙根保留黃褐色圍岩。',{...meg,back:'auto',open:true,study:['visit','scan','loan'],edit:'all',talk:[['示範研究者','能不能補上齒冠斜高和邊緣鋸齒的近照？我想和已發表的標本比較大小與鋸齒。'],['示範收藏家','下一支影片會放比例尺。']]}],
  ['i1556','齒冠有長裂紋的巨齒鯊牙齒','裂紋從齒尖一路延伸到牙根，琺瑯質邊緣有剝落。',{...meg,open:true,study:['visit','scan']}],
  ['i1777','深灰色巨齒鯊牙齒','齒冠略彎，背面比正面平。',{...meg}],
  ['i1778','黑色巨齒鯊牙齒','齒尖完整，牙根兩側對稱。',{...meg,open:true,study:['visit']}],
- ['i1779','細長的鯊魚牙齒','齒冠窄而高，和旁邊的三角形牙齒明顯不同。',{...offFlorida,open:true,study:['visit','scan','loan']}],
+ ['i1779','細長的鯊魚牙齒','齒冠窄而高，和旁邊的三角形牙齒明顯不同。',{...offCarolina,open:true,study:['visit','scan','loan']}],
  ['i1780','強烈侵蝕的巨齒鯊牙齒','表面已經被溶蝕成孔洞，只剩輪廓。沒有人撿起來，它就會繼續消失。',{...meg,open:true,study:['visit','scan','loan'],edit:'all'}],
  ['i1781','帶白色附著物的巨齒鯊牙齒','深色琺瑯質上留著大片白色附著物，可能記錄了它在海底的經過。',{...meg,open:true,study:['scan']}],
  ['i1783','深色蛋化石','殼面有細密顆粒，斷面看得到殼的厚度。',{}],

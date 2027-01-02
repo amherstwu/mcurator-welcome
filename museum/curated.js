@@ -28,7 +28,7 @@ Object.assign(liveBlk,{
  liveBlk.where=(e,b,a)=>{live(e,b,a);if(!b.near)return;const w=e.querySelector('.cWorld'),[lon,lat,z]=b.near,at=(p,z)=>Math.max(1-z,Math.min(0,.5-p*z))*100+'%';w.append(e.querySelector('.bPins'));const go=()=>Object.assign(w.style,{width:z*100+'%',height:z*100+'%',left:at((lon+180)/360,z),top:at((90-lat)/180,z)});if(calm||!guest)return go();let done=false;return (r,H)=>{if(!done&&r.top<H*.3){done=true;go()}}}}
 const toothAt={i8694:[55,53,2.3],i8688:[56,47,2.6],i8687:[51,50,3.4],i8690:[55.5,47,3.6]}
 function curatedShows(){return [
- {...showMake('meg','特展','巨齒鯊','佛羅里達外海的六顆牙','牠的骨架是軟骨，幾乎不會留下來。我們認識牠，靠的是牙齒。','page:mexpo',['i1555','i1778','i1556','i1781','i1780','g4','i1779'],[],[
+ {...showMake('meg','特展','巨齒鯊','北卡羅來納外海的六顆牙','牠的骨架是軟骨，幾乎不會留下來。我們認識牠，靠的是牙齒。','page:mexpo',['i1555','i1778','i1556','i1781','i1780','g4','i1779'],[],[
   {k:'hero',id:'m1',film:'films/1782.mp4',ids:[]},
   {k:'chap',id:'m12',nav:'一顆牙',title:'一顆牙，能告訴我們什麼？',text:'先看最完整的這一顆。',more:'齒尖說明牠怎麼咬，鋸齒說明牠怎麼切，齒根的形狀則透露這顆牙大概長在嘴裡的哪個位置。'},
   {k:'scrub',id:'m2',ids:['i1555']},
